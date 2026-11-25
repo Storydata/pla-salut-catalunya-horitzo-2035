@@ -8,6 +8,7 @@
   import IndicadorsEntorn from "./IndicadorsEntorn.svelte";
   import { eixos } from "./eixosStore";
   import { objectiusGrups } from "./objectiusStore";
+  import { hideProvisionalData } from "$lib/config";
   import {
     menuOpenStore,
     menuAtRootStore,
@@ -134,7 +135,8 @@
   }
 
   // Una pastilla amb dataset confirma i mostra el visor de dades. Sense
-  // dataset no és un botó: només s'indica que és en elaboració.
+  // dataset (o amb les dades provisionals amagades, vegeu `$lib/config`) no és
+  // un botó: només s'indica que és en elaboració.
   async function confirmObjectiu(objectiu) {
     confirmedObjectiu = {
       label: objectiu.label,
@@ -203,6 +205,7 @@
         categoryLabel={panelCategoryLabel}
         parentLabel="LÍNIA"
         itemLabel={panelItemLabel}
+        notice={confirmedObjectiu ? "Dades provisionals" : null}
         {goBackToCategories}
         onGoUpOneLevel={panelOnGoUp}
       />
@@ -275,7 +278,7 @@
 
                   <div class="flex flex-col gap-1">
                     {#each selectedObjectiuGrup.objectius as objectiu (objectiu.label)}
-                      {#if objectiu.datasetId}
+                      {#if objectiu.datasetId && !hideProvisionalData}
                         <button
                           on:click={() => confirmObjectiu(objectiu)}
                           class="w-full rounded-md bg-[#E8EDF2] px-6 py-3 text-left text-[15px] font-semibold text-[#2E3A59] transition-colors hover:bg-[#D5D8DE]"

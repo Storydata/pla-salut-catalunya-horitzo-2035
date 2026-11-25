@@ -10,6 +10,8 @@
   // l'efecte de creixement que ja fem servir a altres botons) que hi porta.
   // Si no es passa, es queda com a text no interactiu.
   export let onGoUpOneLevel = null;
+  // Avís en vermell al centre de la fila superior (p. ex. "Dades provisionals").
+  export let notice = null;
 
   $: hasSelection = selectedCategory && selectedItem;
 </script>
@@ -29,7 +31,7 @@
        contenidor en columna -- INTERVENCIÓ va sempre a sota per estructura,
        no perquè "desbordi" la fila de dalt. -->
   <div class="flex min-w-0 flex-1 flex-col gap-2 p-2">
-    <div class="flex flex-wrap items-center gap-4">
+    <div class="relative flex flex-wrap items-center gap-4">
       {#if onGoUpOneLevel}
         <button
           type="button"
@@ -117,6 +119,14 @@
             {selectedItem.parentLabel}
           </p>
         </div>
+      {/if}
+
+      {#if notice}
+        <p
+          class="font-['Inter',sans-serif] text-base font-semibold text-[#EA4D50] lg:absolute lg:left-1/2 lg:-translate-x-1/2 lg:whitespace-nowrap lg:text-xl"
+        >
+          {notice}
+        </p>
       {/if}
     </div>
 

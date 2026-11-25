@@ -31,6 +31,8 @@ jobs:
           # La web es serveix sota /<nom-del-repositori>/ (veure svelte.config.js).
           BASE_PATH: /${{ github.event.repository.name }}
           VITE_DISABLE_ANALYTICS: "true"
+          # Dades simulades: el visor dels CSV queda desactivat (veure src/lib/config.js).
+          VITE_HIDE_PROVISIONAL_DATA: "true"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: build
