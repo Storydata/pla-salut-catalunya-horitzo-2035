@@ -2,26 +2,30 @@
   import Icon from "$lib/icons/Icon.svelte";
 
   // Contingut d'una bombolla (icona, xifra, unitat i text). Les mides van en
-  // la unitat --u que defineix Bubble.svelte.
+  // la unitat --u que defineix Bubble.svelte. La icona i els textos són sempre
+  // blau marí, sobre qualsevol color de bombolla.
   export let bubble;
-  export let textColor = "white";
 </script>
 
 <span class="icon">
-  <Icon name={bubble.icon} color={textColor} class="h-full w-full" />
+  <Icon name={bubble.icon} color="#2E3A59" class="h-full w-full" />
 </span>
 <p
-  class="stat font-inter font-extrabold text-center"
+  class="stat font-inter font-semibold text-center"
   class:stat-long={bubble.stat.length > 8}
 >
   {bubble.stat}
 </p>
 {#if bubble.unit}
-  <p class="unit font-inter font-semibold text-center">{bubble.unit}</p>
+  <p class="unit font-inter font-normal text-center">{bubble.unit}</p>
 {/if}
-<p class="text font-inter font-semibold text-center">{bubble.text}</p>
+<p class="text font-inter font-normal text-center">{bubble.text}</p>
 
 <style>
+  .stat,
+  .unit {
+    color: #2e3a59;
+  }
   .icon {
     display: flex;
     flex-shrink: 0;
@@ -29,7 +33,7 @@
     height: calc(var(--u) * 30);
   }
   .stat {
-    margin-top: calc(var(--u) * 4);
+    margin-top: calc(var(--u) * 6);
     font-size: calc(var(--u) * 24);
     line-height: 1;
   }
@@ -39,8 +43,9 @@
   }
   .unit {
     margin-top: calc(var(--u) * 2);
-    font-size: calc(var(--u) * 11);
+    font-size: calc(var(--u) * 9);
     line-height: 1.2;
+    text-transform: uppercase;
   }
   /* La mateixa mida de text a totes les bombolles: la més gran amb la qual el
      text més llarg de qualsevol subseccio hi cap dins el cercle (comprovat a
@@ -49,6 +54,7 @@
   .text {
     margin-top: calc(var(--u) * 6);
     max-width: 80%;
+    color: #333333;
     font-size: calc(var(--u) * 12);
     line-height: 1.2;
   }

@@ -13,6 +13,8 @@ export const perfilStatStore = writable(null);
 // draws for its latest year. Both feed the shared footnote.
 export const perfilMargeStore = writable(null);
 export const compararMargeStore = writable(null);
+// L'eix Y del gràfic de comparació no comença a 0 (es mostra a la nota).
+export const compararEixTruncatStore = writable(false);
 // { src, height } of the Datawrapper chart to show for "Metes i indicadors
 // de seguiment", or null when not in that view. Set together with
 // confirmedIntervencio in IndicadorViewer, mutually exclusive with viewing a

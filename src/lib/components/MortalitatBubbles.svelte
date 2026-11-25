@@ -33,7 +33,7 @@
       text: "Esperança de vida en néixer",
       label: "Esperança de vida en néixer",
       description:
-        "Els indicadors de salut de la població catalana se situen entre els valors més alts dels països del nostre entorn. L’esperança de vida n’és un dels principals exemples.",
+        "Nombre mitjà d’anys que s’espera que visqui una persona des del naixement, d’acord amb les taxes de mortalitat per edat del període de referència. A Catalunya, l’esperança de vida en néixer es situa entre els valors més alts dels països del nostre entorn.",
       datawrapper: {
         src: "https://datawrapper.dwcdn.net/jeuOw/",
         height: 400,
@@ -73,11 +73,11 @@
     },
     {
       id: 4,
-      color: "#98cbcb",
+      color: "#7dcccc",
       size: "lg",
       icon: "nest_eco_leaf",
       stat: "730,7",
-      unit: "persones/100.000",
+      unit: "/100.000\u00a0hab.",
       text: "Mortalitat general",
       label: "Mortalitat general",
       description:
@@ -89,11 +89,11 @@
     },
     {
       id: 5,
-      color: "#98cbcb",
+      color: "#7dcccc",
       size: "sm",
       icon: "biotech",
       stat: "210,6",
-      unit: "persones/100.000",
+      unit: "/100.000\u00a0hab.",
       text: "Mortalitat per tumors",
       label: "Mortalitat per tumors",
       description:
@@ -105,11 +105,11 @@
     },
     {
       id: 6,
-      color: "#98cbcb",
+      color: "#7dcccc",
       size: "lg",
       icon: "pulse_alert",
       stat: "172,4",
-      unit: "persones/100.000",
+      unit: "/100.000\u00a0hab.",
       text: "Mortalitat per malalties cardiovasculars",
       label: "Mortalitat per malalties cardiovasculars",
       description:
@@ -121,11 +121,11 @@
     },
     {
       id: 7,
-      color: "#98cbcb",
+      color: "#7dcccc",
       size: "sm",
       icon: "pulmonology",
       stat: "79,8",
-      unit: "persones/100.000",
+      unit: "/100.000\u00a0hab.",
       text: "Mortalitat per malalties respiratòries",
       label: "Mortalitat per malalties respiratòries",
       description:
@@ -137,11 +137,11 @@
     },
     {
       id: 8,
-      color: "#98cbcb",
+      color: "#7dcccc",
       size: "lg",
       icon: "network_intel_node",
       stat: "44,3",
-      unit: "persones/100.000",
+      unit: "/100.000\u00a0hab.",
       text: "Mortalitat per malalties del sistema nerviós",
       label: "Mortalitat per malalties del sistema nerviós",
       description:
@@ -153,11 +153,11 @@
     },
     {
       id: 9,
-      color: "#98cbcb",
+      color: "#7dcccc",
       size: "sm",
       icon: "cognition",
       stat: "37,9",
-      unit: "persones/100.000",
+      unit: "/100.000\u00a0hab.",
       text: "Mortalitat per trastorns mentals",
       label: "Mortalitat per trastorns mentals",
       description:
@@ -169,11 +169,11 @@
     },
     {
       id: 10,
-      color: "#98cbcb",
+      color: "#7dcccc",
       size: "lg",
       icon: "gastroenterology",
       stat: "36,6",
-      unit: "persones/100.000",
+      unit: "/100.000\u00a0hab.",
       text: "Mortalitat per malalties de l’aparell digestiu",
       label: "Mortalitat per malalties de l’aparell digestiu",
       description:
@@ -185,11 +185,11 @@
     },
     {
       id: 11,
-      color: "#98cbcb",
+      color: "#7dcccc",
       size: "sm",
       icon: "nest_eco_leaf",
       stat: "34,6",
-      unit: "persones/100.000",
+      unit: "/100.000\u00a0hab.",
       text: "Mortalitat per causes externes",
       label: "Mortalitat per causes externes",
       description:
@@ -339,7 +339,7 @@
                   <Icon
                     name={bubble.icon}
                     size={20}
-                    color={bubble.textColor ?? "white"}
+                    color="#2E3A59"
                   />
                 </button>
 
@@ -347,7 +347,7 @@
                   <div
                     transition:fade={{ duration: 150 }}
                     class="absolute top-full z-10 mt-2 hidden rounded-lg px-3 py-2 text-center lg:block"
-                    style="min-width: 120px; max-width: 180px; background-color: rgba(255,255,255,0.6); backdrop-filter: blur(4px);"
+                    style="min-width: 138px; max-width: 207px; background-color: rgba(255,255,255,0.9);"
                   >
                     <p class="font-inter text-xs font-medium text-[#2e3a59]">
                       {bubble.label}
@@ -360,16 +360,16 @@
         </div>
 
         <div
-          class="container mx-auto px-4 py-8"
+          class="px-4 py-8 lg:px-[13%]"
           style="opacity: {detailVisible
             ? 1
             : 0}; transition: opacity {detailVisible ? 1200 : 20}ms ease;"
         >
-          <div class="mx-auto w-full max-w-[1400px]">
+          <div class="w-full">
             <h2 class="font-inter text-xl font-bold text-[#2e3a59] mb-3">
               {selected?.label}
             </h2>
-            <div class="grid items-start gap-8 lg:grid-cols-2 lg:gap-16">
+            <div class="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_37.84%]">
               {#if currentIframe}
                 <iframe
                   title={selected?.label}

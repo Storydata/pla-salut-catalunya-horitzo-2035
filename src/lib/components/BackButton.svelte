@@ -12,5 +12,5 @@
     ''}"
 >
   <Icon name="corner-up-left" class="h-[18px] w-[18px] flex-shrink-0" />
-  <span class="text-[10.8px]">TORNAR<br />ENRERA</span>
+  <span class="text-[10.8px]">TORNAR<br />ENRERE</span>
 </button>

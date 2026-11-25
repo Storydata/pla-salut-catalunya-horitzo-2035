@@ -75,7 +75,7 @@
                 class="flex items-center gap-1.5 text-[11px] leading-[14px] text-[#8b898e] transition-all hover:font-bold hover:text-[#2e3a59] {openDropdown ===
                 item.id
                   ? 'font-bold'
-                  : 'font-normal'}"
+                  : 'font-semibold'}"
                 aria-expanded={openDropdown === item.id}
                 aria-haspopup="true"
                 on:click={() => toggleDropdown(item.id)}
@@ -127,7 +127,7 @@
             {:else}
               <a
                 href={item.href}
-                class="max-w-[200px] whitespace-pre-wrap text-center text-[11px] leading-[14px] text-[#8b898e] transition-all hover:font-bold hover:text-[#2e3a59]"
+                class="max-w-[200px] whitespace-pre-wrap text-center text-[11px] font-semibold leading-[14px] text-[#8b898e] transition-all hover:font-bold hover:text-[#2e3a59]"
                 aria-current={$page.url.pathname === item.href ? "page" : undefined}
                 on:click={closeMobileMenu}
               >
@@ -168,7 +168,7 @@
             {#if item.hasDropdown}
               <button
                 type="button"
-                class="flex w-full items-center justify-between px-[var(--page-margin,1rem)] py-3 text-left text-[11px] text-[#8b898e] transition-all hover:bg-gray-100 hover:text-gray-700"
+                class="flex w-full items-center justify-between px-[var(--page-margin,1rem)] py-3 text-left text-[11px] font-semibold text-[#8b898e] transition-all hover:bg-gray-100 hover:text-gray-700"
                 aria-expanded={openDropdown === item.id}
                 on:click={() => toggleDropdown(item.id)}
               >
@@ -210,7 +210,7 @@
             {:else}
               <a
                 href={item.href}
-                class="block w-full px-[var(--page-margin,1rem)] py-3 text-left text-[11px] text-[#8b898e] transition-all hover:bg-gray-100 hover:text-gray-700"
+                class="block w-full px-[var(--page-margin,1rem)] py-3 text-left text-[11px] font-semibold text-[#8b898e] transition-all hover:bg-gray-100 hover:text-gray-700"
                 aria-current={$page.url.pathname === item.href ? "page" : undefined}
                 on:click={closeMobileMenu}
               >

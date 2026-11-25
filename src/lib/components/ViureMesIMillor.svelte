@@ -20,7 +20,7 @@
       gifs: { dona: "dona-B.gif", home: "home-B.gif" },
       years: { dona: "+4", home: "+5" },
       tops: { dona: "50%", home: "45%" },
-      color: "#acfafc",
+      color: "#b3f7fe",
     },
     {
       key: "alcohol",
@@ -38,7 +38,7 @@
       gifs: { dona: "dona-D.gif", home: "home-D.gif" },
       years: { dona: "+8", home: "+7" },
       tops: { dona: "37%", home: "31%" },
-      color: "#acfafc",
+      color: "#b3f7fe",
     },
   ];
 

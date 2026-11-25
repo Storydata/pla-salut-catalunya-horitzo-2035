@@ -7,7 +7,5 @@
 </svelte:head>
 
 <section>
-  <div class="container mx-auto">
-    <EstatdelaSalut />
-  </div>
+  <EstatdelaSalut />
 </section>

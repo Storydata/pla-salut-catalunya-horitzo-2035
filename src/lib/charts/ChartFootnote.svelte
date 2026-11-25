@@ -12,6 +12,8 @@
   export let marge = null;
   export let margeMax = null;
   export let font = "Generalitat de Catalunya, Departament de Salut";
+  // Aclariment que va a la mateixa línia, darrere del marge d'error.
+  export let note = "";
 
   const hasValue = (v) => v !== null && v !== undefined && v !== "" && +v > 0;
 
@@ -20,11 +22,11 @@
 </script>
 
 <div class="font-inter text-left text-[11px] font-normal leading-snug text-[#828898]">
-  {#if showMarge}
+  {#if showMarge || note}
     <p>
-      Marge d’error: {fmtPct(marge)}{#if showRange} - {fmtPct(
-          margeMax,
-        )}{/if}
+      {#if showMarge}Marge d’error: {fmtPct(marge)}{#if showRange}{" - "}{fmtPct(
+            margeMax,
+          )}{/if}{/if}{#if showMarge && note}{" · "}{/if}{note}
     </p>
   {/if}
   <p>Font: {font}</p>

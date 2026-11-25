@@ -106,7 +106,7 @@
             <Icon
               name="file-chart-column-increasing"
               class="h-6 w-6 md:h-10 md:w-10"
-              color="#2B3A5C"
+              color="#2E3A59"
               strokeWidth={1.75}
             />
           </div>

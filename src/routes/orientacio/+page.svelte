@@ -7,7 +7,5 @@
 </svelte:head>
 
 <section class="flex flex-col lg:min-h-screen">
-  <div class="container mx-auto">
-    <Orientacio />
-  </div>
+  <Orientacio />
 </section>

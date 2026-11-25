@@ -34,33 +34,71 @@ export const lineChartSvgColors = {
   gridStroke: "#b9b8bb",
   axisStroke: "#8b898e",
   textFill: "#4C4F51",
+  // Nom de la categoria al final de cada línia.
+  categoryLabel: "#333333",
   labelBackground: "white",
   differencePositive: "#2ecc71",
-  differenceNegative: "#e74c3c",
+  differenceNegative: "#ea4d50",
   differenceNeutral: "#999",
   // Thin line joining a value to the point it belongs to.
   leaderStroke: "#a3a3a3",
 };
 
+// Colors del gràfic d'evolució (taula "COLORS EIXOS DESIGUALTAT GRÀFICS").
 const lineChartSexeColors = {
-  Tots: "#EA4D50",
+  Tots: "#2E3A59",
   Dona: "#754480",
-  Home: "#26AAAA",
+  Home: "#26aaaa",
 };
 
-// Darkest tone first: youngest, highest class, highest studies.
+// Lightest tone first: youngest, lowest class, lowest studies.
 const lineChartCategoryOrderings = {
-  Edat: ["15-44", "45-64", "65 i més"],
-  ClasseSocial: ["Alta", "Mitjana", "Baixa"],
-  Estudis: ["Universitat", "Secundària", "Primària"],
+  Edat: ["0-14", "15-44", "45-64", "65 i més"],
+  ClasseSocial: ["Baixa", "Mitjana", "Alta"],
+  Estudis: ["Primària", "Secundària", "Universitat"],
 };
 
-const lineChartSubtotalColor = "#FF9671";
+// Total de l'indicador (no diferenciat per sexe) a les vistes per edat, classe
+// social i estudis, quan hi ha un sexe triat.
+const lineChartSubtotalColor = "#2E3A59";
+
+// Les línies de cada categoria (edat, classe social, estudis) són una
+// gradació d'aquest taronja corall; és el color de "Total/categoria" a la llegenda.
+const lineChartCategoryColor = "#ff7c00";
+
+// Sense sexe triat, cada eix té la seva paleta (de més clar a més fosc, com
+// `lineChartCategoryOrderings`). Edat té fins a 4 grups: si n'hi ha menys, no
+// s'usa el més fosc (#720000).
+const lineChartTotsPalettes = {
+  Edat: ["#fabf41", "#ff7c00", "#EA4D50", "#720000"],
+  ClasseSocial: ["#fabf41", "#ff7c00", "#EA4D50"],
+  Estudis: ["#fabf41", "#ff7c00", "#EA4D50"],
+};
 
 const lineChartCategoryRamps = {
-  Tots: ["#EA4D50", "#FE8992", "#FFB0B6"],
-  Dona: ["#754480", "#AC8FB3", "#C8B4CC"],
-  Home: ["#26AAAA", "#7DCCCC", "#A8DDDD"],
+  Dona: ["#C8B4CC", "#AC8FB3", "#754480"],
+  // Adaptació de la paleta per millorar la llegibilitat: #badcdc, #76c4c4 i
+  // #169995 (turquesa, de més clar a més fosc).
+  Home: ["#badcdc", "#76c4c4", "#169995"],
+};
+
+// Colors de la llegenda quan acompanya aquest gràfic.
+export const lineChartLegendColors = {
+  dones: lineChartSexeColors.Dona,
+  homes: lineChartSexeColors.Home,
+  total: lineChartSexeColors.Tots,
+  totalCategoria: lineChartCategoryColor,
+};
+
+// Categories d'un eix de desigualtat (sense el total) en l'ordre de la gradació,
+// per a la llegenda del gràfic d'evolució.
+export const sortCategories = (filterType, names) => {
+  const order = lineChartCategoryOrderings[filterType] ?? [];
+  const position = (name) => {
+    const index = order.indexOf(name);
+    return index === -1 ? order.length : index;
+  };
+  return names.filter((name) => name !== "Tots").sort((a, b) => position(a) - position(b));
 };
 
 export const getLineColor = (name, sexe, filterType, groupField, categories) => {
@@ -70,10 +108,16 @@ export const getLineColor = (name, sexe, filterType, groupField, categories) => 
   if (name === "Tots")
     return sexe === "Tots" ? lineChartSexeColors.Tots : lineChartSubtotalColor;
 
-  const ramp = lineChartCategoryRamps[sexe] ?? lineChartCategoryRamps.Tots;
+  // Posició de la categoria entre les que hi ha a les dades (de més clar a més fosc).
   const ordering = lineChartCategoryOrderings[filterType] ?? categories;
-  const index = ordering.indexOf(name);
-  return ramp[(index === -1 ? 0 : index) % ramp.length];
+  const present = ordering.filter((category) => categories.includes(category));
+  const position = Math.max(0, present.indexOf(name));
+
+  const palette =
+    sexe === "Tots"
+      ? lineChartTotsPalettes[filterType]
+      : (lineChartCategoryRamps[sexe] ?? lineChartCategoryRamps.Home);
+  return palette[Math.min(position, palette.length - 1)];
 };
 
 // Line colors double as end-label text; clamp lightness so pale hues stay readable on white

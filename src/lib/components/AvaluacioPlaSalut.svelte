@@ -52,15 +52,15 @@
 
 <div class="relative w-full lg:min-h-[120vh]">
   <div class="lg:sticky lg:top-[var(--site-header-h)] lg:z-10">
-    <div class="pb-4 pt-[var(--section-top-gap)] text-center">
+    <div class="pb-[11px] pt-[var(--section-top-gap)] text-center">
       <p class="section-title">Avaluació del Pla de salut 2021-2025</p>
     </div>
     <div class="container mx-auto px-4">
-      <div class="mb-3 text-center md:mb-4">
+      <div class="mb-[7px] text-center md:mb-[11px]">
         <p class="section-subtitle">Grau d’assoliment</p>
       </div>
 
-      <div class="relative mb-8 text-center md:mb-12">
+      <div class="relative mb-2 text-center md:mb-6">
         <p
           class="mx-auto max-w-[560px] text-center text-[14px] leading-[1.6] text-[#2E3A59] md:text-base"
         >
@@ -70,7 +70,7 @@
       </div>
 
       <div
-        class="grid grid-cols-1 items-start justify-items-center gap-y-10 pt-4 md:grid-cols-2 md:gap-y-14 xl:grid-cols-4"
+        class="grid grid-cols-1 items-start justify-items-center gap-y-10 md:grid-cols-2 md:gap-y-14 xl:grid-cols-4"
       >
         {#each items as item (item.key)}
           <div class="flex w-full max-w-[360px] flex-col items-start md:w-[285px]">
@@ -101,6 +101,17 @@
             {/if}
           </div>
         {/each}
+      </div>
+
+      <div class="mt-5 text-center md:mt-7">
+        <a
+          href="https://app.powerbi.com/view?r=eyJrIjoiMTRjZjM0NzUtMmJhNy00ZTlmLWJmMDctNmVjOTNlNjkwZjJkIiwidCI6IjNiOTQyN2RjLWQzMGUtNDNiYy04YzA2LWZmNzI1MzY3NmZlYyIsImMiOjh9"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-block cursor-pointer rounded-md bg-[#E8EDF2] px-[21.6px] py-[7.2px] font-inter text-[14px] font-semibold text-[#2E3A59] transition-colors hover:bg-[#dbe3ec]"
+        >
+          Veure indicadors del Pla de salut 2021-2025
+        </a>
       </div>
     </div>
   </div>

@@ -216,7 +216,7 @@
             x2={meanX}
             y1={margin.top}
             y2={margin.top + innerHeight - 18}
-            stroke="#EA4D50"
+            stroke="#2E3A59"
             stroke-opacity="0.4"
             stroke-width="1"
           />

@@ -1,39 +1,38 @@
 <script>
   import { base } from "$app/paths";
-  import illustration01 from "$lib/assets/pla-salut-ilustracions-colors-nous-01.jpg";
-  import illustration02 from "$lib/assets/pla-salut-ilustracions-colors-nous-02.jpg";
-  import illustration03 from "$lib/assets/pla-salut-ilustracions-colors-nous-03.jpg";
-  import illustration04 from "$lib/assets/pla-salut-ilustracions-colors-nous-04.jpg";
-  import illustrationOrientacio from "$lib/assets/PLA-SALUT-orientacio.svg";
+  import illustration01 from "$lib/assets/pla-salut-ilustracio-inici-01.svg";
+  import illustration02 from "$lib/assets/pla-salut-ilustracio-inici-02.svg";
+  import illustration03 from "$lib/assets/pla-salut-ilustracio-inici-03.svg";
+  import illustration04 from "$lib/assets/pla-salut-ilustracio-inici-04.svg";
+  import illustration05 from "$lib/assets/pla-salut-ilustracio-inici-05.svg";
 
   // Els salts de línia (\n) dels títols es respecten (`whitespace-pre-line`) i
   // fan que no calgui limitar l'ample de la caixa de text.
   const orientacio = {
     title: "Orientació del Pla de salut",
     href: `${base}/orientacio/`,
-    image: illustrationOrientacio,
+    image: illustration01,
     alt: "Il·lustració sobre l’orientació del Pla de salut",
     desktopClass: "relative flex w-[25vw] flex-col justify-between",
   };
   const pla = {
-    title: "El Pla de salut de Catalunya.\nHoritzó 2035",
+    title: "Objectius, metes i indicadors",
     href: `${base}/pla-salut-catalunya-horitzo-2035/`,
-    image: illustration04,
-    alt: "Il·lustració del Pla de salut de Catalunya. Horitzó 2035",
+    image: illustration02,
+    alt: "Il·lustració sobre objectius, metes i indicadors",
     desktopClass: "relative flex w-max flex-col justify-between",
-    featured: true,
   };
   const poblacio = {
     title: "La població de Catalunya\ni la seva salut",
     href: `${base}/estructura-poblacio/`,
-    image: illustration02,
+    image: illustration03,
     alt: "Il·lustració sobre la població de Catalunya i la seva salut",
     desktopClass: "absolute block left-0 bottom-1/2 w-72 translate-y-[min(20vw,300px)]",
   };
   const viure = {
     title: "Viure més i millor, què passaria si...",
     href: `${base}/viure-mes-i-millor/`,
-    image: illustration01,
+    image: illustration04,
     alt: "Il·lustració sobre viure més i millor",
     desktopClass:
       "absolute block left-1/2 bottom-1/2 w-72 -translate-x-1/2 translate-y-[min(20vw,300px)]",
@@ -41,7 +40,7 @@
   const avaluacio = {
     title: "Avaluació del Pla de salut 2021-2025",
     href: `${base}/avaluacio-pla-salut/`,
-    image: illustration03,
+    image: illustration05,
     alt: "Il·lustració sobre l’avaluació del Pla de salut 2021-2025",
     desktopClass: "absolute block right-0 bottom-1/2 w-72 translate-y-[min(20vw,300px)]",
   };
@@ -97,9 +96,9 @@
             >
               <div class="relative z-10 px-2 text-left">
                 <p
-                  class={`whitespace-pre-line leading-tight text-[#1B4853] transition-colors duration-300 group-hover:text-[#0F3138] ${
+                  class={`whitespace-pre-line leading-tight text-[#2E3A59] ${
                     item.title.includes("\n") ? "" : "max-w-[200px]"
-                  } ${item.featured ? "text-xl font-bold" : "text-lg font-semibold"}`}
+                  } text-lg font-semibold`}
                 >
                   {item.title}
                 </p>
@@ -108,7 +107,7 @@
               <img
                 src={item.image}
                 alt={item.alt}
-                class={`w-[245px] ${item.featured ? "-mt-12" : "-mt-6"}`}
+                class="-mt-6 w-[245px]"
               />
             </a>
           {/each}
@@ -136,7 +135,7 @@
             class="block transition-transform duration-300 ease-out active:scale-[0.98]"
           >
             <p
-              class="relative z-10 max-w-[260px] whitespace-pre-line text-lg font-semibold leading-tight text-[#1B4853]"
+              class="relative z-10 max-w-[260px] whitespace-pre-line text-lg font-semibold leading-tight text-[#2E3A59]"
             >
               {item.title}
             </p>

@@ -8,9 +8,13 @@
     getLineLabelColor,
     lineChartButtonClasses,
     lineChartSvgColors,
+    sortCategories,
   } from "./chartHelpers";
   import { Button, ButtonGroup } from "flowbite-svelte";
-  import { compararMargeStore } from "$lib/stores/stores";
+  import {
+    compararMargeStore,
+    compararEixTruncatStore,
+  } from "$lib/stores/stores";
 
   export let dataRaw = [];
 
@@ -18,7 +22,7 @@
   const formatDate = d3.timeFormat("%Y");
 
   const fallbackWidth = 750;
-  const height = 350;
+  const height = 400;
 
   const filterOptions = [
     { key: "Tots", label: displayLabel("Tots") },
@@ -32,8 +36,9 @@
   let showDifferences = true;
   let containerWidth = 0;
 
-  function prepareData(rows, filterType, sexe) {
-    let filtered = rows.filter(
+  // Files de Catalunya amb dada: la base de tots els filtres.
+  const catalunyaRows = (rows) =>
+    rows.filter(
       (d) =>
         d.Regio === "Catalunya" &&
         d.Origen === "Tots" &&
@@ -42,9 +47,15 @@
         d.Indicador !== "",
     );
 
-    const hasSpecificAgeGroups = filtered.some(
+  // Hi ha desglossament per edat? Els indicadors d'un sol grup d'edat (p. ex.
+  // població infantil) no en tenen: el botó "Edat" queda inactiu.
+  const hasAgeGroups = (rows) =>
+    catalunyaRows(rows).some(
       (d) => d.Estudis === "Tots" && d.Classe === "Tots" && d.Edat !== "Tots",
     );
+
+  function prepareData(rows, filterType, sexe) {
+    let filtered = catalunyaRows(rows);
 
     if (filterType === "Edat") {
       filtered = filtered.filter(
@@ -64,9 +75,7 @@
       );
     }
 
-    const useSexAsAgeFallback = filterType === "Edat" && !hasSpecificAgeGroups;
-
-    if (filterType !== "Tots" && !useSexAsAgeFallback && sexe === "Tots") {
+    if (filterType !== "Tots" && sexe === "Tots") {
       filtered = filtered.filter((d) => d.Sexe === "Tots");
     } else if (sexe !== "Tots") {
       filtered = filtered.filter((d) => d.Sexe === sexe);
@@ -75,8 +84,7 @@
     let groupByField = "Edat";
     if (filterType === "ClasseSocial") groupByField = "Classe";
     else if (filterType === "Estudis") groupByField = "Estudis";
-    else if (filterType === "Tots" || useSexAsAgeFallback)
-      groupByField = "Sexe";
+    else if (filterType === "Tots") groupByField = "Sexe";
 
     const grouped = d3.group(filtered, (d) => parseDate(d.Any));
     const years = Array.from(grouped.keys()).sort((a, b) => a - b);
@@ -103,6 +111,24 @@
     return { yearData, groupByField, margeRange };
   }
 
+  const FILTER_TYPES = ["Tots", "Edat", "ClasseSocial", "Estudis"];
+  const SEXES = ["Tots", "Dona", "Home"];
+  const TRUNCATE_BELOW_SPAN = 0.4;
+  const AXIS_PADDING = 0.1;
+  const TICK_COUNT = 3;
+
+  // Mínim i màxim de tots els valors que qualsevol vista pot dibuixar.
+  function sharedExtent(rows) {
+    const values = FILTER_TYPES.flatMap((filterType) =>
+      SEXES.flatMap((sexe) =>
+        prepareData(rows, filterType, sexe).yearData.flatMap((d) =>
+          Object.values(d.values),
+        ),
+      ),
+    ).filter((v) => v > 0);
+    return values.length ? [Math.min(...values), Math.max(...values)] : [0, 100];
+  }
+
   function fmtDiff(diff) {
     const sign = diff > 0 ? "+" : "";
     return sign + diff.toFixed(1);
@@ -124,6 +150,10 @@
     return diffs;
   }
 
+  $: ageGroups = hasAgeGroups(dataRaw);
+  // Si l'indicador no té edat, no es pot quedar seleccionat el botó "Edat".
+  $: if (!ageGroups && activeFilterType === "Edat") activeFilterType = "Tots";
+
   $: ({ yearData, groupByField, margeRange } = prepareData(
     dataRaw,
     activeFilterType,
@@ -139,10 +169,10 @@
 
   $: width = containerWidth || fallbackWidth;
   $: margin = {
-    top: width < 500 ? 20 : 40,
+    top: 0,
     // Room, right of the lines, for the value and the name of each category.
     right: width < 500 ? 64 : 100,
-    bottom: width < 500 ? 20 : 40,
+    bottom: width < 500 ? 20 : 30,
     left: width < 500 ? 50 : 100,
   };
   $: innerWidth = width - margin.left - margin.right;
@@ -161,16 +191,37 @@
     .domain(d3.extent(yearData, (d) => d.year))
     .range([margin.left + xInset, margin.left + innerWidth - xInset]);
 
-  $: allValues = yearData.flatMap((d) => Object.values(d.values));
-  $: maxYValue = allValues.length > 0 ? Math.max(...allValues) : 100;
+  // Eix Y comú a totes les vistes de l'indicador (sexe, edat, classe social,
+  // nivell d'estudis i el selector de sexe): es calcula amb tots els valors
+  // possibles, no amb els de la vista, perquè els gràfics es puguin comparar.
+  $: [minAll, maxAll] = sharedExtent(dataRaw);
+
+  // Si tots els valors són dins d'una franja estreta (menys del 40% del màxim),
+  // l'eix no comença a 0 perquè les línies no quedin apelotonades.
+  $: axisTruncated = (maxAll - minAll) / maxAll < TRUNCATE_BELOW_SPAN;
+  $: compararEixTruncatStore.set(axisTruncated);
 
   $: y = d3
     .scaleLinear()
-    .domain([0, maxYValue])
+    .domain([axisTruncated ? minAll - AXIS_PADDING * (maxAll - minAll) : 0, maxAll])
     .range([margin.top + innerHeight, margin.top])
-    .nice();
+    .nice(TICK_COUNT);
 
-  $: yTicks = d3.ticks(0, y.domain()[1], 3);
+  $: yTicks = d3.ticks(y.domain()[0], y.domain()[1], TICK_COUNT);
+
+  $: legendItems =
+    activeFilterType === "Tots"
+      ? []
+      : sortCategories(activeFilterType, categories).map((name) => ({
+          name,
+          color: getLineColor(
+            name,
+            sexeFilter,
+            activeFilterType,
+            groupByField,
+            categories,
+          ),
+        }));
 
   $: linePath = d3
     .line()
@@ -190,6 +241,9 @@
 
     return {
       name,
+      // Total de l'indicador a les vistes per edat, classe social i estudis:
+      // línia fina contínua.
+      isTotal: name === "Tots" && groupByField !== "Sexe",
       color: getLineColor(
         name,
         sexeFilter,
@@ -204,7 +258,9 @@
     };
   });
 
-  $: lineWidth = width < 480 ? 1.5 : 2;
+  // Línies de les categories: 2px a tots els amples (el total de les vistes
+  // per eix en fa 1).
+  const lineWidth = 2;
 
   // Spreads labels, already sorted by `y`, so that none is closer than
   // `minGap` to the next one, moving each as little as possible: a crowd of
@@ -288,8 +344,8 @@
   );
 </script>
 
-<div class="flex flex-col gap-4 items-center w-full">
-  <div class="flex flex-wrap gap-2 md:gap-9 items-center justify-center p-4">
+<div class="flex w-full flex-col items-center gap-4">
+  <div class="flex flex-wrap gap-2 md:gap-9 items-center justify-center">
     <select
       id="filter-sexe"
       aria-label="Sexe"
@@ -308,12 +364,15 @@
     </select>
 
     <ButtonGroup
-      class="*:ring-primary-700! gap-2 flex flex-wrap justify-center shadow-none"
+      class="*:ring-[#EA4D50]! gap-2 flex flex-wrap justify-center shadow-none"
     >
       {#each filterOptions as option}
+        {@const unavailable = option.key === "Edat" && !ageGroups}
         <Button
+          disabled={unavailable}
           class={`px-3 py-1.5 text-sm font-medium whitespace-nowrap border rounded-lg
-            ${activeFilterType === option.key ? lineChartButtonClasses.active : lineChartButtonClasses.inactive}`}
+            ${activeFilterType === option.key ? lineChartButtonClasses.active : lineChartButtonClasses.inactive}
+            ${unavailable ? "pointer-events-none opacity-40" : ""}`}
           on:click={() => (activeFilterType = option.key)}
         >
           {option.label}
@@ -331,9 +390,24 @@
     </button>
   </div>
 
+  <!-- Llegenda de les categories de l'eix triat, amb els colors del sexe triat. -->
+  <div class="flex min-h-[17px] flex-wrap items-center justify-center gap-3">
+    {#each legendItems as item (item.name)}
+      <div class="flex items-center gap-1.5">
+        <span
+          class="h-[3px] w-5 rounded-full"
+          style="background-color: {item.color}"
+        ></span>
+        <span class="font-inter text-[11px] font-semibold text-[#333333]">
+          {displayLabel(item.name)}
+        </span>
+      </div>
+    {/each}
+  </div>
+
   <div bind:clientWidth={containerWidth} class="w-full max-w-[750px]">
     <svg
-      class="block w-full h-auto"
+      class="block h-auto w-full overflow-visible"
       viewBox={`0 0 ${width} ${height}`}
       preserveAspectRatio="xMidYMid meet"
       aria-label="Gràfic de línies de l’indicador per any"
@@ -382,6 +456,8 @@
           </text>
         {/each}
 
+        <!-- Primer els contorns blancs de totes les línies i després les línies:
+             així el contorn d'una línia mai no es menja el gruix d'una altra. -->
         {#each series as s (s.name)}
           <path
             d={s.path}
@@ -391,10 +467,13 @@
             stroke-linejoin="round"
             fill="none"
           />
+        {/each}
+
+        {#each series as s (s.name)}
           <path
             d={s.path}
             stroke={s.color}
-            stroke-width={lineWidth}
+            stroke-width={s.isTotal ? 1 : lineWidth}
             stroke-linecap="round"
             stroke-linejoin="round"
             fill="none"
@@ -416,7 +495,7 @@
             y={label.y}
             text-anchor="end"
             dominant-baseline="middle"
-            fill={lineChartSvgColors.textFill}
+            fill={label.color}
             font-size={isSmall ? 10 : 12}
           >
             {fmtPct(label.value)}
@@ -438,7 +517,7 @@
             y={label.y}
             text-anchor="start"
             dominant-baseline="middle"
-            fill={lineChartSvgColors.textFill}
+            fill={label.color}
             font-size={isSmall ? 10 : 12}
           >
             {fmtPct(label.value)}
@@ -450,8 +529,8 @@
             text-anchor="start"
             dominant-baseline="middle"
             font-size={isSmall ? 10 : 12}
-            font-weight="600"
-            fill={label.color}
+            font-weight={label.name === "Tots" ? "400" : "700"}
+            fill={lineChartSvgColors.categoryLabel}
           >
             {displayLabel(label.name)}
           </text>

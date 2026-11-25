@@ -160,7 +160,7 @@
               x={x(0)}
               width={row.barWidth}
               height={row.barHeight}
-              fill="#EA4D50"
+              fill="#2E3A59"
             />
             <text
               x={row.labelX}

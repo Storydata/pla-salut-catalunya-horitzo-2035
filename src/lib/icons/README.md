@@ -10,7 +10,7 @@ proyecto). Se usan siempre a través de un único componente:
 </script>
 
 <Icon name="chevron-down" />
-<Icon name="heart-pulse" class="h-6 w-6" color="#00ADAB" />
+<Icon name="heart-pulse" class="h-6 w-6" color="#26AAAA" />
 <Icon name="chevron-down" size={24} strokeWidth={1.5} />
 ```
 

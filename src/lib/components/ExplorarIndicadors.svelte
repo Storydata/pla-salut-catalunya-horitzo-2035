@@ -8,6 +8,7 @@
     perfilStatStore,
     perfilMargeStore,
     compararMargeStore,
+    compararEixTruncatStore,
     datawrapperStore,
     objectiuFontStore,
     objectiuIndicadorStore,
@@ -134,16 +135,22 @@
              sota les pestanyes (mai centrat verticalment, per això no hi ha
              `justify-center` aquí — un contingut curt no ha de generar un
              buit variable per sota de les pestanyes). -->
-        <div class="chart-stage flex flex-col">
+        <!-- Només la comparació ajusta l'alçada al contingut (peu a 14px del
+             gràfic); les altres vistes mantenen l'alçada fixa. -->
+        <div
+          class="flex flex-col {activeKey === 'comparar'
+            ? 'gap-4 pb-3.5'
+            : 'chart-stage'}"
+        >
           {#if activeKey !== "general"}
             <IndicatorHeader
               value={headerValue}
               showTotal={activeKey !== "perfil"}
               showTotalCategoria={activeKey !== "perfil"}
-              valueColor={activeKey === "perfil" ? "#2E3A59" : "#EA4D50"}
               showInfoIcon={activeKey !== "perfil"}
               compact={activeKey === "perfil"}
               showValue={activeKey !== "comparar"}
+              evolucio={activeKey === "comparar"}
               indicatorName={activeKey === "perfil"
                 ? $objectiuIndicadorStore
                 : undefined}
@@ -161,6 +168,9 @@
           marge={footnoteMarge}
           margeMax={footnoteMargeMax}
           font={$objectiuFontStore ?? undefined}
+          note={activeKey === "comparar" && $compararEixTruncatStore
+            ? "L’eix no comença a 0"
+            : ""}
         />
       </div>
     {/if}

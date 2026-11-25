@@ -1,14 +1,11 @@
 <script>
   import BubbleContent from "./BubbleContent.svelte";
 
-  // { icon, stat, unit?, text, label, color, textColor?, size: "sm" | "lg" }
-  // `unit` va sota la xifra (només les dades que no són un %); `textColor`
-  // és el color de la icona i dels textos (blanc si no es dóna).
+  // { icon, stat, unit?, text, label, color, size: "sm" | "lg" }
+  // `unit` va sota la xifra (només les dades que no són un %).
   export let bubble;
   export let delay = 0; // ms d'espera abans de l'animació d'entrada
   export let onSelect = null; // sense detall: la bombolla no és clicable
-
-  $: textColor = bubble.textColor ?? "white";
 
   // Diàmetre de la bombolla gran (responsive). La petita és una fracció fixa
   // de la gran, no un clamp propi: així la proporció es manté igual a tots
@@ -29,7 +26,7 @@
   const CIRCLE =
     "bubble flex flex-shrink-0 flex-col items-center justify-start rounded-full";
 
-  $: style = `--u: ${UNIT}; width: ${DIAMETER[bubble.size]}; height: ${DIAMETER[bubble.size]}; background-color: ${bubble.color}; color: ${textColor};`;
+  $: style = `--u: ${UNIT}; width: ${DIAMETER[bubble.size]}; height: ${DIAMETER[bubble.size]}; background-color: ${bubble.color};`;
 </script>
 
 <div
@@ -46,11 +43,11 @@
       {style}
       aria-label={bubble.label}
     >
-      <BubbleContent {bubble} {textColor} />
+      <BubbleContent {bubble} />
     </button>
   {:else}
     <div class={CIRCLE} {style}>
-      <BubbleContent {bubble} {textColor} />
+      <BubbleContent {bubble} />
     </div>
   {/if}
 </div>
@@ -58,7 +55,7 @@
 <style>
   /* Mides del model de disseny (cercle de 166px), expressades en --u. */
   .bubble {
-    padding-top: calc(var(--u) * 16);
+    padding-top: calc(var(--u) * 14);
   }
 
   @keyframes -global-bubbleFadeIn {

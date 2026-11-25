@@ -125,7 +125,7 @@
           >
             <Icon
               name="activity"
-              class="h-6 w-6 text-[#ff8f68] md:h-10 md:w-10"
+              class="h-6 w-6 text-[#ff9671] md:h-10 md:w-10"
             />
           </div>
         </div>
@@ -146,7 +146,7 @@
           >
             <Icon
               name="search-check"
-              class="h-6 w-6 text-[#5eebef] md:h-10 md:w-10"
+              class="h-6 w-6 text-[#53e6ea] md:h-10 md:w-10"
             />
           </div>
         </div>
@@ -167,7 +167,7 @@
           >
             <Icon
               name="user-round-group"
-              class="h-6 w-6 text-[#7d4184] md:h-10 md:w-10"
+              class="h-6 w-6 text-[#754480] md:h-10 md:w-10"
             />
           </div>
         </div>

@@ -35,7 +35,7 @@
 <div
   bind:this={siteHeader}
   id="site-header"
-  class="sticky top-0 z-50 [--page-margin:1rem] lg:[--page-margin:10%]"
+  class="sticky top-0 z-50"
 >
   <Header />
   <Navigation />

@@ -1,6 +1,7 @@
 <script>
   // Orientació del Pla de salut. Horitzó 2035
   import { onMount } from "svelte";
+  import { fade } from "svelte/transition";
   // Bloc d'introducció: títol sticky + text + tres il·lustracions que són
   // enllaços a la seva part de la pàgina.
   import OrientacioPrincipis from "$lib/assets/Orientacio-principis.svg";
@@ -8,6 +9,10 @@
   import OrientacioAvads from "$lib/assets/Orientacio-avads.svg";
   import Icon from "$lib/icons/Icon.svelte";
   import MortalitatEvitable from "$lib/assets/Mortalitat-evitable-sexe.svg";
+
+  // Els salts de línia (\n) es respecten amb `whitespace-pre-line`.
+  const introduccio =
+    "El Pla de salut de Catalunya Horitzó 2035 suposa un canvi de mirada. Aposta per actuar sobre les causes, els factors i els determinants de la salut i prioritza les intervencions que han demostrat ser efectives i eficients en generar un major impacte en la salut i el benestar de la ciutadania.\nEl Pla promou un enfocament ecosistèmic que integra actuacions a nivell individual i comunitari, entorns, regulació, polítiques comercials, tecnologia i dades, i organització i gestió del sistema de salut.\nL’objectiu és transformar els entorns, territoris i condicions de vida per fer que l’opció saludable sigui la més fàcil, equitativa i accessible per a tothom; i orientar el sistema de salut cap a la generació de valor, mitjançant la millora dels resultats en salut, el benestar i la qualitat de vida de la població.";
 
   const blocs = [
     {
@@ -29,12 +34,44 @@
 
   // Els salts de línia (\n) es respecten amb `whitespace-pre-line`.
   const principis = [
-    { icon: "settings_accessibility", text: "Centralitat de la persona\ni respecte a l’autonomia" },
-    { icon: "vertical_distribute", text: "Justícia i equitat" },
-    { icon: "volunteer_activism", text: "Solidaritat i cohesió social" },
-    { icon: "nest_eco_leaf", text: "Sostenibilitat i responsabilitat\nenvers les generacions futures" },
-    { icon: "rocket_launch", text: "Progrés i responsabilitat\ncompartida" },
+    {
+      icon: "settings_accessibility",
+      text: "Centralitat de la persona\ni respecte a l’autonomia",
+      descripcio:
+        "Situar les persones al centre de les decisions, respectant la seva dignitat, autonomia, diversitat i capacitat de participar en les decisions sobre la seva salut i benestar al llarg del curs de vida.",
+    },
+    {
+      icon: "vertical_distribute",
+      text: "Justícia i equitat",
+      descripcio:
+        "Garantir oportunitats equitatives de salut i benestar per a tothom, reduint les desigualtats i adaptant les respostes a les diferents necessitats i situacions de vulnerabilitat.",
+    },
+    {
+      icon: "volunteer_activism",
+      text: "Solidaritat i cohesió social",
+      descripcio:
+        "Enfortir les relacions, les comunitats i el suport mutu per afavorir una societat més inclusiva, cohesionada i protectora de la salut i el benestar.",
+    },
+    {
+      icon: "nest_eco_leaf",
+      text: "Sostenibilitat i responsabilitat\nenvers les generacions futures",
+      descripcio:
+        "Preservar els recursos socials, econòmics i ambientals, promovent un sistema de salut sostenible i responsable amb la salut de les generacions futures i del planeta.",
+    },
+    {
+      icon: "rocket_launch",
+      text: "Progrés i responsabilitat\ncompartida",
+      descripcio:
+        "Entendre la salut com un motor de progrés i benestar col·lectiu, assumint que la seva millora és una responsabilitat compartida entre les polítiques públiques, els serveis, les comunitats i els diferents sectors de la societat.",
+    },
   ];
+
+  // Principi obert al popup (índex) o null.
+  let obert = null;
+
+  function alternaPrincipi(i) {
+    obert = obert === i ? null : i;
+  }
 
   let avadFrame;
 
@@ -71,19 +108,9 @@
       <!-- Text introductori -->
       <div class="mx-auto max-w-[680px]">
         <p
-          class="text-center font-['Inter',sans-serif] text-[15px] font-normal leading-[1.65] text-[#2E3A59] md:text-[18px] md:leading-[1.8]"
+          class="whitespace-pre-line text-center font-['Inter',sans-serif] text-[15px] font-normal leading-[1.65] text-[#2E3A59] md:text-[18px] md:leading-[1.8]"
         >
-          El Pla de salut de Catalunya Horitzó 2035 suposa un canvi de mirada.
-          Aposta per actuar sobre les causes, els factors i els determinants de
-          la salut i prioritza les intervencions que han demostrat ser efectives
-          i eficients en generar un major impacte en la salut i el benestar de
-          la ciutadania.<br> El Pla promou un enfocament ecosistèmic que integra 
-          actuacions a nivell individual i comunitari, entorns, regulació, polítiques 
-          comercials, tecnologia i dades, i organització i gestió del sistema de salut. <br> 
-          L’objectiu és transformar els entorns, territoris i condicions de vida per 
-          fer que l’opció saludable sigui la més fàcil, equitativa i accessible per a 
-          tothom; i orientar el sistema de salut cap a la generació de valor, mitjançant 
-          la millora dels resultats en salut, el benestar i la qualitat de vida de la població.
+          {introduccio}
         </p>
       </div>
 
@@ -116,24 +143,49 @@
 </div>
 
 <!-- Principis etics i Valors -->
+<svelte:window on:keydown={(e) => e.key === "Escape" && (obert = null)} />
+
+<!-- A escriptori el popup de cada principi es posiciona en vertical segons el
+     seu lloc a la llista: l'últim s'alinea per baix amb el seu botó (el final
+     de la llista), el primer queda a 24px de dalt de la secció i els altres
+     es reparteixen entre tots dos. Per sota de lg va en flux normal i el
+     popup s'obre sota el seu principi. -->
 <section
   id="principis-etics-i-valors"
-  class="w-full scroll-mt-[var(--site-header-h)] pt-12 pb-20"
+  class="relative w-full scroll-mt-[var(--site-header-h)] pb-20 pt-[var(--section-top-gap)] lg:pb-0"
+  style="--last: {principis.length - 1}"
 >
-  <div class="container mx-auto px-4">
-    <p class="section-subtitle">
-      Principis ètics i valors
-    </p>
-
-    <!-- Llista vertical: a escriptori el bloc fa 475px d'alt i els 5 elements
-         es reparteixen en aquesta alçada. -->
-    <ul
-      class="mx-auto mt-8 flex w-fit flex-col gap-6 lg:h-[475px] lg:justify-between lg:gap-0"
+  <div class="px-[var(--page-margin)]">
+    <p class="section-subtitle">Principis ètics i valors</p>
+    <p
+      class="mt-2 text-[11px] font-normal uppercase tracking-[0.5px] text-[#828898]"
     >
-      {#each principis as principi}
-        <li class="flex items-center gap-4 lg:gap-6">
+      Clica per veure més informació
+    </p>
+  </div>
+
+  <!-- A escriptori el bloc fa 475px d'alt i els 5 elements es reparteixen en
+       aquesta alçada. -->
+  <ul
+    class="mt-6 flex flex-col gap-6 px-[var(--page-margin)] lg:ml-[25%] lg:mt-4 lg:h-[475px] lg:w-fit lg:justify-between lg:gap-0 lg:px-0"
+  >
+    {#each principis as principi, i}
+      <li style="--i: {i}">
+        <button
+          type="button"
+          class="group flex origin-left cursor-pointer items-center gap-4 text-left transition-[transform,opacity] duration-300 hover:scale-105 lg:gap-6 {obert ===
+          i
+            ? 'scale-105'
+            : ''} {obert !== null && obert !== i ? 'opacity-30' : ''}"
+          aria-expanded={obert === i}
+          aria-controls="principi-{i}"
+          on:click={() => alternaPrincipi(i)}
+        >
           <span
-            class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#ff8f68] lg:h-20 lg:w-20"
+            class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#FF9671] lg:h-20 lg:w-20 {obert ===
+            i
+              ? ''
+              : 'animate-pulse-slow group-hover:animate-none'}"
           >
             <Icon name={principi.icon} class="h-6 w-6 text-white lg:h-8 lg:w-8" />
           </span>
@@ -142,10 +194,34 @@
           >
             {principi.text}
           </span>
-        </li>
-      {/each}
-    </ul>
-  </div>
+        </button>
+
+        {#if obert === i}
+          <div
+            id="principi-{i}"
+            class="mt-4 w-full rounded-2xl bg-white p-[30px] text-left shadow-xl lg:absolute lg:left-[55%] lg:z-10 lg:mt-0 lg:min-h-[250px] lg:w-[33%] lg:bottom-[calc((var(--last)_-_var(--i))_*_(100%_-_274px)_/_var(--last))]"
+            transition:fade={{ duration: 200 }}
+          >
+            <div class="flex items-center gap-4">
+              <span
+                class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#FF9671]"
+              >
+                <Icon name={principi.icon} class="h-6 w-6 text-white" />
+              </span>
+              <h3
+                class="whitespace-pre-line text-[18px] font-bold leading-tight text-[#2E3A59]"
+              >
+                {principi.text}
+              </h3>
+            </div>
+            <p class="mt-3 leading-relaxed text-[#2E3A59]">
+              {principi.descripcio}
+            </p>
+          </div>
+        {/if}
+      </li>
+    {/each}
+  </ul>
 </section>
 
 <!-- Mortalitat evitable -->

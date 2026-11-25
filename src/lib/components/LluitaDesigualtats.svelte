@@ -99,7 +99,7 @@
     <!-- En mòbil, el botó de tornar va a l'esquerra del títol, sense empènyer el
          contingut cap avall; des de lg va a l'esquerra del primer botó. -->
     <div
-      class="mb-8 flex items-center justify-center gap-3 px-4 pt-[var(--section-top-gap)] text-center"
+      class="mb-2.5 flex items-center justify-center gap-3 px-4 pt-[var(--section-top-gap)] text-center"
     >
       <BackButton on:click={onClose} class="flex lg:hidden" />
       <p

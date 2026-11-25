@@ -26,6 +26,18 @@ body {
   overflow-x: clip;
 }
 
+/* Marge lateral de la web (capçalera, menú, títols de secció): una sola
+   definició, perquè la facin servir tots els components. */
+:root {
+  --page-margin: 1rem;
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --page-margin: 10%;
+  }
+}
+
 /* Titol de seccio (el de cada enllac del menu superior): mida fixa, que
    nomes canvia al breakpoint md (cap escalat continu amb l'ample). */
 .section-title {
