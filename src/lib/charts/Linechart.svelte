@@ -205,8 +205,7 @@
   // and for the values and names right of the last ones.
   $: xInset = isSmall ? 32 : 40;
   $: leaderLength = isSmall ? 8 : 10;
-  // Width kept for a value ("12,3") before the name of its category.
-  $: valueSlot = isSmall ? 24 : 30;
+  $: labelFontSize = isSmall ? 10 : 12;
 
   $: x = d3
     .scaleTime()
@@ -343,6 +342,17 @@
     s.points.length > 1 ? s.points[0] : null,
   );
   $: lastLabels = endpointLabels(series, x, y, labelGap, (s) => s.last);
+  // Width kept for the longest value before the name of its category, so the
+  // names stay aligned and never touch the figures (about 0.6 em per
+  // character, plus a space).
+  $: valueSlot =
+    Math.max(
+      ...lastLabels.map((label) => fmtValue(label.value, info.unit).length),
+      0,
+    ) *
+      labelFontSize *
+      0.6 +
+    labelFontSize * 0.5;
 
   // Values of the years in between, just above each point and spread apart per
   // year.
