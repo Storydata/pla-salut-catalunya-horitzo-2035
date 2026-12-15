@@ -3,6 +3,7 @@
   import MapHomes from "./MapHomes.svelte";
   import Legend from "$lib/charts/Dades_generals/LegendMap.svelte";
   import { DONES_PALETTE, HOMES_PALETTE } from "./colorPalettes.js";
+  import { sexName } from "$lib/charts/chartHelpers";
 
   export let dataRaw = [];
   export let info;
@@ -48,12 +49,12 @@
   <div class="flex flex-col items-center sm:flex-row sm:justify-center sm:gap-[35px]">
     <div class="w-full min-w-0 max-w-[250px] lg:max-w-[205px]">
       <MapDones {dataRaw} {info} colorPalette={DONES_PALETTE} />
-      <h3 class="text-[#616161] text-sm text-center">Dones</h3>
+      <h3 class="text-[#616161] text-sm text-center">{sexName("Dona", info.infantil, true)}</h3>
     </div>
     {#if showHomes}
       <div class="w-full min-w-0 max-w-[250px] lg:max-w-[205px]">
         <MapHomes {dataRaw} {info} colorPalette={HOMES_PALETTE} />
-        <h3 class="text-[#616161] text-sm text-center">Homes</h3>
+        <h3 class="text-[#616161] text-sm text-center">{sexName("Home", info.infantil, true)}</h3>
       </div>
     {/if}
   </div>

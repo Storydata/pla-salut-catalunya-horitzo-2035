@@ -109,23 +109,26 @@
         "numero": "16",
         "label": "Superar el 65 % de lactància materna exclusiva en nadons",
         "indicador": "% de nadons amb lactància materna exclusiva als 6 mesos",
-        "font": "Sistema d’informació dels serveis d’atenció primària"
+        "font": "Sistema d’informació dels serveis d’atenció primària",
+        "infantil": true
       },
       {
         "numero": "17",
         "label": "Superar el 70 % de població infantil lliure de càries",
         "indicador": "% de persones de 1-14 anys sense càries",
-        "font": "Sistema d’informació dels serveis d’atenció primària"
+        "font": "Sistema d’informació dels serveis d’atenció primària",
+        "infantil": true
       },
       {
         "numero": "18.1",
-        "label": "Superar el 15 % de consum diari de fruita i/o verdura en la població infantil i adulta (1)",
+        "label": "Superar el 15 % de consum diari de fruita i/o verdura en la població infantil",
         "indicador": "% de persones de 3 a 14 anys que mengen 5 racions de fruita i/o verdura diàriament",
-        "font": "Enquesta de salut de Catalunya"
+        "font": "Enquesta de salut de Catalunya",
+        "infantil": true
       },
       {
         "numero": "18.2",
-        "label": "Superar el 15 % de consum diari de fruita i/o verdura en la població infantil i adulta (2)",
+        "label": "Superar el 15 % de consum diari de fruita i/o verdura en la població adulta",
         "indicador": "% de persones de 15 anys i més que mengen 5 racions de fruita i/o verdura diàriament",
         "font": "Enquesta de salut de Catalunya"
       },
@@ -133,13 +136,15 @@
         "numero": "19",
         "label": "Reduir per sota del 25 % el consum d’aliments alts en sucres, greixos no saludables i sal en la població infantil, i reduir-ne les desigualtats",
         "indicador": "% de persones de 3-14 anys que consumeixen aliments alts en sucres, greixos no saludables i sal",
-        "font": "Enquesta de salut de Catalunya"
+        "font": "Enquesta de salut de Catalunya",
+        "infantil": true
       },
       {
         "numero": "20",
         "label": "Reduir per sota del 4 % el consum diari de begudes ensucrades en la població infantil, i reduir-ne les desigualtats",
         "indicador": "% de persones de 3-14 anys que consumeixen begudes ensucrades diàriament",
-        "font": "Enquesta de salut de Catalunya"
+        "font": "Enquesta de salut de Catalunya",
+        "infantil": true
       },
       {
         "numero": "21",
@@ -151,7 +156,8 @@
         "numero": "22",
         "label": "Reduir per sota del 30 % l’excés de pes en la població infantil, i reduir-ne les desigualtats",
         "indicador": "% de persones de 6-12 anys amb excés de pes",
-        "font": "Enquesta de salut de Catalunya"
+        "font": "Enquesta de salut de Catalunya",
+        "infantil": true
       },
       {
         "numero": "23",
@@ -163,7 +169,8 @@
         "numero": "24",
         "label": "Superar el 40 % d’oci actiu en la població infantil, i reduir-ne les desigualtats",
         "indicador": "% de persones de 3-14 anys que realitzen oci actiu",
-        "font": "Enquesta de salut de Catalunya"
+        "font": "Enquesta de salut de Catalunya",
+        "infantil": true
       },
       {
         "numero": "25",
@@ -173,13 +180,14 @@
       },
       {
         "numero": "26.1",
-        "label": "Superar el 80 % d’hores de son recomanades en la població infantil i adulta (1)",
+        "label": "Superar el 80 % d’hores de son recomanades en la població infantil",
         "indicador": "% de persones de 3-14 anys que dormen les hores recomanades",
-        "font": "Enquesta de salut de Catalunya"
+        "font": "Enquesta de salut de Catalunya",
+        "infantil": true
       },
       {
         "numero": "26.2",
-        "label": "Superar el 80 % d’hores de son recomanades en la població infantil i adulta (2)",
+        "label": "Superar el 80 % d’hores de son recomanades en la població adulta",
         "indicador": "% de persones de 15 anys i més que dormen les hores recomanades",
         "font": "Enquesta de salut de Catalunya"
       },
@@ -187,19 +195,22 @@
         "numero": "27",
         "label": "Reduir per sota del 3 % l’exposició al fum ambiental en la població infantil",
         "indicador": "% de persones de 0-14 anys no fumadores exposades al fum ambiental de tabac a casa",
-        "font": "Enquesta de salut de Catalunya"
+        "font": "Enquesta de salut de Catalunya",
+        "infantil": true
       },
       {
         "numero": "28",
         "label": "Reduir per sota de l’1 % el consum de tabac en l’alumnat de 2n d’ESO i per sota del 3 % en el de 4t d’ESO",
         "indicador": "% de persones de 2n i 4t d’ESO que fumen de tant en tant o diàriament",
-        "font": "Enquesta d’Educació, Salut i Social de la població adolescent de Catalunya"
+        "font": "Enquesta d’Educació, Salut i Social de la població adolescent de Catalunya",
+        "infantil": true
       },
       {
         "numero": "29",
         "label": "Reduir per sota de l’1 % el consum de cigarretes electròniques en l’alumnat de 2n d’ESO i per sota del 5 % en el de 4t d’ESO",
         "indicador": "% de persones de 2n i 4t d’ESO que fumen cigarretes electròniques de tant en tant o diàriament",
-        "font": "Enquesta d’Educació, Salut i Social de la població adolescent de Catalunya"
+        "font": "Enquesta d’Educació, Salut i Social de la població adolescent de Catalunya",
+        "infantil": true
       },
       {
         "numero": "30",
@@ -211,7 +222,8 @@
         "numero": "31",
         "label": "Reduir per sota de l’1,5 % el consum de risc d’alcohol en l’alumnat de 2n d’ESO i per sota del 12 % en el de 4t d’ESO",
         "indicador": "% de persones de 2n i 4t d’ESO que fan consum de risc d’alcohol (puntuació de 3 o més en test AUDIT-C)",
-        "font": "Enquesta d’Educació, Salut i Social de la població adolescent de Catalunya"
+        "font": "Enquesta d’Educació, Salut i Social de la població adolescent de Catalunya",
+        "infantil": true
       },
       {
         "numero": "32",
@@ -253,13 +265,15 @@
         "numero": "38",
         "label": "Mantenir almenys en el 97 % la cobertura de vacunació infantil contra la DTPa",
         "indicador": "% de persones d’1 any amb cobertura primovacunal en diftèria, tètanus i tos ferrina (DTPa)",
-        "font": "Sistema d’informació dels serveis d’atenció primària"
+        "font": "Sistema d’informació dels serveis d’atenció primària",
+        "infantil": true
       },
       {
         "numero": "39",
         "label": "Superar el 95 % de la cobertura de vacunació infantil contra la triple vírica",
         "indicador": "% de persones de 5 anys amb dues dosis de vacuna triple vírica",
-        "font": "Sistema d’informació dels serveis d’atenció primària"
+        "font": "Sistema d’informació dels serveis d’atenció primària",
+        "infantil": true
       },
       {
         "numero": "40",
@@ -300,7 +314,7 @@
       {
         "numero": "45",
         "label": "Reduir per sota del nivell actual les infeccions de transmissió sexual",
-        "indicador": "Taxa d’incidència d’infeccions de transmissió sexual\n(per 100.000 habitants)",
+        "indicador": "Taxa d’incidència d’infeccions de transmissió sexual\n(per 100.000 hab.)",
         "font": "Centre d’Estudis Epidemiològics de Catalunya"
       },
       {
@@ -312,19 +326,19 @@
       {
         "numero": "47",
         "label": "Reduir per sota del nivell actual la malaltia isquèmica del cor, i reduir-ne les desigualtats",
-        "indicador": "Taxa d’incidència de malaltia isquèmica del cor (per 100.000 habitants)",
+        "indicador": "Taxa d’incidència de malaltia isquèmica del cor (per 100.000 hab.)",
         "font": "Sistema Sanitari Integral d’Utilització Pública de Catalunya"
       },
       {
         "numero": "48",
         "label": "Tendir a l’eliminació del càncer de coll d’úter",
-        "indicador": "Taxa bruta d’incidència de càncer de coll d’úter (per 100.000 habitants)",
+        "indicador": "Taxa bruta d’incidència de càncer de coll d’úter (per 100.000 hab.)",
         "font": "Pla director d’Oncologia"
       },
       {
         "numero": "49",
         "label": "Tendir a l’eliminació de la infecció pel virus de l’hepatitis C",
-        "indicador": "Taxa d’incidència d’hepatitis C (per 100.000 habitants)",
+        "indicador": "Taxa d’incidència d’hepatitis C (per 100.000 hab.)",
         "font": "Malalties de Declaració Obligatòria"
       }
     ]

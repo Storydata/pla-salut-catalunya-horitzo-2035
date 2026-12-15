@@ -38,9 +38,13 @@ const BABY_INDICATORS = new Set(["16", "38"]);
 // Dades del glossari, per als CSV que no porten les columnes UNITAT_MIDA i FONT.
 const glossary = new Map(
   objectius.flatMap((group) =>
-    group.objectius.map(({ numero, indicador, font }) => [
+    group.objectius.map(({ numero, indicador, font, infantil }) => [
       numero,
-      { unit: indicador.startsWith("%") ? "%" : "/100.000 hab.", font },
+      {
+        unit: indicador.startsWith("%") ? "%" : "/100.000 hab.",
+        font,
+        infantil: Boolean(infantil),
+      },
     ]),
   ),
 );
@@ -88,6 +92,8 @@ function parseRows(text, number) {
     Tasa: toNumber(r.E), // marge d'error
     Unitat_mida: r.UNITAT_MIDA || defaults?.unit,
     Font: r.FONT || defaults?.font,
+    // Indicador de població infantil (marcat al glossari): "Nenes / Nens".
+    Infantil: defaults?.infantil ?? false,
   }));
 }
 

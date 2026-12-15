@@ -11,9 +11,26 @@ const colorMap = {
 export const getColor = (sex) => colorMap[sex];
 export const getColorLabel = getColor;
 
+// Com es diu cada sexe a la pantalla. Les dades i els filtres sempre porten
+// "Dona" / "Home"; als indicadors de població infantil es mostren com a
+// "Nena" / "Nen".
+const SEX_NAMES = {
+  Dona: { singular: "Dona", plural: "Dones" },
+  Home: { singular: "Home", plural: "Homes" },
+};
+const CHILD_SEX_NAMES = {
+  Dona: { singular: "Nena", plural: "Nenes" },
+  Home: { singular: "Nen", plural: "Nens" },
+};
+export const sexName = (sexe, infantil = false, plural = false) =>
+  (infantil ? CHILD_SEX_NAMES : SEX_NAMES)[sexe][plural ? "plural" : "singular"];
+
 // El valor intern "Tots" (a les dades i als filtres) es mostra com a "Total".
-export const displayLabel = (value) =>
-  typeof value === "string" ? value.replace(/^Tots\b/, "Total") : value;
+export const displayLabel = (value, infantil = false) => {
+  if (typeof value !== "string") return value;
+  if (infantil && value in CHILD_SEX_NAMES) return sexName(value, true);
+  return value.replace(/^Tots\b/, "Total");
+};
 
 export const lineChartButtonClasses = {
   active:

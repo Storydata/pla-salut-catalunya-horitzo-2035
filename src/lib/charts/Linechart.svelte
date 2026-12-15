@@ -410,7 +410,9 @@
       >
         {#each ["Dona", "Home", "Tots"].filter((o) => o === "Tots" || info.sexes.includes(o)) as option}
           <option value={option}>
-            {option === "Tots" ? `Sexe: ${displayLabel(option)}` : option}
+            {option === "Tots"
+              ? `Sexe: ${displayLabel(option)}`
+              : displayLabel(option, info.infantil)}
           </option>
         {/each}
       </select>
@@ -471,7 +473,7 @@
             style="background-color: {item.color}"
           ></span>
           <span class="font-inter text-[11px] font-semibold text-[#333333]">
-            {displayLabel(item.name)}
+            {displayLabel(item.name, info.infantil)}
           </span>
         </div>
       {/each}
@@ -605,7 +607,7 @@
             font-weight={label.name === "Tots" ? "400" : "700"}
             fill={lineChartSvgColors.categoryLabel}
           >
-            {displayLabel(label.name)}
+            {displayLabel(label.name, info.infantil)}
           </text>
         {/each}
 

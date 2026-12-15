@@ -1,16 +1,17 @@
 // Què té cada indicador, deduït del seu CSV: any, unitat i quines vistes es
 // poden dibuixar. Cada vista s'activa sola quan el CSV en porta les dades.
 import * as d3 from "d3";
-import { fmtPct } from "./chartHelpers";
+import { fmtPct, sexName } from "./chartHelpers";
 
 export const NO_TERRITORY_MESSAGE = "Dades no desagregades per territori.";
 export const NO_BREAKDOWN_MESSAGE =
   "Dades no desagregades per edat, nivell d’estudis, classe social ni origen.";
 export const NO_PROFILE_MESSAGE =
   "Aquest indicador no permet filtrar per perfil.";
-const SEX_ONLY_MESSAGES = {
-  Dona: "Aquest indicador només té dades de dones.",
-  Home: "Aquest indicador només té dades d’homes.",
+// "dones" -> "de dones"; "homes" -> "d’homes"; "nens" -> "de nens".
+const sexOnlyMessage = (sexe, infantil) => {
+  const name = sexName(sexe, infantil, true).toLowerCase();
+  return `Aquest indicador només té dades ${name.startsWith("h") ? "d’" : "de "}${name}.`;
 };
 
 const hasValue = (d) => typeof d.Indicador === "number" && d.Indicador > 0;
@@ -19,6 +20,8 @@ export function describeIndicator(rows) {
   const valid = rows.filter(hasValue);
   const year = d3.max(valid, (d) => +d.Any) ?? 2025;
   const unit = rows[0]?.Unitat_mida;
+  // Indicador de població infantil: els sexes es diuen "Nenes" / "Nens".
+  const infantil = Boolean(rows[0]?.Infantil);
   const sexes = ["Dona", "Home", "Tots"].filter((sexe) =>
     valid.some((d) => d.Sexe === sexe),
   );
@@ -31,7 +34,11 @@ export function describeIndicator(rows) {
     unit,
     isSurvey: Boolean(rows[0]?.Font?.startsWith("Enquesta de salut")),
     sexes,
-    sexOnlyMessage: sexes.length === 1 ? SEX_ONLY_MESSAGES[sexes[0]] : null,
+    infantil,
+    sexOnlyMessage:
+      sexes.length === 1 && sexes[0] !== "Tots"
+        ? sexOnlyMessage(sexes[0], infantil)
+        : null,
     hasTerritory: valid.some((d) => +d.Any === year && d.Regio !== "Catalunya"),
     hasBreakdown: valid.some(
       (d) =>

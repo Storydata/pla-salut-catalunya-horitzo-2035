@@ -1,7 +1,10 @@
 <script>
   import InfoPopover from "./InfoPopover.svelte";
+  import { sexName } from "./chartHelpers";
 
   export let sexes = ["Dona", "Home"];
+  // Indicador de població infantil: "Nenes" / "Nens" en lloc de "Dones" / "Homes".
+  export let infantil = false;
   export let showTotal = true;
   export let showTotalCategoria = false;
   const DEFAULT_COLORS = {
@@ -28,7 +31,7 @@
         class="h-[3px] w-5 rounded-full"
         style="background-color: {palette.dones}"
       ></span>
-      <span class="text-[#3F3F46] font-inter text-[13px]">Dones</span>
+      <span class="text-[#3F3F46] font-inter text-[13px]">{sexName("Dona", infantil, true)}</span>
     </div>
   {/if}
 
@@ -39,7 +42,7 @@
         class="h-[3px] w-5 rounded-full"
         style="background-color: {palette.homes}"
       ></span>
-      <span class="text-[#3F3F46] font-inter text-[13px]">Homes</span>
+      <span class="text-[#3F3F46] font-inter text-[13px]">{sexName("Home", infantil, true)}</span>
     </div>
   {/if}
 

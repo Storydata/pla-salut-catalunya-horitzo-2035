@@ -49,11 +49,12 @@
 <div>
   <FilterBar
     {filters}
+    infantil={Boolean(dataRaw[0]?.Infantil)}
     sexes={filterOptions.sexes}
     edats={filterOptions.edats}
     estudis={filterOptions.estudis}
     classes={filterOptions.classes}
     on:change={handleFilterChange}
   />
-  <PopulationGrid {populationData} />
+  <PopulationGrid {populationData} infantil={Boolean(dataRaw[0]?.Infantil)} />
 </div>

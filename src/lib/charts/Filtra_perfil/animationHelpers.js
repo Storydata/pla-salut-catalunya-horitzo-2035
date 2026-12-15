@@ -207,6 +207,45 @@ export function buildTargets(
   });
 }
 
+// Decides WHICH figure (element) takes each slot of the layout. A slot is
+// fixed by the layout (it shows the artwork of `items[i]`); what is chosen here
+// is the element that carries it, by handing the slot's item the `id` of that
+// element. Without this, an element always went to the slot of the same
+// order, so when a new filter left the list in the same order the figures
+// stayed put. Here every figure must end at least `minDistance` px away from
+// where it was; `previous` (id -> {x, y}, updated here) remembers where each
+// one was left. Slots are filled in random order with a random figure that is
+// far enough; if none is left that far, the farthest one takes it.
+export function assignFigureIds(items, slots, previous, minDistance) {
+  const free = items.map((item) => item.id);
+  const slotOrder = items.map((_, i) => i);
+  for (let i = slotOrder.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [slotOrder[i], slotOrder[j]] = [slotOrder[j], slotOrder[i]];
+  }
+
+  const distanceTo = (id, slot) => {
+    const from = previous.get(id);
+    return from ? Math.hypot(from.x - slot.x, from.y - slot.y) : Infinity;
+  };
+
+  const ids = [];
+  for (const s of slotOrder) {
+    const far = free.filter((id) => distanceTo(id, slots[s]) >= minDistance);
+    const farthest = free.reduce((a, b) =>
+      distanceTo(b, slots[s]) > distanceTo(a, slots[s]) ? b : a,
+    );
+    const pool = far.length ? far : [farthest];
+    const id = pool[Math.floor(Math.random() * pool.length)];
+    free.splice(free.indexOf(id), 1);
+    ids[s] = id;
+  }
+
+  previous.clear();
+  ids.forEach((id, s) => previous.set(id, { x: slots[s].x, y: slots[s].y }));
+  return items.map((item, s) => ({ ...item, id: ids[s] }));
+}
+
 // What each figure looked like when its last frame was drawn, so a new trip
 // (e.g. a filter changed halfway through the previous one) starts from there
 // instead of jumping. `slot` is where the still SVG is, `flyer` where the GIF

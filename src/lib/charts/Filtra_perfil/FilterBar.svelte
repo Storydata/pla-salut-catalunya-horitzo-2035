@@ -14,6 +14,8 @@
   export let sexes = [];
   export let estudis = [];
   export let classes = [];
+  // Indicador de població infantil: "Nena" / "Nen" a la llista de sexes.
+  export let infantil = false;
 
   const dispatch = createEventDispatcher();
 
@@ -46,7 +48,9 @@
     >
       {#each dim.options as option}
         <option value={option}>
-          {option === "Tots" ? `${dim.label}: ${displayLabel(option)}` : option}
+          {option === "Tots"
+            ? `${dim.label}: ${displayLabel(option)}`
+            : displayLabel(option, infantil)}
         </option>
       {/each}
     </select>

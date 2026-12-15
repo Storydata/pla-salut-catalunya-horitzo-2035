@@ -27,6 +27,7 @@
     fmtWithUnit,
     NO_PROFILE_MESSAGE,
   } from "$lib/charts/indicatorMeta";
+  import { sexName } from "$lib/charts/chartHelpers";
 
   const defaultOptions = [
     { key: "general", label: "Dades generals/Territori", chart: DadesGenerals },
@@ -71,7 +72,7 @@
     (catalunyaRows
       .map(
         (d) =>
-          `${d.Sexe === "Dona" ? "Dones" : "Homes"}: ${fmtWithUnit(d.Indicador, info.unit)}`,
+          `${sexName(d.Sexe, info.infantil, true)}: ${fmtWithUnit(d.Indicador, info.unit)}`,
       )
       .sort()
       .join(" · ") || undefined);

@@ -38,6 +38,7 @@
   <div class="flex flex-wrap justify-center gap-1 md:gap-5">
     <Legend
       sexes={info.sexes}
+      infantil={info.infantil}
       showTotal={showTotal && info.sexes.includes("Tots")}
       showTotalCategoria={showTotalCategoria && info.sexes.includes("Tots")}
       colors={evolucio ? lineChartLegendColors : undefined}

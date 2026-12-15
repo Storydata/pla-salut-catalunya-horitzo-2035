@@ -14,10 +14,13 @@
     layoutCenteredRows,
     getFigures,
     buildTargets,
+    assignFigureIds,
     animateFigures,
   } from "$lib/charts/Filtra_perfil/animationHelpers.js";
 
   export let populationData = [];
+  // Indicador de població infantil: les figures es diuen "Nena" / "Nen".
+  export let infantil = false;
 
   // ── 1. Responsive tracking ────────────────────────────────────────────
   // Everything else (figure size, spacing, how many fit per row) is derived
@@ -139,6 +142,23 @@
       ? excludedOffsetY + excludedLayout.totalHeight
       : LAYOUT_CONSTANTS.DEFAULT_GRID_HEIGHT;
 
+  // Which element carries each slot: always a different one from last time and
+  // at least one row away (see assignFigureIds), so figures always travel.
+  // `previousPositions` is only memory for that function, not reactive state.
+  const previousPositions = new Map();
+  $: slotTargets = buildTargets(
+    renderItems.map((item) => ({ isIncluded: item.isActive })),
+    includedLayout.positions,
+    excludedLayout.positions,
+    excludedOffsetY,
+  );
+  $: figureItems = assignFigureIds(
+    renderItems,
+    slotTargets,
+    previousPositions,
+    config.imageHeight + config.VERTICAL_SPACING,
+  );
+
   // The grid only has real content once renderItems resolves, but the
   // container div (below) is always mounted precisely so this re-measure
   // lands correctly the moment there's something to lay out.
@@ -193,8 +213,8 @@
 <div class="flex mt-5" bind:this={containerDiv}>
   {#if renderItems.length > 0}
     <div data-grid class="relative w-full" style="height: {gridHeight}px;">
-      {#each renderItems as item (item.id)}
-        <PopulationImage {item} height={config.imageHeight} />
+      {#each figureItems as item (item.id)}
+        <PopulationImage {item} height={config.imageHeight} {infantil} />
       {/each}
     </div>
   {:else if populationData.length === 0}

@@ -1,10 +1,12 @@
 <script>
+  import { displayLabel } from "../chartHelpers";
   // The artwork (static/animated src) and the on-screen width are resolved
   // by PopulationGrid before this component even mounts — see
   // artworkHelpers.js and imageDimensions.js. This component only paints.
   // Opacity and position are driven frame by frame by animationHelpers.js.
   export let item; // { id, sexe, edat, isActive, staticSrc, animatedSrc, width, fit }
   export let height;
+  export let infantil = false;
 
   // The still SVG of the figure that was here before this one (when the
   // filters change) stays on screen, fading out, while the new figure's GIF
@@ -26,7 +28,7 @@
   }
 
   function getCircleTitle(h) {
-    return `${h.sexe || "Inactive"}${h.edat ? ` (${h.edat})` : ""}`;
+    return `${h.sexe ? displayLabel(h.sexe, infantil) : "Inactive"}${h.edat ? ` (${h.edat})` : ""}`;
   }
 </script>
 
@@ -54,7 +56,7 @@
       bind:this={toImg}
       data-static-to
       src={item.staticSrc}
-      alt="{item.sexe} {item.edat}"
+      alt="{displayLabel(item.sexe, infantil)} {item.edat}"
       class="figure-img"
       style="position: relative; opacity: 1;"
     />

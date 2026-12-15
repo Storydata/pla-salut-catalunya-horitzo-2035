@@ -50,6 +50,7 @@ COLUMNS_OBJECTIUS = {
     "objectiu": "Objectiu de salut (web)",
     "indicador": "Indicador (web)",
     "font": "Font (web)",
+    "infantil": "Població infantil",
 }
 
 # E<eix>-A<línia>-I<intervenció>, p. ex. E1-A1-I01 (el número final pot tenir
@@ -343,6 +344,9 @@ def build_objectius(rows, report):
                 "label": str(r["objectiu"]).strip(),
                 "indicador": str(r["indicador"]).strip(),
                 "font": str(r["font"]).strip() if r["font"] else "Pendent",
+                # Indicadors de població infantil: les visualitzacions diuen
+                # "Nenes / Nens" en comptes de "Dones / Homes".
+                **({"infantil": True} if r["infantil"] == "Sí" else {}),
             }
         )
 

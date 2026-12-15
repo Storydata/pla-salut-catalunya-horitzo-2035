@@ -5,6 +5,7 @@
     barGroupsExtent,
     getColor,
     getColorLabel,
+    sexName,
     sexes,
   } from "../chartHelpers";
   import { axisSuffix, fmtValue } from "../indicatorMeta";
@@ -174,7 +175,7 @@
               }`}
         on:click={() => handleSort(option)}
       >
-        {option === "Dona" ? "ORDENAT PER DONES" : "ORDENAT PER HOMES"}
+        ORDENAT PER {sexName(option, info.infantil, true).toUpperCase()}
       </button>
     {/each}
   </div>
