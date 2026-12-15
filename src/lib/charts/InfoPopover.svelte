@@ -20,7 +20,7 @@
 
   {#if open}
     <div
-      class="absolute left-full top-0 ml-2 w-52 z-50 bg-[#F1F2F4] rounded-xl px-4 py-3 shadow-sm"
+      class="absolute right-0 top-full mt-2 md:left-full md:right-auto md:top-0 md:mt-0 md:ml-2 w-52 z-50 bg-[#F1F2F4] rounded-xl px-4 py-3 shadow-sm"
     >
       <div class="flex items-start gap-2">
         <p class="text-[#3F3F46] font-inter text-[11px] leading-snug">

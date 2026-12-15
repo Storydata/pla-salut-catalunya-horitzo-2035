@@ -12,7 +12,7 @@
 
   // Els salts de línia (\n) es respecten amb `whitespace-pre-line`.
   const introduccio =
-    "El Pla de salut de Catalunya Horitzó 2035 suposa un canvi de mirada. Aposta per actuar sobre les causes, els factors i els determinants de la salut i prioritza les intervencions que han demostrat ser efectives i eficients en generar un major impacte en la salut i el benestar de la ciutadania.\nEl Pla promou un enfocament ecosistèmic que integra actuacions a nivell individual i comunitari, entorns, regulació, polítiques comercials, tecnologia i dades, i organització i gestió del sistema de salut.\nL’objectiu és transformar els entorns, territoris i condicions de vida per fer que l’opció saludable sigui la més fàcil, equitativa i accessible per a tothom; i orientar el sistema de salut cap a la generació de valor, mitjançant la millora dels resultats en salut, el benestar i la qualitat de vida de la població.";
+    "El Pla de salut de Catalunya Horitzó 2035 suposa un canvi de mirada. Aposta per actuar sobre les causes, els factors i els determinants de la salut i prioritza les intervencions que han demostrat ser efectives i eficients en generar un major impacte en la salut i el benestar de la ciutadania.\nEl Pla promou un enfocament ecosistèmic que integra actuacions a escala individual i comunitària, així com entorns, regulació, polítiques comercials, tecnologia i dades, i l’organització i la gestió del sistema de salut.\nL’objectiu és transformar els entorns, territoris i condicions de vida per fer que l’opció saludable sigui la més fàcil, equitativa i accessible per a tothom; i orientar el sistema de salut cap a la generació de valor, mitjançant la millora dels resultats en salut, el benestar i la qualitat de vida de la població.";
 
   const blocs = [
     {
@@ -44,7 +44,7 @@
       icon: "vertical_distribute",
       text: "Justícia i equitat",
       descripcio:
-        "Garantir oportunitats equitatives de salut i benestar per a tothom, reduint les desigualtats i adaptant les respostes a les diferents necessitats i situacions de vulnerabilitat.",
+        "Garantir oportunitats equitatives de salut i benestar per a tothom, reduint les desigualtats i adaptant les respostes a les necessitats i situacions de vulnerabilitat.",
     },
     {
       icon: "volunteer_activism",
@@ -264,8 +264,8 @@
     <p
       class="mt-8 font-['Inter',sans-serif] text-[15px] font-normal leading-[1.65] text-[#2E3A59] md:text-[18px] md:leading-[1.8]"
     >
-      El Pla analitza amb dades de Catalunya els Anys de Vida Ajustats per
-      Discapacitat (AVAD) que es mostren a continuació.
+      El Pla analitza amb dades de Catalunya els anys de vida ajustats per
+      discapacitat (AVAD), que es mostren a continuació.
     </p>
 
     <div class="mx-auto mt-12 w-full md:w-[84%]">

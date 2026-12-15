@@ -4,16 +4,17 @@
     BAR_GROUP_PADDING,
     barGroupsExtent,
     displayLabel,
-    fmtPct,
     getColor,
     getColorLabel,
     sexes as sexOrder,
   } from "../chartHelpers";
+  import { axisSuffix, fmtValue } from "../indicatorMeta";
 
   export let title = "";
   export let rows = [];
   export let groupField = "";
   export let labelField = "";
+  export let unit;
 
   const margin = { top: 0, right: 40, bottom: 20, left: 80 };
   const fallbackWidth = 320;
@@ -134,7 +135,7 @@
               y={facet.labelY}
               dominant-baseline="middle"
               text-anchor="end"
-              font-size={width < 300 ? 8 : 9}
+              font-size={width < 300 ? 12 : 13}
               fill="#4C4F51"
             >
               {facet.label}
@@ -156,9 +157,9 @@
                   y={bar.labelY}
                   dominant-baseline="middle"
                   fill="#8B898E"
-                  font-size={width < 300 ? 8 : 9}
+                  font-size={width < 300 ? 10 : 11}
                 >
-                  {fmtPct(bar.value)}
+                  {fmtValue(bar.value, unit)}
                 </text>
               {/if}
             {/each}
@@ -179,10 +180,10 @@
               <text
                 y="16"
                 text-anchor="middle"
-                font-size={width < 300 ? 8 : 9}
+                font-size={width < 300 ? 10 : 11}
                 fill="#8B898E"
               >
-                {tick}&nbsp;%
+                {tick}{axisSuffix(unit)}
               </text>
             </g>
           {/each}

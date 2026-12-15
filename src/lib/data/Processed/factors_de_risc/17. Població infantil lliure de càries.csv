@@ -1,0 +1,56 @@
+"ANY","ANY_MIN","ANY_ALL","INDICADOR","RS","EDAT","SEXE","ESTUDIS","CLASSE","ORIGEN","N","R","ICI","ICS","E"
+2023,"2023","2023","LLIURE_CARIES","All","All","All","All","All","All",516543,61.57,NA,NA,NA
+2023,"2023","2023","LLIURE_CARIES","Alt Pirineu i Aran","All","All","All","All","All",4825,56.15,NA,NA,NA
+2023,"2023","2023","LLIURE_CARIES","Barcelona Ciutat","All","All","All","All","All",74416,65.14,NA,NA,NA
+2023,"2023","2023","LLIURE_CARIES","Barcelona Metropolitana Nord","All","All","All","All","All",141908,61.59,NA,NA,NA
+2023,"2023","2023","LLIURE_CARIES","Barcelona Metropolitana Sud","All","All","All","All","All",79846,63.59,NA,NA,NA
+2023,"2023","2023","LLIURE_CARIES","Camp de Tarragona","All","All","All","All","All",39495,62.84,NA,NA,NA
+2023,"2023","2023","LLIURE_CARIES","Catalunya Central","All","All","All","All","All",32798,61.3,NA,NA,NA
+2023,"2023","2023","LLIURE_CARIES","Girona","All","All","All","All","All",72105,56.32,NA,NA,NA
+2023,"2023","2023","LLIURE_CARIES","Lleida","All","All","All","All","All",26757,59.73,NA,NA,NA
+2023,"2023","2023","LLIURE_CARIES","Penedès","All","All","All","All","All",31950,62.22,NA,NA,NA
+2023,"2023","2023","LLIURE_CARIES","Terres de l'Ebre","All","All","All","All","All",12443,58.49,NA,NA,NA
+2024,"2024","2024","LLIURE_CARIES","All","All","All","All","All","All",587041,62.37,NA,NA,NA
+2024,"2024","2024","LLIURE_CARIES","Alt Pirineu i Aran","All","All","All","All","All",5471,56.53,NA,NA,NA
+2024,"2024","2024","LLIURE_CARIES","Barcelona Ciutat","All","All","All","All","All",88116,66.3,NA,NA,NA
+2024,"2024","2024","LLIURE_CARIES","Barcelona Metropolitana Nord","All","All","All","All","All",163233,62.64,NA,NA,NA
+2024,"2024","2024","LLIURE_CARIES","Barcelona Metropolitana Sud","All","All","All","All","All",88182,64.57,NA,NA,NA
+2024,"2024","2024","LLIURE_CARIES","Camp de Tarragona","All","All","All","All","All",46175,62.65,NA,NA,NA
+2024,"2024","2024","LLIURE_CARIES","Catalunya Central","All","All","All","All","All",36464,61.46,NA,NA,NA
+2024,"2024","2024","LLIURE_CARIES","Girona","All","All","All","All","All",77532,57.53,NA,NA,NA
+2024,"2024","2024","LLIURE_CARIES","Lleida","All","All","All","All","All",31049,59.09,NA,NA,NA
+2024,"2024","2024","LLIURE_CARIES","Penedès","All","All","All","All","All",36242,63.03,NA,NA,NA
+2024,"2024","2024","LLIURE_CARIES","Terres de l'Ebre","All","All","All","All","All",14577,57.03,NA,NA,NA
+2025,"2025","2025","LLIURE_CARIES","All","All","0","All","All","All",331044,62.11,NA,NA,NA
+2025,"2025","2025","LLIURE_CARIES","All","All","1","All","All","All",309570,62.51,NA,NA,NA
+2025,"2025","2025","LLIURE_CARIES","All","All","All","All","All","All",640614,62.31,NA,NA,NA
+2025,"2025","2025","LLIURE_CARIES","Alt Pirineu i Aran","All","0","All","All","All",3068,57.04,NA,NA,NA
+2025,"2025","2025","LLIURE_CARIES","Alt Pirineu i Aran","All","1","All","All","All",2909,55.65,NA,NA,NA
+2025,"2025","2025","LLIURE_CARIES","Alt Pirineu i Aran","All","All","All","All","All",5977,56.37,NA,NA,NA
+2025,"2025","2025","LLIURE_CARIES","Barcelona Ciutat","All","0","All","All","All",51954,67.27,NA,NA,NA
+2025,"2025","2025","LLIURE_CARIES","Barcelona Ciutat","All","1","All","All","All",48531,67.33,NA,NA,NA
+2025,"2025","2025","LLIURE_CARIES","Barcelona Ciutat","All","All","All","All","All",100485,67.3,NA,NA,NA
+2025,"2025","2025","LLIURE_CARIES","Barcelona Metropolitana Nord","All","0","All","All","All",91330,62.33,NA,NA,NA
+2025,"2025","2025","LLIURE_CARIES","Barcelona Metropolitana Nord","All","1","All","All","All",85766,62.48,NA,NA,NA
+2025,"2025","2025","LLIURE_CARIES","Barcelona Metropolitana Nord","All","All","All","All","All",177096,62.4,NA,NA,NA
+2025,"2025","2025","LLIURE_CARIES","Barcelona Metropolitana Sud","All","0","All","All","All",48554,64.17,NA,NA,NA
+2025,"2025","2025","LLIURE_CARIES","Barcelona Metropolitana Sud","All","1","All","All","All",45698,64.83,NA,NA,NA
+2025,"2025","2025","LLIURE_CARIES","Barcelona Metropolitana Sud","All","All","All","All","All",94252,64.49,NA,NA,NA
+2025,"2025","2025","LLIURE_CARIES","Camp de Tarragona","All","0","All","All","All",26190,61.48,NA,NA,NA
+2025,"2025","2025","LLIURE_CARIES","Camp de Tarragona","All","1","All","All","All",24360,61.7,NA,NA,NA
+2025,"2025","2025","LLIURE_CARIES","Camp de Tarragona","All","All","All","All","All",50550,61.58,NA,NA,NA
+2025,"2025","2025","LLIURE_CARIES","Catalunya Central","All","0","All","All","All",20776,60.57,NA,NA,NA
+2025,"2025","2025","LLIURE_CARIES","Catalunya Central","All","1","All","All","All",19064,62.31,NA,NA,NA
+2025,"2025","2025","LLIURE_CARIES","Catalunya Central","All","All","All","All","All",39840,61.4,NA,NA,NA
+2025,"2025","2025","LLIURE_CARIES","Girona","All","0","All","All","All",42263,57.24,NA,NA,NA
+2025,"2025","2025","LLIURE_CARIES","Girona","All","1","All","All","All",39369,57.96,NA,NA,NA
+2025,"2025","2025","LLIURE_CARIES","Girona","All","All","All","All","All",81632,57.59,NA,NA,NA
+2025,"2025","2025","LLIURE_CARIES","Lleida","All","0","All","All","All",17506,57.63,NA,NA,NA
+2025,"2025","2025","LLIURE_CARIES","Lleida","All","1","All","All","All",16450,57.6,NA,NA,NA
+2025,"2025","2025","LLIURE_CARIES","Lleida","All","All","All","All","All",33956,57.62,NA,NA,NA
+2025,"2025","2025","LLIURE_CARIES","Penedès","All","0","All","All","All",20994,62.31,NA,NA,NA
+2025,"2025","2025","LLIURE_CARIES","Penedès","All","1","All","All","All",19520,63.35,NA,NA,NA
+2025,"2025","2025","LLIURE_CARIES","Penedès","All","All","All","All","All",40514,62.81,NA,NA,NA
+2025,"2025","2025","LLIURE_CARIES","Terres de l'Ebre","All","0","All","All","All",8409,56.99,NA,NA,NA
+2025,"2025","2025","LLIURE_CARIES","Terres de l'Ebre","All","1","All","All","All",7903,56.27,NA,NA,NA
+2025,"2025","2025","LLIURE_CARIES","Terres de l'Ebre","All","All","All","All","All",16312,56.64,NA,NA,NA

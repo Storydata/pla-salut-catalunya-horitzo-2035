@@ -128,11 +128,12 @@
         />
         <h2 class="text-[#2E3A59] pt-2 font-bold mb-3">Context</h2>
         <p class="text-[#2E3A59] leading-relaxed">
-          La població de Catalunya ha crescut considerablement els darrers 4
-          anys. Les projeccions poblacionals de l’Idescat ja mostraven aquesta
+          La població de Catalunya ha crescut considerablement en els darrers
+          quatre anys. Les projeccions poblacionals de l’Idescat ja mostraven
+          aquesta
           tendència creixent i aquest augment es confirma ara amb les dades
           actuals. El creixement de la població de Catalunya ha estat d’un 1,3&nbsp;% interanual. Aquest increment s’explica, entre
-          d’altres, pel flux migratori donat que el creixement natural és
+          d’altres, pel flux migratori, donat que el creixement natural és
           negatiu.
         </p>
       </div>

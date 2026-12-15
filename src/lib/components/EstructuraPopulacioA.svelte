@@ -89,7 +89,7 @@
               startValue={8000000}
               endValue={8154627}
               color="#2E3A59"
-              label="persones al 2024 a Catalunya"
+              label="persones el 2024 a Catalunya"
             />
           </div>
 
@@ -117,7 +117,7 @@
               startValue={0}
               endValue={20}
               color=" #2E3A59"
-              label="de població major de 65 anys"
+              label="de població de 65 anys i més"
               suffix="&nbsp;%"
             />
           </div>
@@ -152,9 +152,10 @@
         <h2 class="text-[#2E3A59] pt-2 font-bold mb-3">Context</h2>
         <p class="text-[#2E3A59] leading-relaxed">
           La població de Catalunya ha crescut en els darrers quatre anys a un
-          ritme elevat i supera ja els vuit milions de persones. Les dades
-          mostren que globalment hi ha més dones que homes i que el grup d’edat
-          de 65 anys ha estat creixent de forma continuada, en consonància amb
+          ritme elevat i ja supera els vuit milions de persones. Les dades
+          mostren que, globalment, hi ha més dones que homes i que el grup
+          d’edat de 65 anys i més ha anat creixent de forma continuada, en
+          consonància amb
           l’augment de l’esperança de vida.
         </p>
       </div>

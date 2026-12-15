@@ -2,6 +2,9 @@
   import { onMount, onDestroy } from "svelte";
   import * as d3 from "d3";
   import { dataStore } from "$lib/stores/stores";
+  import { fmtWithUnit } from "$lib/charts/indicatorMeta";
+
+  export let info;
 
   // Palette and filters can be overridden by the parent.
   export let colorPalette = {
@@ -34,15 +37,13 @@
       colorPalette.colors[0],
       colorPalette.colors[colorPalette.colors.length - 1],
     ]);
-  let width = 300;
-  let height = 300;
   let resizeObserver;
 
   // Format numbers like 12,3%.
   const fmtValue = (value) =>
     value === undefined || value === null || Number.isNaN(+value)
       ? ""
-      : `${d3.format(".1f")(+value).replace(".", ",")}\u00a0%`;
+      : fmtWithUnit(value, info.unit);
 
   // Try different property names to find the region name.
   const getRegionName = (props = {}) =>
@@ -83,7 +84,7 @@
         d.Indicador !== null &&
         d.Indicador !== undefined &&
         d.Indicador !== "" &&
-        d.Any === 2025,
+        d.Any === info.year,
     );
 
     regionValues = new Map(rows.map((d) => [d.Regio.trim(), +d.Indicador]));
@@ -117,11 +118,7 @@
 
     const regions = mapData.features ?? mapData.geometries ?? [];
 
-    const rect = container.getBoundingClientRect();
-    width = rect.width || 800;
-    // For aspect-[4/3] containers, height should be width * (3/4), but also ensure minimum height
-    const calculatedHeight = width * 0.75;
-    height = Math.max(rect.height || calculatedHeight, 250);
+    const { width, height } = container.getBoundingClientRect();
 
     const svg = d3
       .select(container)
@@ -217,10 +214,10 @@
 </script>
 
 <!-- Map container and tooltip. -->
-<div class="relative w-full xl:h-full mx-auto px-2 sm:px-4 md:px-6">
+<div class="relative w-full mx-auto">
   <div
     bind:this={container}
-    class="relative w-full xl:h-full aspect-[4/3] min-h-[200px]"
+    class="relative w-full aspect-[205/200] lg:aspect-auto lg:h-[200px]"
   ></div>
 
   <!-- Tooltip -->
@@ -231,14 +228,14 @@
     >
       {#if tooltipData.value}
         <div
-          class="text-center font-inter text-[10px] font-bold leading-normal"
+          class="text-center font-inter text-xs font-bold leading-normal"
           style="color: {tooltipData.color}"
         >
           {tooltipData.value}
         </div>
       {/if}
       <div
-        class="text-[#616161] text-center font-inter text-[10px] font-medium leading-normal"
+        class="text-[#616161] text-center font-inter text-xs font-medium leading-normal"
       >
         {tooltipData.name}
       </div>

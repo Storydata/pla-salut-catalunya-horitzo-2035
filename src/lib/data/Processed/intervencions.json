@@ -84,6 +84,13 @@
             "fitxa": false
           },
           {
+            "id": "E1-A1-nou-2",
+            "codi": null,
+            "nom": "Adequació de la publicitat alimentària en espais publicitaris municipals",
+            "datawrapper": null,
+            "fitxa": false
+          },
+          {
             "id": "E1-A1-I11",
             "codi": "E1-A1-I11",
             "nom": "Mesures econòmiques i fiscals per a una alimentació saludable",
@@ -106,7 +113,7 @@
           {
             "id": "E1-A2-I02",
             "codi": "E1-A2-I02",
-            "nom": "Vies ciclables segures i interconnectades amb el transport públic",
+            "nom": "Vies ciclistes segures i interconnectades amb el transport públic",
             "datawrapper": null,
             "fitxa": false
           },
@@ -201,7 +208,7 @@
           {
             "id": "E1-A5-I01",
             "codi": "E1-A5-I01",
-            "nom": "Cribratge del consum d’alcohol i intervenció breu",
+            "nom": "Cribratge i abordatge del consum d’alcohol",
             "datawrapper": null,
             "fitxa": false
           },
@@ -310,7 +317,7 @@
           {
             "id": "E2-A1-I05",
             "codi": "E2-A1-I05",
-            "nom": "Generació de coneixement i adaptació dels recursos a les necessitats del territori. Centres d’Atenció Primària en zones d’alta vulnerabilitat (Deep End)",
+            "nom": "Generació de coneixement i adaptació dels recursos a les necessitats del territori. Centres d’atenció primària en zones d’alta vulnerabilitat (Deep End)",
             "datawrapper": null,
             "fitxa": false
           },
@@ -373,7 +380,7 @@
             "codi": "E2-A3-I01",
             "nom": "Empreses promotores de salut",
             "datawrapper": null,
-            "fitxa": false
+            "fitxa": true
           },
           {
             "id": "E2-A3-I02",
@@ -433,6 +440,13 @@
             "id": "E3-A1-I03",
             "codi": "E3-A1-I03",
             "nom": "Intervenció integral pel benestar emocional a l’entorn educatiu",
+            "datawrapper": null,
+            "fitxa": false
+          },
+          {
+            "id": "E3-A1-nou-1",
+            "codi": null,
+            "nom": "Intervencions comunitàries grupals dirigides a persones amb malestar emocional",
             "datawrapper": null,
             "fitxa": false
           },
@@ -630,7 +644,7 @@
           {
             "id": "E4-A2-I01",
             "codi": "E4-A2-I01",
-            "nom": "Detecció precoç de la fragilitat i intervenció multicomponent per prevenir el deteriorament funcional i la discapacitat en persones grans",
+            "nom": "Detecció precoç de la fragilitat i abordatge multicomponent per prevenir el deteriorament funcional i la discapacitat en les persones grans",
             "datawrapper": null,
             "fitxa": false
           },
@@ -651,7 +665,7 @@
           {
             "id": "E4-A2-I03",
             "codi": "E4-A2-I03",
-            "nom": "Valoració i abordatge precoç de la pèrdua de capacitat cognitiva",
+            "nom": "Valoració i abordatge precoç de la pèrdua de la capacitat cognitiva",
             "datawrapper": null,
             "fitxa": false
           }
@@ -766,7 +780,7 @@
           {
             "id": "E5-A2-I02",
             "codi": "E5-A2-I02",
-            "nom": "Pla de preparació davant possibles noves pandèmies",
+            "nom": "Pla de preparació i resposta davant possibles noves pandèmies",
             "datawrapper": null,
             "fitxa": false
           },
@@ -1063,6 +1077,13 @@
             "id": "E6-A3-nou-1",
             "codi": null,
             "nom": "Accessibilitat efectiva i atenció proactiva a les persones amb més barreres d’accés",
+            "datawrapper": null,
+            "fitxa": false
+          },
+          {
+            "id": "E6-A3-nou-2",
+            "codi": null,
+            "nom": "Reducció de la bretxa digital",
             "datawrapper": null,
             "fitxa": false
           },

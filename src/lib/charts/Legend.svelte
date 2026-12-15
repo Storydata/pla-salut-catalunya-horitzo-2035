@@ -1,15 +1,18 @@
 <script>
   import InfoPopover from "./InfoPopover.svelte";
 
+  export let sexes = ["Dona", "Home"];
   export let showTotal = true;
   export let showTotalCategoria = false;
-  // Colors de cada línia (per defecte, els de la resta de vistes).
-  export let colors = {
+  const DEFAULT_COLORS = {
     dones: "#754480",
     homes: "#26AAAA",
     total: "#2E3A59",
     totalCategoria: "#FF9671",
   };
+  // Colors de cada línia; sense valor, els de la resta de vistes.
+  export let colors = undefined;
+  $: palette = colors ?? DEFAULT_COLORS;
   // When set, an info icon appears after the legend; clicking it toggles this text.
   export let infoText = "";
 </script>
@@ -19,31 +22,35 @@
   class="flex flex-row items-center md:items-center gap-3 px-0 justify-center"
 >
   <!-- Woman -->
-  <div class="flex items-center gap-1.5">
-    <span
-      class="h-[3px] w-5 rounded-full"
-      style="background-color: {colors.dones}"
-    ></span>
-    <span class="text-[#3F3F46] font-inter text-[11px]">Dones</span>
-  </div>
+  {#if sexes.includes("Dona")}
+    <div class="flex items-center gap-1.5">
+      <span
+        class="h-[3px] w-5 rounded-full"
+        style="background-color: {palette.dones}"
+      ></span>
+      <span class="text-[#3F3F46] font-inter text-[13px]">Dones</span>
+    </div>
+  {/if}
 
   <!-- Men -->
-  <div class="flex items-center gap-1.5">
-    <span
-      class="h-[3px] w-5 rounded-full"
-      style="background-color: {colors.homes}"
-    ></span>
-    <span class="text-[#3F3F46] font-inter text-[11px]">Homes</span>
-  </div>
+  {#if sexes.includes("Home")}
+    <div class="flex items-center gap-1.5">
+      <span
+        class="h-[3px] w-5 rounded-full"
+        style="background-color: {palette.homes}"
+      ></span>
+      <span class="text-[#3F3F46] font-inter text-[13px]">Homes</span>
+    </div>
+  {/if}
 
   <!-- Total -->
   {#if showTotal === true}
     <div class="flex items-center gap-1.5">
       <span
         class="h-[3px] w-5 rounded-full"
-        style="background-color: {colors.total}"
+        style="background-color: {palette.total}"
       ></span>
-      <span class="text-[#3F3F46] font-inter text-[11px]">Total</span>
+      <span class="text-[#3F3F46] font-inter text-[13px]">Total</span>
     </div>
   {/if}
 
@@ -52,9 +59,9 @@
     <div class="flex items-center gap-1.5">
       <span
         class="h-[3px] w-5 rounded-full"
-        style="background-color: {colors.totalCategoria}"
+        style="background-color: {palette.totalCategoria}"
       ></span>
-      <span class="text-[#3F3F46] font-inter text-[11px]">Total/categoria</span>
+      <span class="text-[#3F3F46] font-inter text-[13px]">Total/categoria</span>
     </div>
   {/if}
 

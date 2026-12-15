@@ -1,8 +1,11 @@
 import { dev } from '$app/environment';
 import { injectAnalytics } from '@vercel/analytics/sveltekit';
-import { loadIndicatorCSV } from "$lib/data/Processed/csv-loader.js";
-import { dataStore, subcategoryDataStore } from "$lib/stores/stores";
-import indicadors from "$lib/data/Processed/indicadors.json";
+import { loadIndicators } from "$lib/data/Processed/csv-loader.js";
+import {
+  dataStore,
+  subcategoryDataStore,
+  profileDataStore,
+} from "$lib/stores/stores";
 import geojsonRaw from "$lib/data/Region/Regions-2decimal.geojson?raw";
 
 // Les analítiques de Vercel només tenen sentit a Vercel: el workflow de GitHub
@@ -21,23 +24,14 @@ export const trailingSlash = 'always';
 // Es carrega al layout perquè les dades són compartides per totes les seccions
 // i no s'han de tornar a carregar en canviar de ruta.
 export async function load() {
-  // Carrega tots els CSV d'indicadors de indicadors.json (una fila per dataset;
-  // la clau que es fa servir arreu és `id`, p. ex. "ACT_INT_MOD_adults"). Són les
-  // dades dels Objectius de salut: cada objectiu hi enllaça pel seu `datasetId`
-  // (objectius.json). Els eixos estratègics no tenen CSV: tenen línies i intervencions.
-  const subcategoryData = {};
-  indicadors.forEach((indicador) => {
-    const filename = indicador.dataFile.replace(".csv", "");
-    subcategoryData[indicador.id] = loadIndicatorCSV(filename);
-  });
-
   // Store data globally
   const geojson = JSON.parse(geojsonRaw);
   dataStore.set({
     regionsGeoJson: geojson,
   });
-  subcategoryDataStore.set(subcategoryData);
-  return {
-    subcategoryData,
-  };
+  // Dades dels Objectius de salut, per número d'indicador (el `numero` de
+  // objectius.json). Els eixos estratègics no tenen CSV.
+  const { indicators, profiles } = loadIndicators();
+  subcategoryDataStore.set(indicators);
+  profileDataStore.set(profiles);
 }

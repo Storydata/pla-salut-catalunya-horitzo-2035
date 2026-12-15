@@ -5,43 +5,56 @@
   import { DONES_PALETTE, HOMES_PALETTE } from "./colorPalettes.js";
 
   export let dataRaw = [];
+  export let info;
+
+  $: showHomes = info.sexes.includes("Home");
 </script>
 
 <div class="flex flex-col w-full">
   <div
-    class="flex flex-row flex-wrap items-center justify-center gap-x-3 gap-y-1 mt-2"
+    class="flex flex-row flex-wrap items-center justify-center gap-x-3 gap-y-1 mt-[5px]"
   >
-    <h3 class="text-[#1B4853] text-sm font-bold">Per sexe i territori</h3>
     <div class="flex flex-row items-center">
-      <span class="text-[#3F3F46] text-[10px] mr-1.5">Menys del 15&nbsp;%</span>
-      <div class="flex flex-col gap-[0.12em]">
+      <span
+        class="mr-1.5 text-right text-xs leading-tight text-[#3F3F46]"
+        >Valor<br />més baix</span
+      >
+      <div class="flex flex-col gap-px">
         <Legend colors={DONES_PALETTE.colors} />
-        <Legend colors={HOMES_PALETTE.colors} />
+        {#if showHomes}
+          <Legend colors={HOMES_PALETTE.colors} />
+        {/if}
       </div>
-      <span class="text-[#3F3F46] text-[10px] ml-1.5">Més del 90&nbsp;%</span>
+      <span
+        class="ml-1.5 text-xs leading-tight text-[#3F3F46]"
+        >Valor<br />més alt</span
+      >
     </div>
     <div class="flex flex-row items-center">
       <div
         class="w-[0.7em] h-[0.7em] rounded-full mr-1.5"
         style="background-color: #E8EDF2; border: 1px solid #A8B6C4"
       />
-      <span class="text-[#3F3F46] text-[10px]">Sense dades</span>
+      <span class="text-xs leading-tight text-[#3F3F46]">Sense<br />dades</span>
     </div>
   </div>
-  <p class="text-[#8B898E] text-[10px] tracking-wide text-center mt-1">
-    CLICA ALS MAPES PER VEURE LES DADES
+  <p class="text-[#8B898E] text-[10px] tracking-wide text-center mt-1 mb-[3px]">
+    PASSA PER DAMUNT PER VEURE LES DADES
   </p>
 
-  <!-- Al mobil els dos mapes en paral·lel queden a uns 160px d'ample cadascun
-       i les comarques no es distingeixen: van un sota l'altre. -->
-  <div class="flex flex-col overflow-hidden sm:flex-row">
-    <div class="h-full sm:flex-1 sm:min-w-0">
-      <MapDones {dataRaw} colorPalette={DONES_PALETTE} class="flex-1" />
-      <h3 class="text-[#616161] text-xs text-center">Dones</h3>
+  <!-- Al mòbil, un mapa sota l'altre: de costat les comarques no es
+       distingeixen. La caixa fa les proporcions de la silueta (205 x 200), així
+       les siluetes queden a uns 37px l’una de l’altra. -->
+  <div class="flex flex-col items-center sm:flex-row sm:justify-center sm:gap-[35px]">
+    <div class="w-full min-w-0 max-w-[250px] lg:max-w-[205px]">
+      <MapDones {dataRaw} {info} colorPalette={DONES_PALETTE} />
+      <h3 class="text-[#616161] text-sm text-center">Dones</h3>
     </div>
-    <div class="h-full sm:flex-1 sm:min-w-0">
-      <MapHomes {dataRaw} colorPalette={HOMES_PALETTE} class="flex-1" />
-      <h3 class="text-[#616161] text-xs text-center">Homes</h3>
-    </div>
+    {#if showHomes}
+      <div class="w-full min-w-0 max-w-[250px] lg:max-w-[205px]">
+        <MapHomes {dataRaw} {info} colorPalette={HOMES_PALETTE} />
+        <h3 class="text-[#616161] text-sm text-center">Homes</h3>
+      </div>
+    {/if}
   </div>
 </div>

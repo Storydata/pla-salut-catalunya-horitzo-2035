@@ -5,8 +5,8 @@ Genera els JSON de dades de la web a partir dels Excels de contingut:
     intervenció pengen la fitxa en PDF i les metes i indicadors de seguiment
     (gràfic de Datawrapper).
   - objectius: els 4 Objectius de salut (Esperança de vida, Mortalitat evitable,
-    Factors protectors i de risc, Morbiditat), cadascun amb el seu indicador i, si ja hi és,
-    el CSV de dades (`datasetId`, de indicadors.json).
+    Factors protectors i de risc, Morbiditat), amb els textos del glossari. El
+    `numero` de cada indicador és el que porta al davant el nom del seu CSV.
 
 Ús (des de l'arrel del projecte):
 
@@ -14,7 +14,7 @@ Genera els JSON de dades de la web a partir dels Excels de contingut:
         src/lib/data/Scripts/excel-origen/Estructura_intervencions_Pla_de_salut.xlsx
 
     python3 src/lib/data/Scripts/generate_data.py objectius \\
-        src/lib/data/Scripts/excel-origen/Objectius_generals_Pla_de_salut.xlsx
+        src/lib/data/Scripts/excel-origen/glossari_objectius_final.xlsx
 
 Genera src/lib/data/Processed/intervencions.json o objectius.json. Abans
 d'escriure res valida l'Excel: si hi ha ERRORS no escriu cap fitxer i surt
@@ -23,14 +23,13 @@ amb codi 1; els AVISOS es mostren però no bloquegen.
 Opcions:
     --fitxes DIR      carpeta amb els PDF (per defecte static/fitxes),
                        només per a 'intervencions'
-    --indicadors FITXER  ruta a indicadors.json (per defecte
-                          <--out>/indicadors.json), només per a 'objectius'
     --out DIR         carpeta de sortida (per defecte src/lib/data/Processed)
 """
 import argparse
 import json
 import re
 import sys
+from collections import Counter
 from pathlib import Path
 
 import openpyxl
@@ -46,13 +45,11 @@ COLUMNS_INTERVENCIONS = {
     "datawrapper": "Link Datawrapper",
 }
 COLUMNS_OBJECTIUS = {
-    "grup_id": "ObjectiuGeneralId",
-    "edat": "EDAT",
-    "codi": "INDICADOR_CODI",
-    "grup": "Objectius generals",
-    "objectiu": "Objectiu de salut",
-    "indicador": "Indicador",
-    "font": "Font",
+    "numero": "Número indicador",
+    "grup": "Objectiu general",
+    "objectiu": "Objectiu de salut (web)",
+    "indicador": "Indicador (web)",
+    "font": "Font (web)",
 }
 
 # E<eix>-A<línia>-I<intervenció>, p. ex. E1-A1-I01 (el número final pot tenir
@@ -75,8 +72,6 @@ OBJECTIUS_GENERALS = {
     3: "Factors protectors i de risc",
     4: "Morbiditat",
 }
-
-PENDENT = "PENDENT OMPLIR"
 
 
 class Report:
@@ -304,19 +299,6 @@ def run_intervencions(args, report):
 # ---------------------------------------------------------------------------
 
 
-def load_indicadors_index(path, report):
-    """(codi, edat) -> id de indicadors.json, per enllaçar cada objectiu amb
-    el seu dataset real sense endevinar sufixos."""
-    if not path.is_file():
-        report.error(
-            f"No es troba '{path}'. Genera primer indicadors.json, o indica la "
-            "ruta amb --indicadors."
-        )
-        return {}
-    data = json.loads(path.read_text(encoding="utf-8"))
-    return {(item["codi"], item["edat"]): item["id"] for item in data}
-
-
 def dedupe_labels(objectius):
     """Dos objectius amb el mateix text dins el mateix grup reben sufix
     -1/-2 (mai es fusionen), en l'ordre en què surten a l'Excel."""
@@ -331,48 +313,36 @@ def dedupe_labels(objectius):
             o["label"] = f"{label} ({seen[label]})"
 
 
-def build_objectius(rows, indicadors_index, report):
-    grups = {}  # ObjectiuGeneralId -> grup amb els seus objectius
+def build_objectius(rows, report):
+    ids = {nom: i for i, nom in OBJECTIUS_GENERALS.items()}
+    grups = {}  # id -> grup amb els seus objectius
+    totals = Counter(r["numero"] for r in rows)
+    seen = Counter()
 
     for r in rows:
         where = f"fila {r['row']}"
-
-        if not isinstance(r["grup_id"], int) or r["grup_id"] not in OBJECTIUS_GENERALS:
-            report.error(f"{where}: ObjectiuGeneralId '{r['grup_id']}' ha de ser 1, 2, 3 o 4")
-            continue
-
+        numero = r["numero"]
         grup_nom = str(r["grup"]).strip() if r["grup"] else None
-        if grup_nom != OBJECTIUS_GENERALS[r["grup_id"]]:
-            report.error(
-                f"{where}: el grup {r['grup_id']} hauria de dir "
-                f"'{OBJECTIUS_GENERALS[r['grup_id']]}' i diu '{grup_nom}'"
-            )
+
+        if not isinstance(numero, int):
+            report.error(f"{where}: 'Número indicador' ha de ser un número enter")
+            continue
+        if grup_nom not in ids:
+            report.error(f"{where}: '{grup_nom}' no és cap dels 4 objectius generals")
+            continue
+        if not r["objectiu"] or not r["indicador"]:
+            report.error(f"{where}: falta el text de l'objectiu o de l'indicador")
             continue
 
-        objectiu = str(r["objectiu"]).strip() if r["objectiu"] else None
-        if not objectiu:
-            report.error(f"{where}: sense text a 'Objectiu de salut'")
-            continue
-
-        codi = str(r["codi"]).strip() if r["codi"] else None
-        dataset_id = None
-        if codi and codi.upper() != PENDENT:
-            edat = str(r["edat"]).strip() if r["edat"] else None
-            dataset_id = indicadors_index.get((codi, edat))
-            if dataset_id is None:
-                report.error(
-                    f"{where}: el codi '{codi}' (edat: {edat}) no es troba a "
-                    "indicadors.json"
-                )
-                continue
-
-        grup = grups.setdefault(r["grup_id"], {"id": r["grup_id"], "label": grup_nom, "objectius": []})
+        # Un número amb dos indicadors es distingeix com a "18.1" i "18.2".
+        seen[numero] += 1
+        grup = grups.setdefault(ids[grup_nom], {"id": ids[grup_nom], "label": grup_nom, "objectius": []})
         grup["objectius"].append(
             {
-                "label": objectiu,
-                "indicador": str(r["indicador"]).strip() if r["indicador"] else None,
+                "numero": f"{numero}.{seen[numero]}" if totals[numero] > 1 else str(numero),
+                "label": str(r["objectiu"]).strip(),
+                "indicador": str(r["indicador"]).strip(),
                 "font": str(r["font"]).strip() if r["font"] else "Pendent",
-                "datasetId": dataset_id,
             }
         )
 
@@ -383,17 +353,11 @@ def build_objectius(rows, indicadors_index, report):
 
 
 def run_objectius(args, report):
-    indicadors_path = args.indicadors or (args.out / "indicadors.json")
-    indicadors_index = load_indicadors_index(indicadors_path, report)
-    rows = read_rows(args.excel, COLUMNS_OBJECTIUS, report)
-    grups = build_objectius(rows, indicadors_index, report)
+    grups = build_objectius(read_rows(args.excel, COLUMNS_OBJECTIUS, report), report)
 
     objectius = [o for g in grups for o in g["objectius"]]
-    amb_dataset = sum(1 for o in objectius if o["datasetId"])
-    amb_font_pendent = sum(1 for o in objectius if o["font"] == "Pendent")
     print(f"Grups: {len(grups)} | Objectius: {len(objectius)}")
-    print(f"Amb dataset (visor de dades): {amb_dataset} | En procés d'elaboració: {len(objectius) - amb_dataset}")
-    print(f"Amb Font pendent: {amb_font_pendent}")
+    print(f"Amb Font pendent: {sum(o['font'] == 'Pendent' for o in objectius)}")
 
     return grups, "objectius.json"
 
@@ -406,7 +370,6 @@ def main():
     parser.add_argument("target", choices=["intervencions", "objectius"])
     parser.add_argument("excel", type=Path)
     parser.add_argument("--fitxes", type=Path, default=Path("static/fitxes"))
-    parser.add_argument("--indicadors", type=Path, default=None)
     parser.add_argument("--out", type=Path, default=Path("src/lib/data/Processed"))
     args = parser.parse_args()
 

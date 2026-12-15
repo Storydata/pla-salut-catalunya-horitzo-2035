@@ -8,12 +8,12 @@
   import IndicadorsEntorn from "./IndicadorsEntorn.svelte";
   import { eixos } from "./eixosStore";
   import { objectiusGrups } from "./objectiusStore";
-  import { hideProvisionalData } from "$lib/config";
   import {
     menuOpenStore,
     menuAtRootStore,
     datawrapperStore,
     selectedSubcategoryStore,
+    subcategoryDataStore,
     objectiuFontStore,
     objectiuIndicadorStore,
   } from "$lib/stores/stores";
@@ -134,15 +134,14 @@
     await realignScroll();
   }
 
-  // Una pastilla amb dataset confirma i mostra el visor de dades. Sense
-  // dataset (o amb les dades provisionals amagades, vegeu `$lib/config`) no és
+  // Una pastilla amb CSV confirma i mostra el visor de dades. Sense CSV no és
   // un botó: només s'indica que és en elaboració.
   async function confirmObjectiu(objectiu) {
     confirmedObjectiu = {
       label: objectiu.label,
       descripcio: objectiu.indicador,
     };
-    selectedSubcategoryStore.set(objectiu.datasetId);
+    selectedSubcategoryStore.set(objectiu.numero);
     objectiuFontStore.set(objectiu.font);
     datawrapperStore.set(null);
     isMenuOpen = false;
@@ -205,7 +204,6 @@
         categoryLabel={panelCategoryLabel}
         parentLabel="LÍNIA"
         itemLabel={panelItemLabel}
-        notice={confirmedObjectiu ? "Dades provisionals" : null}
         {goBackToCategories}
         onGoUpOneLevel={panelOnGoUp}
       />
@@ -277,8 +275,8 @@
                   </p>
 
                   <div class="flex flex-col gap-1">
-                    {#each selectedObjectiuGrup.objectius as objectiu (objectiu.label)}
-                      {#if objectiu.datasetId && !hideProvisionalData}
+                    {#each selectedObjectiuGrup.objectius as objectiu (objectiu.numero)}
+                      {#if $subcategoryDataStore[objectiu.numero]}
                         <button
                           on:click={() => confirmObjectiu(objectiu)}
                           class="w-full rounded-md bg-[#E8EDF2] px-6 py-3 text-left text-[15px] font-semibold text-[#2E3A59] transition-colors hover:bg-[#D5D8DE]"
@@ -364,10 +362,10 @@
                             transition:slide={{ duration: 220 }}
                             class="mt-1 flex flex-col gap-1 pl-6"
                           >
-                            <!-- Nivell 3 (fulla): Intervencions. De moment només es
-                                 mostra la llista, sense accions (fitxa, metes i
-                                 indicadors de seguiment), fins que hi hagi contingut
-                                 consensuat. -->
+                            <!-- Nivell 3 (fulla): Intervencions. Les que tenen
+                                 fitxa en PDF l'obren en una pestanya nova; les
+                                 metes i els indicadors de seguiment encara no
+                                 tenen contingut consensuat. -->
                             <p
                               class="mb-1 font-['Inter',sans-serif] text-sm uppercase tracking-wide text-[#8B898E]"
                             >
@@ -381,9 +379,19 @@
                             <ul class="flex flex-col gap-1">
                               {#each linia.intervencions as intervencio (intervencio.id)}
                                 <li
-                                  class="rounded-md bg-[#E8EDF2]/40 px-6 py-3 text-left text-sm text-[#2E3A59]"
+                                  class="flex flex-col gap-2 rounded-md bg-[#E8EDF2]/40 px-6 py-3 text-left text-sm text-[#2E3A59] sm:flex-row sm:items-center sm:justify-between sm:gap-4"
                                 >
-                                  {intervencio.nom}
+                                  <span>{intervencio.nom}</span>
+                                  {#if intervencio.fitxa}
+                                    <a
+                                      href="{base}/fitxes/{intervencio.codi}.pdf"
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      class="flex-shrink-0 self-start rounded-md border border-[#D6D8DE] bg-white px-3 py-1.5 font-medium text-[#808799] transition-colors hover:border-[#2E3A59] hover:text-[#2E3A59] sm:self-auto"
+                                    >
+                                      Veure fitxa
+                                    </a>
+                                  {/if}
                                 </li>
                               {/each}
                             </ul>

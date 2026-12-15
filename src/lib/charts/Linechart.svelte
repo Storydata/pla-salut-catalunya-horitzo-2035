@@ -3,13 +3,19 @@
   import {
     displayLabel,
     filterSelectClasses,
-    fmtPct,
     getLineColor,
     getLineLabelColor,
     lineChartButtonClasses,
     lineChartSvgColors,
     sortCategories,
   } from "./chartHelpers";
+  import {
+    axisSuffix,
+    describeIndicator,
+    fmtValue,
+    NO_BREAKDOWN_MESSAGE,
+  } from "./indicatorMeta";
+  import NoData from "./NoData.svelte";
   import { Button, ButtonGroup } from "flowbite-svelte";
   import {
     compararMargeStore,
@@ -22,7 +28,7 @@
   const formatDate = d3.timeFormat("%Y");
 
   const fallbackWidth = 750;
-  const height = 400;
+  const height = 360;
 
   const filterOptions = [
     { key: "Tots", label: displayLabel("Tots") },
@@ -33,7 +39,15 @@
 
   let sexeFilter = "Tots";
   let activeFilterType = "Tots";
-  let showDifferences = true;
+  // Per defecte només es veuen els valors del primer i de l'últim any.
+  let showValues = false;
+  let showDifferences = false;
+
+  // Botons que mostren o amaguen xifres; a mòbil parteixen la línia per meitats.
+  const toggleClasses = (active) =>
+    `flex-1 sm:flex-none sm:min-w-[10.5rem] sm:whitespace-nowrap px-3 py-1.5 text-sm font-medium text-center border rounded-lg ${
+      active ? lineChartButtonClasses.active : lineChartButtonClasses.inactive
+    }`;
   let containerWidth = 0;
 
   // Files de Catalunya amb dada: la base de tots els filtres.
@@ -47,12 +61,18 @@
         d.Indicador !== "",
     );
 
-  // Hi ha desglossament per edat? Els indicadors d'un sol grup d'edat (p. ex.
-  // població infantil) no en tenen: el botó "Edat" queda inactiu.
-  const hasAgeGroups = (rows) =>
-    catalunyaRows(rows).some(
-      (d) => d.Estudis === "Tots" && d.Classe === "Tots" && d.Edat !== "Tots",
-    );
+  // Columna del CSV de cada botó. Sense desglossament (p. ex. l'edat en els
+  // indicadors de població infantil) el botó queda inactiu.
+  const FILTER_FIELDS = { Edat: "Edat", ClasseSocial: "Classe", Estudis: "Estudis" };
+  const availableFilters = (rows) => {
+    const data = catalunyaRows(rows);
+    return [
+      "Tots",
+      ...Object.keys(FILTER_FIELDS).filter((key) =>
+        data.some((d) => d[FILTER_FIELDS[key]] !== "Tots"),
+      ),
+    ];
+  };
 
   function prepareData(rows, filterType, sexe) {
     let filtered = catalunyaRows(rows);
@@ -131,7 +151,8 @@
 
   function fmtDiff(diff) {
     const sign = diff > 0 ? "+" : "";
-    return sign + diff.toFixed(1);
+    const decimals = info.unit === "nombre de morts" ? 0 : 1;
+    return sign + diff.toFixed(decimals).replace(".", ",");
   }
 
   function calculateYearDifferences(points) {
@@ -150,9 +171,10 @@
     return diffs;
   }
 
-  $: ageGroups = hasAgeGroups(dataRaw);
-  // Si l'indicador no té edat, no es pot quedar seleccionat el botó "Edat".
-  $: if (!ageGroups && activeFilterType === "Edat") activeFilterType = "Tots";
+  $: info = describeIndicator(dataRaw);
+  $: available = availableFilters(dataRaw);
+  // No es pot quedar seleccionat un botó sense dades.
+  $: if (!available.includes(activeFilterType)) activeFilterType = "Tots";
 
   $: ({ yearData, groupByField, margeRange } = prepareData(
     dataRaw,
@@ -322,6 +344,29 @@
   );
   $: lastLabels = endpointLabels(series, x, y, labelGap, (s) => s.last);
 
+  // Values of the years in between, just above each point and spread apart per
+  // year.
+  $: middleLabels = Array.from(
+    d3.group(
+      series.flatMap((s) =>
+        s.points.slice(1, -1).map((point) => ({
+          key: `${s.name}-${+point.year}`,
+          year: +point.year,
+          color: getLineLabelColor(s.color),
+          value: point.value,
+          x: x(point.year),
+          y: y(point.value) - 9,
+        })),
+      ),
+      (label) => label.year,
+    ).values(),
+  ).flatMap((labels) =>
+    spreadApart(
+      labels.sort((a, b) => a.y - b.y),
+      labelGap,
+    ),
+  );
+
   // Differences between consecutive years, spread apart per pair of years.
   $: diffLabels = Array.from(
     d3.group(
@@ -345,65 +390,93 @@
 </script>
 
 <div class="flex w-full flex-col items-center gap-4">
-  <div class="flex flex-wrap gap-2 md:gap-9 items-center justify-center">
-    <select
-      id="filter-sexe"
-      aria-label="Sexe"
-      bind:value={sexeFilter}
-      class={`flex-1 sm:flex-none min-w-[140px] ${
-        sexeFilter !== "Tots"
-          ? filterSelectClasses.active
-          : filterSelectClasses.inactive
-      }`}
-    >
-      {#each ["Dona", "Home", "Tots"] as option}
-        <option value={option}>
-          {option === "Tots" ? `Sexe: ${displayLabel(option)}` : option}
-        </option>
-      {/each}
-    </select>
+  <!-- Filtres i, a sota, els avisos de dades que falten. -->
+  <div
+    class="flex w-full flex-col items-center gap-3.5 {info.sexOnlyMessage ||
+    !info.hasBreakdown
+      ? 'pb-3.5'
+      : ''}"
+  >
+    <div class="flex flex-wrap gap-2 md:gap-9 items-center justify-center">
+      <select
+        id="filter-sexe"
+        aria-label="Sexe"
+        bind:value={sexeFilter}
+        class={`flex-1 sm:flex-none min-w-[140px] ${
+          sexeFilter !== "Tots"
+            ? filterSelectClasses.active
+            : filterSelectClasses.inactive
+        }`}
+      >
+        {#each ["Dona", "Home", "Tots"].filter((o) => o === "Tots" || info.sexes.includes(o)) as option}
+          <option value={option}>
+            {option === "Tots" ? `Sexe: ${displayLabel(option)}` : option}
+          </option>
+        {/each}
+      </select>
 
-    <ButtonGroup
-      class="*:ring-[#EA4D50]! gap-2 flex flex-wrap justify-center shadow-none"
-    >
-      {#each filterOptions as option}
-        {@const unavailable = option.key === "Edat" && !ageGroups}
-        <Button
-          disabled={unavailable}
-          class={`px-3 py-1.5 text-sm font-medium whitespace-nowrap border rounded-lg
-            ${activeFilterType === option.key ? lineChartButtonClasses.active : lineChartButtonClasses.inactive}
-            ${unavailable ? "pointer-events-none opacity-40" : ""}`}
-          on:click={() => (activeFilterType = option.key)}
+      <ButtonGroup
+        class="*:ring-[#EA4D50]! gap-2 flex flex-wrap justify-center shadow-none"
+      >
+        {#each filterOptions as option}
+          {@const unavailable = !available.includes(option.key)}
+          <Button
+            disabled={unavailable}
+            class={`px-3 py-1.5 text-sm font-medium whitespace-nowrap border rounded-lg
+              ${activeFilterType === option.key ? lineChartButtonClasses.active : lineChartButtonClasses.inactive}
+              ${unavailable ? "pointer-events-none opacity-40" : ""}`}
+            on:click={() => (activeFilterType = option.key)}
+          >
+            {option.label}
+          </Button>
+        {/each}
+      </ButtonGroup>
+
+      <div class="flex w-full gap-2 sm:w-auto">
+        <button
+          type="button"
+          aria-pressed={showValues}
+          on:click={() => (showValues = !showValues)}
+          class={toggleClasses(showValues)}
         >
-          {option.label}
-        </Button>
-      {/each}
-    </ButtonGroup>
+          {showValues ? "Amaga valors anuals" : "Mostra valors anuals"}
+        </button>
+        <button
+          id="toggle-differences"
+          type="button"
+          aria-pressed={showDifferences}
+          on:click={() => (showDifferences = !showDifferences)}
+          class={toggleClasses(showDifferences)}
+        >
+          {showDifferences ? "Amaga diferències" : "Mostra diferències"}
+        </button>
+      </div>
+    </div>
 
-    <button
-      id="toggle-differences"
-      on:click={() => (showDifferences = !showDifferences)}
-      class={`px-3 py-1.5 text-sm font-medium whitespace-nowrap border rounded-lg min-w-[10.5rem] text-center
-        ${showDifferences ? lineChartButtonClasses.active : lineChartButtonClasses.inactive}`}
-    >
-      {showDifferences ? "Amaga diferències" : "Mostra diferències"}
-    </button>
+    {#if info.sexOnlyMessage}
+      <NoData text={info.sexOnlyMessage} spacing="" />
+    {/if}
+    {#if !info.hasBreakdown}
+      <NoData text={NO_BREAKDOWN_MESSAGE} spacing="" />
+    {/if}
   </div>
 
   <!-- Llegenda de les categories de l'eix triat, amb els colors del sexe triat. -->
-  <div class="flex min-h-[17px] flex-wrap items-center justify-center gap-3">
-    {#each legendItems as item (item.name)}
-      <div class="flex items-center gap-1.5">
-        <span
-          class="h-[3px] w-5 rounded-full"
-          style="background-color: {item.color}"
-        ></span>
-        <span class="font-inter text-[11px] font-semibold text-[#333333]">
-          {displayLabel(item.name)}
-        </span>
-      </div>
-    {/each}
-  </div>
+  {#if info.hasBreakdown}
+    <div class="flex min-h-[17px] flex-wrap items-center justify-center gap-3">
+      {#each legendItems as item (item.name)}
+        <div class="flex items-center gap-1.5">
+          <span
+            class="h-[3px] w-5 rounded-full"
+            style="background-color: {item.color}"
+          ></span>
+          <span class="font-inter text-[11px] font-semibold text-[#333333]">
+            {displayLabel(item.name)}
+          </span>
+        </div>
+      {/each}
+    </div>
+  {/if}
 
   <div bind:clientWidth={containerWidth} class="w-full max-w-[750px]">
     <svg
@@ -452,7 +525,7 @@
             font-size={isSmall ? 9 : 12}
             fill={lineChartSvgColors.textFill}
           >
-            {tick}&nbsp;%
+            {String(tick).replace(".", ",")}{axisSuffix(info.unit)}
           </text>
         {/each}
 
@@ -498,7 +571,7 @@
             fill={label.color}
             font-size={isSmall ? 10 : 12}
           >
-            {fmtPct(label.value)}
+            {fmtValue(label.value, info.unit)}
           </text>
         {/each}
 
@@ -520,7 +593,7 @@
             fill={label.color}
             font-size={isSmall ? 10 : 12}
           >
-            {fmtPct(label.value)}
+            {fmtValue(label.value, info.unit)}
           </text>
           <text
             class="halo"
@@ -535,6 +608,22 @@
             {displayLabel(label.name)}
           </text>
         {/each}
+
+        {#if showValues}
+          {#each middleLabels as label (label.key)}
+            <text
+              class="halo"
+              x={label.x}
+              y={label.y}
+              text-anchor="middle"
+              dominant-baseline="middle"
+              fill={label.color}
+              font-size={isSmall ? 10 : 12}
+            >
+              {fmtValue(label.value, info.unit)}
+            </text>
+          {/each}
+        {/if}
 
         {#if showDifferences}
           {#each diffLabels as label (label.key)}

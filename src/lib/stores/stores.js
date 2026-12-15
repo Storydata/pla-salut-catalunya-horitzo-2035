@@ -2,6 +2,8 @@ import { writable } from "svelte/store";
 
 export const dataStore = writable(null);
 export const subcategoryDataStore = writable({});
+// Files de "Filtra per veure un perfil" de cada indicador.
+export const profileDataStore = writable({});
 export const selectedSubcategoryStore = writable(null);
 export const menuOpenStore = writable(false);
 export const menuAtRootStore = writable(true);

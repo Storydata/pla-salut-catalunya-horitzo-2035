@@ -3,19 +3,23 @@
   import {
     BAR_GROUP_PADDING,
     barGroupsExtent,
-    fmtPct,
     getColor,
     getColorLabel,
     sexes,
   } from "../chartHelpers";
+  import { axisSuffix, fmtValue } from "../indicatorMeta";
 
   export let dataRaw = [];
+  export let info;
 
-  const sortOptions = ["Dona", "Home"];
+  const sortOptions = ["Dona", "Home"].filter((s) => info.sexes.includes(s));
   const fallbackWidth = 760;
   // Height of one region's group of bars (its Tots/Dona/Home bars), in px.
   const groupHeight = 36.5;
-  const margin = { top: 28, right: 50, bottom: 46, left: 120 };
+  const margin = { top: 28, right: 50, bottom: 46, left: 128 };
+  // Els noms de regió llargs salten de línia: màxim de caràcters per línia.
+  const labelChars = 18;
+  const labelLineHeight = 15;
 
   let sortBy = "Dona";
   let containerWidth = 0;
@@ -26,7 +30,7 @@
     d.Estudis === "Tots" &&
     d.Classe === "Tots" &&
     d.Origen === "Tots" &&
-    d.Any === 2025;
+    d.Any === info.year;
 
   const meanRowFilter = (d) =>
     d.Regio === "Catalunya" &&
@@ -35,19 +39,17 @@
     d.Classe === "Tots" &&
     d.Sexe === "Tots" &&
     d.Origen === "Tots" &&
-    d.Any === 2025;
+    d.Any === info.year;
 
   function splitLabel(label) {
-    const trimmed = String(label).trim();
-    const words = trimmed.split(/\s+/);
-
-    if (words.length <= 2) return [trimmed];
-
-    const midpoint = Math.ceil(words.length / 2);
-    return [
-      words.slice(0, midpoint).join(" "),
-      words.slice(midpoint).join(" "),
-    ];
+    const [first, ...words] = String(label).trim().split(/\s+/);
+    const lines = [first];
+    for (const word of words) {
+      const joined = `${lines[lines.length - 1]} ${word}`;
+      if (joined.length <= labelChars) lines[lines.length - 1] = joined;
+      else lines.push(word);
+    }
+    return lines;
   }
 
   function getBarHeight(innerBand, sex) {
@@ -92,7 +94,7 @@
   });
 
   $: meanRow = dataRaw.find(meanRowFilter);
-  $: meanValue = meanRow ? +meanRow.Indicador : undefined;
+  $: meanValue = meanRow?.Indicador ?? undefined;
 
   $: grouped = [...regioData].sort(
     (a, b) => (b.values?.[sortBy] ?? 0) - (a.values?.[sortBy] ?? 0),
@@ -163,7 +165,7 @@
     {#each sortOptions as option}
       <button
         type="button"
-        class={`border border-[#b9b8bb] px-1.5 py-1 rounded-none text-[10px] font-medium cursor-pointer
+        class={`border border-[#b9b8bb] px-1.5 py-1 rounded-none text-xs font-medium cursor-pointer
               transition-opacity duration-150 shadow-none whitespace-nowrap
               ${
                 sortBy === option
@@ -193,10 +195,10 @@
               x="0"
               y="16"
               text-anchor="middle"
-              font-size={width < 300 ? 8 : 9}
+              font-size={width < 300 ? 10 : 11}
               fill="#8B898E"
             >
-              {tick}&nbsp;%
+              {tick}{axisSuffix(info.unit)}
             </text>
           </g>
         {/each}
@@ -225,7 +227,7 @@
             x={meanX}
             y={margin.top - 8}
             text-anchor="middle"
-            font-size="10"
+            font-size="14"
             fill="#333333"
           >
             CATALUNYA
@@ -239,11 +241,16 @@
               y={y.bandwidth() / 2}
               text-anchor="end"
               dominant-baseline="middle"
-              font-size={width < 300 ? 8 : 9}
+              font-size={width < 300 ? 12 : 13}
               fill="#3F3F46"
             >
               {#each row.labelLines as line, index}
-                <tspan x={margin.left - 10} dy={index === 0 ? 0 : 13}
+                <!-- La primera línia puja per centrar el nom amb les barres. -->
+                <tspan
+                  x={margin.left - 10}
+                  dy={index === 0
+                    ? (-(row.labelLines.length - 1) * labelLineHeight) / 2
+                    : labelLineHeight}
                   >{line}</tspan
                 >
               {/each}
@@ -265,11 +272,11 @@
                   x={sexValue.labelX}
                   y={sexValue.labelY}
                   text-anchor="start"
-                  font-size={width < 300 ? 8 : 9}
+                  font-size={width < 300 ? 10 : 11}
                   font-weight="400"
                   fill="#4C4F51"
                 >
-                  {fmtPct(sexValue.value)}
+                  {fmtValue(sexValue.value, info.unit)}
                 </text>
               {/if}
             {/each}

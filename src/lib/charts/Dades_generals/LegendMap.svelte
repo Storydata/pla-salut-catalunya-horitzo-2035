@@ -1,9 +1,25 @@
+<!-- Escala de color d'un mapa: quadrats contigus amb la mateixa línia (blanca,
+     0,5 px) que separa les regions al mapa. -->
 <script>
   export let colors = [];
+
+  const size = 8;
 </script>
 
-<div class="flex flex-row items-center gap-1">
-  {#each colors as color}
-    <div class="w-[0.6em] h-[0.4em]" style="background-color: {color}" />
+<svg
+  class="block overflow-visible"
+  width={colors.length * size}
+  height={size}
+  aria-hidden="true"
+>
+  {#each colors as color, i}
+    <rect
+      x={i * size}
+      width={size}
+      height={size}
+      fill={color}
+      stroke="white"
+      stroke-width="0.5"
+    />
   {/each}
-</div>
+</svg>

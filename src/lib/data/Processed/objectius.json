@@ -4,22 +4,22 @@
     "label": "Esperança de vida",
     "objectius": [
       {
+        "numero": "1",
         "label": "Incrementar l’esperança de vida en néixer",
         "indicador": "Esperança de vida en néixer",
-        "font": "Registre de mortalitat de Catalunya",
-        "datasetId": null
+        "font": "Registre de mortalitat de Catalunya"
       },
       {
+        "numero": "2",
         "label": "Incrementar l’esperança de vida amb bona salut en néixer",
         "indicador": "Esperança de vida amb bona salut en néixer",
-        "font": "Registre de mortalitat de Catalunya",
-        "datasetId": null
+        "font": "Registre de mortalitat de Catalunya"
       },
       {
-        "label": "Incrementar l’esperança de vida amb bona salut en dones als 65 anys",
+        "numero": "3",
+        "label": "Incrementar l’esperança de vida amb bona salut en les dones als 65 anys",
         "indicador": "Esperança de vida amb bona salut als 65 anys",
-        "font": "Registre de mortalitat de Catalunya",
-        "datasetId": null
+        "font": "Registre de mortalitat de Catalunya"
       }
     ]
   },
@@ -28,76 +28,76 @@
     "label": "Mortalitat evitable",
     "objectius": [
       {
+        "numero": "4",
         "label": "Reduir un 15 % la taxa de mortalitat evitable per totes les causes",
-        "indicador": "Taxa de mortalitat evitable per totes les causes",
-        "font": "Registre de mortalitat de Catalunya",
-        "datasetId": null
+        "indicador": "Taxa de mortalitat evitable per totes les causes (per 100.000 hab.)",
+        "font": "Registre de mortalitat de Catalunya"
       },
       {
+        "numero": "5",
         "label": "Reduir un 10 % la taxa de mortalitat evitable per càncer de pulmó",
-        "indicador": "Taxa de mortalitat evitable per càncer de pulmó",
-        "font": "Registre de mortalitat de Catalunya",
-        "datasetId": null
+        "indicador": "Taxa de mortalitat evitable per càncer de pulmó (per 100.000 hab.)",
+        "font": "Registre de mortalitat de Catalunya"
       },
       {
+        "numero": "6",
         "label": "Reduir per sota del valor actual la taxa de mortalitat evitable per malaltia isquèmica del cor",
-        "indicador": "Taxa de mortalitat evitable per malaltia isquèmica del cor",
-        "font": "Registre de mortalitat de Catalunya",
-        "datasetId": null
+        "indicador": "Taxa de mortalitat evitable per malaltia isquèmica del cor (per 100.000 hab.)",
+        "font": "Registre de mortalitat de Catalunya"
       },
       {
+        "numero": "7",
         "label": "Reduir un 15 % la taxa de mortalitat evitable per càncer de mama",
-        "indicador": "Taxa de mortalitat evitable per càncer de mama",
-        "font": "Registre de mortalitat de Catalunya",
-        "datasetId": null
+        "indicador": "Taxa de mortalitat evitable per càncer de mama (per 100.000 hab.)",
+        "font": "Registre de mortalitat de Catalunya"
       },
       {
+        "numero": "8",
         "label": "Reduir un 15 % la taxa de mortalitat evitable per càncer colorectal",
-        "indicador": "Taxa de mortalitat evitable per càncer colorectal",
-        "font": "Registre de mortalitat de Catalunya",
-        "datasetId": null
+        "indicador": "Taxa de mortalitat evitable per càncer colorectal (per 100.000 hab.)",
+        "font": "Registre de mortalitat de Catalunya"
       },
       {
+        "numero": "9",
         "label": "Reduir un 10 % la taxa de mortalitat evitable per ictus",
-        "indicador": "Taxa de mortalitat evitable per ictus",
-        "font": "Registre de mortalitat de Catalunya",
-        "datasetId": null
+        "indicador": "Taxa de mortalitat evitable per ictus (per 100.000 hab.)",
+        "font": "Registre de mortalitat de Catalunya"
       },
       {
+        "numero": "10",
         "label": "Mantenir la taxa de mortalitat evitable per malalties de l’aparell respiratori",
-        "indicador": "Taxa de mortalitat evitable per malalties de l’aparell respiratori",
-        "font": "Registre de mortalitat de Catalunya",
-        "datasetId": null
+        "indicador": "Taxa de mortalitat evitable per malalties de l’aparell respiratori (per 100.000 hab.)",
+        "font": "Registre de mortalitat de Catalunya"
       },
       {
+        "numero": "11",
         "label": "Reduir un 15 % la taxa de mortalitat evitable per càncer de fetge",
-        "indicador": "Taxa de mortalitat evitable per càncer de fetge",
-        "font": "Registre de mortalitat de Catalunya",
-        "datasetId": null
+        "indicador": "Taxa de mortalitat evitable per càncer de fetge (per 100.000 hab.)",
+        "font": "Registre de mortalitat de Catalunya"
       },
       {
+        "numero": "12",
         "label": "Reduir un 10 % la taxa de mortalitat evitable per càncer d’estómac",
-        "indicador": "Taxa de mortalitat evitable per càncer d’estómac",
-        "font": "Registre de mortalitat de Catalunya",
-        "datasetId": null
+        "indicador": "Taxa de mortalitat evitable per càncer d’estómac (per 100.000 hab.)",
+        "font": "Registre de mortalitat de Catalunya"
       },
       {
-        "label": "Reduir un 20 % la taxa de mortalitat evitable per suïcidi en el total i un 25 % en els homes",
-        "indicador": "Taxa de mortalitat evitable per suïcidi",
-        "font": "Registre de mortalitat de Catalunya",
-        "datasetId": null
+        "numero": "13",
+        "label": "Reduir un 10 % la taxa de mortalitat per suïcidi en el total i un 15 % en els homes",
+        "indicador": "Taxa de mortalitat per suïcidi (per 100.000 hab.)",
+        "font": "Registre de mortalitat de Catalunya"
       },
       {
-        "label": "No incrementar la mortalitat atribuïble a l’excés de temperatures",
-        "indicador": "Taxa de mortalitat per temperatures extremes",
-        "font": "Sistema de monitoratge de la mortalitat diària",
-        "datasetId": null
+        "numero": "14",
+        "label": "No incrementar la mortalitat atribuïble a excés de temperatures",
+        "indicador": "Nombre de morts atribuïbles a l’excés de temperatures",
+        "font": "Sistema de monitoratge de la mortalitat diària"
       },
       {
+        "numero": "15",
         "label": "Incrementar fins al 70 % la supervivència relativa per càncer als cinc anys",
-        "indicador": "Taxa de supervivència neta per càncer als cinc anys en homes i en dones",
-        "font": "Registres de càncer de Girona i Tarragona",
-        "datasetId": null
+        "indicador": "Taxa de supervivència relativa per càncer als cinc anys",
+        "font": "Registres de càncer de Girona, Lleida i Tarragona"
       }
     ]
   },
@@ -106,154 +106,166 @@
     "label": "Factors protectors i de risc",
     "objectius": [
       {
+        "numero": "16",
         "label": "Superar el 65 % de lactància materna exclusiva en nadons",
         "indicador": "% de nadons amb lactància materna exclusiva als 6 mesos",
-        "font": "Sistema d’informació sanitària de l’atenció primària",
-        "datasetId": "LACTANCIAMATERNA_6M_infants"
+        "font": "Sistema d’informació dels serveis d’atenció primària"
       },
       {
+        "numero": "17",
         "label": "Superar el 70 % de població infantil lliure de càries",
-        "indicador": "% de persones de 1-14 anys sense experiència de càries (població assignada atesa)",
-        "font": "Sistema d’informació sanitària de l’atenció primària",
-        "datasetId": null
+        "indicador": "% de persones de 1-14 anys sense càries",
+        "font": "Sistema d’informació dels serveis d’atenció primària"
       },
       {
-        "label": "Superar el 20 % de consum diari de fruita i/o verdura",
+        "numero": "18.1",
+        "label": "Superar el 15 % de consum diari de fruita i/o verdura en la població infantil i adulta (1)",
+        "indicador": "% de persones de 3 a 14 anys que mengen 5 racions de fruita i/o verdura diàriament",
+        "font": "Enquesta de salut de Catalunya"
+      },
+      {
+        "numero": "18.2",
+        "label": "Superar el 15 % de consum diari de fruita i/o verdura en la població infantil i adulta (2)",
         "indicador": "% de persones de 15 anys i més que mengen 5 racions de fruita i/o verdura diàriament",
-        "font": "Enquesta de salut de Catalunya",
-        "datasetId": "FRUITAVERDURA_R_adults"
+        "font": "Enquesta de salut de Catalunya"
       },
       {
+        "numero": "19",
         "label": "Reduir per sota del 25 % el consum d’aliments alts en sucres, greixos no saludables i sal en la població infantil, i reduir-ne les desigualtats",
         "indicador": "% de persones de 3-14 anys que consumeixen aliments alts en sucres, greixos no saludables i sal",
-        "font": "Enquesta de salut de Catalunya",
-        "datasetId": null
+        "font": "Enquesta de salut de Catalunya"
       },
       {
+        "numero": "20",
         "label": "Reduir per sota del 4 % el consum diari de begudes ensucrades en la població infantil, i reduir-ne les desigualtats",
         "indicador": "% de persones de 3-14 anys que consumeixen begudes ensucrades diàriament",
-        "font": "Enquesta de salut de Catalunya",
-        "datasetId": "BEGSUCRE_infants"
+        "font": "Enquesta de salut de Catalunya"
       },
       {
+        "numero": "21",
         "label": "Reduir per sota del 15 % el consum diari de begudes ensucrades en la població adulta, i reduir-ne les desigualtats",
         "indicador": "% de persones de 15 anys i més que consumeixen begudes ensucrades diàriament",
-        "font": "Enquesta de salut de Catalunya",
-        "datasetId": "BEGSUCRE_adults"
+        "font": "Enquesta de salut de Catalunya"
       },
       {
+        "numero": "22",
         "label": "Reduir per sota del 30 % l’excés de pes en la població infantil, i reduir-ne les desigualtats",
-        "indicador": "% de persones de 6-12 anys amb excés de pes (sobrepès)",
-        "font": "Enquesta de salut de Catalunya",
-        "datasetId": "IMC_CAT_OMS_0_19_Sobrepes_infants"
+        "indicador": "% de persones de 6-12 anys amb excés de pes",
+        "font": "Enquesta de salut de Catalunya"
       },
       {
+        "numero": "23",
         "label": "Reduir per sota del 50 % l’excés de pes en la població adulta, i reduir-ne les desigualtats",
-        "indicador": "% de persones de 18-74 anys amb excés de pes (excés de pes)",
-        "font": "Enquesta de salut de Catalunya",
-        "datasetId": "IMC_CAT_15imes_R_adults"
+        "indicador": "% de persones de 18-74 anys amb excés de pes",
+        "font": "Enquesta de salut de Catalunya"
       },
       {
+        "numero": "24",
         "label": "Superar el 40 % d’oci actiu en la població infantil, i reduir-ne les desigualtats",
-        "indicador": "% de persones de 3-14 anys que realitzen oci actiu (4)",
-        "font": "Enquesta de salut de Catalunya",
-        "datasetId": "Oci_actiu_infants"
+        "indicador": "% de persones de 3-14 anys que realitzen oci actiu",
+        "font": "Enquesta de salut de Catalunya"
       },
       {
-        "label": "Superar el 50 % d’activitat física recomanada per l’OMS, i reduir-ne les desigualtats",
+        "numero": "25",
+        "label": "Superar el 50 % d’activitat física recomanada per l’OMS en la població adulta, i reduir-ne les desigualtats",
         "indicador": "% de persones de 15 anys i més que fan ≥ 150 minuts setmanals d’activitat física moderada o ≥ 75 minuts setmanals de vigorosa",
-        "font": "Enquesta de salut de Catalunya",
-        "datasetId": "ACT_INT_MOD_adults"
+        "font": "Enquesta de salut de Catalunya"
       },
       {
-        "label": "Superar el 80 % d’hores de son recomanades en la població infantil i adulta",
+        "numero": "26.1",
+        "label": "Superar el 80 % d’hores de son recomanades en la població infantil i adulta (1)",
         "indicador": "% de persones de 3-14 anys que dormen les hores recomanades",
-        "font": "Enquesta de salut de Catalunya",
-        "datasetId": null
+        "font": "Enquesta de salut de Catalunya"
       },
       {
+        "numero": "26.2",
+        "label": "Superar el 80 % d’hores de son recomanades en la població infantil i adulta (2)",
+        "indicador": "% de persones de 15 anys i més que dormen les hores recomanades",
+        "font": "Enquesta de salut de Catalunya"
+      },
+      {
+        "numero": "27",
         "label": "Reduir per sota del 3 % l’exposició al fum ambiental en la població infantil",
-        "indicador": "% de persones de 0 a 14 anys no fumadores exposades al fum ambiental de tabac a casa",
-        "font": "Enquesta de salut de Catalunya",
-        "datasetId": null
+        "indicador": "% de persones de 0-14 anys no fumadores exposades al fum ambiental de tabac a casa",
+        "font": "Enquesta de salut de Catalunya"
       },
       {
+        "numero": "28",
         "label": "Reduir per sota de l’1 % el consum de tabac en l’alumnat de 2n d’ESO i per sota del 3 % en el de 4t d’ESO",
         "indicador": "% de persones de 2n i 4t d’ESO que fumen de tant en tant o diàriament",
-        "font": "Enquesta d’Educació, Salut i Social de la població adolescent de Catalunya",
-        "datasetId": null
+        "font": "Enquesta d’Educació, Salut i Social de la població adolescent de Catalunya"
       },
       {
+        "numero": "29",
         "label": "Reduir per sota de l’1 % el consum de cigarretes electròniques en l’alumnat de 2n d’ESO i per sota del 5 % en el de 4t d’ESO",
         "indicador": "% de persones de 2n i 4t d’ESO que fumen cigarretes electròniques de tant en tant o diàriament",
-        "font": "Enquesta d’Educació, Salut i Social de la població adolescent de Catalunya",
-        "datasetId": null
+        "font": "Enquesta d’Educació, Salut i Social de la població adolescent de Catalunya"
       },
       {
+        "numero": "30",
         "label": "Reduir per sota del 15 % el consum de tabac en la població adulta",
-        "indicador": "% de persones de 15 anys i més amb consum de tabac (diari + ocasional) (diari)",
-        "font": "Enquesta de salut de Catalunya",
-        "datasetId": "CONS_TABAC_adults"
+        "indicador": "% de persones de 15 anys i més amb consum de tabac (diari i ocasional)",
+        "font": "Enquesta de salut de Catalunya"
       },
       {
+        "numero": "31",
         "label": "Reduir per sota de l’1,5 % el consum de risc d’alcohol en l’alumnat de 2n d’ESO i per sota del 12 % en el de 4t d’ESO",
         "indicador": "% de persones de 2n i 4t d’ESO que fan consum de risc d’alcohol (puntuació de 3 o més en test AUDIT-C)",
-        "font": "Enquesta d’Educació, Salut i Social de la població adolescent de Catalunya",
-        "datasetId": null
+        "font": "Enquesta d’Educació, Salut i Social de la població adolescent de Catalunya"
       },
       {
+        "numero": "32",
         "label": "Reduir per sota del 50 % el consum d’alcohol en la població adulta, i reduir-ne les desigualtats",
         "indicador": "% de persones de 15-64 anys que han consumit alcohol en els darrers 30 dies",
-        "font": "Enquesta de salut de Catalunya",
-        "datasetId": null
+        "font": "Enquesta de salut de Catalunya"
       },
       {
+        "numero": "33",
         "label": "Arribar fins al 70 % de bon control de la hipertensió arterial en la població adulta",
         "indicador": "% de persones de 15 anys i més amb la tensió arterial en valors normals",
-        "font": "Sistema d’informació sanitària de l’atenció primària",
-        "datasetId": "PS3_1_adults"
+        "font": "Sistema d’informació dels serveis d’atenció primària"
       },
       {
+        "numero": "34",
         "label": "Arribar fins al 75 % de bon control dels nivells de colesterol en persones de 35-74 anys amb alt risc cardiovascular",
         "indicador": "% de persones de 35-74 anys amb alt risc cardiovascular amb el colesterol LDL en valors normals",
-        "font": "Sistema d’informació sanitària de l’atenció primària",
-        "datasetId": "PS3_2_adults"
+        "font": "Sistema d’informació dels serveis d’atenció primària"
       },
       {
+        "numero": "35",
         "label": "Arribar fins al 75 % de bon control de la diabetis mellitus en la població adulta",
-        "indicador": "% de persones de 14-80 anys amb diabetis mellitus amb el HBA1C en valors normals",
-        "font": "Sistema d’informació sanitària de l’atenció primària",
-        "datasetId": "PS3_3_adults"
+        "indicador": "% de persones de 14-80 anys amb diabetis mellitus amb el HbA1c en valors normals",
+        "font": "Sistema d’informació dels serveis d’atenció primària"
       },
       {
+        "numero": "36",
         "label": "Reduir per sota del 10 % el baix benestar emocional en la població adulta, i reduir-ne les desigualtats",
         "indicador": "% de persones de 15 anys i més amb baix benestar emocional",
-        "font": "Enquesta de salut de Catalunya",
-        "datasetId": "SWEMWBS_index_adults"
+        "font": "Enquesta de salut de Catalunya"
       },
       {
-        "label": "Reduir l’edat mitjana a la maternitat",
-        "indicador": "Edat mitjana a la maternitat (dones)",
-        "font": "Idescat",
-        "datasetId": null
+        "numero": "37",
+        "label": "Reduir l’edat mitjana a la maternitat en dones",
+        "indicador": "Edat mitjana a la maternitat",
+        "font": "Idescat"
       },
       {
-        "label": "Mantenir el 97 % la vacunació infantil de DTPa",
-        "indicador": "% de persones de 7 anys amb pauta completa de diftèria i tètanus (DT)",
-        "font": "Sistema d’informació sanitària de l’atenció primària",
-        "datasetId": null
+        "numero": "38",
+        "label": "Mantenir almenys en el 97 % la cobertura de vacunació infantil contra la DTPa",
+        "indicador": "% de persones d’1 any amb cobertura primovacunal en diftèria, tètanus i tos ferrina (DTPa)",
+        "font": "Sistema d’informació dels serveis d’atenció primària"
       },
       {
-        "label": "Superar el 95 % la vacunació infantil triple vírica",
-        "indicador": "% de persones 7 anys amb pauta completa de vacuna triple vírica (XRP)",
-        "font": "Sistema d’informació sanitària de l’atenció primària",
-        "datasetId": null
+        "numero": "39",
+        "label": "Superar el 95 % de la cobertura de vacunació infantil contra la triple vírica",
+        "indicador": "% de persones de 5 anys amb dues dosis de vacuna triple vírica",
+        "font": "Sistema d’informació dels serveis d’atenció primària"
       },
       {
+        "numero": "40",
         "label": "Arribar fins al 60 % de vacunació antigripal en persones de 60 anys i més",
         "indicador": "% de persones de 60 anys i més amb vacunació antigripal",
-        "font": "Sistema d’informació sanitària de l’atenció primària",
-        "datasetId": null
+        "font": "Sistema d’informació dels serveis d’atenció primària"
       }
     ]
   },
@@ -262,58 +274,58 @@
     "label": "Morbiditat",
     "objectius": [
       {
+        "numero": "41",
         "label": "Reduir per sota del 30 % el dolor en la població adulta, i reduir-ne les desigualtats",
         "indicador": "% de persones de 15 anys i més amb dolor",
-        "font": "Enquesta de salut de Catalunya",
-        "datasetId": null
+        "font": "Enquesta de salut de Catalunya"
       },
       {
+        "numero": "42",
         "label": "Reduir les desigualtats en l’ansietat lleu",
         "indicador": "% de persones de 15 anys i més amb ansietat lleu",
-        "font": "Enquesta de salut de Catalunya",
-        "datasetId": "PS3_19_adults"
+        "font": "Enquesta de salut de Catalunya"
       },
       {
+        "numero": "43",
         "label": "Reduir les desigualtats en la depressió lleu",
         "indicador": "% de persones de 15 anys i més amb depressió lleu",
-        "font": "Enquesta de salut de Catalunya",
-        "datasetId": "PS3_18_adults"
+        "font": "Enquesta de salut de Catalunya"
       },
       {
+        "numero": "44",
         "label": "Reduir per sota del 5 % la malaltia pulmonar obstructiva crònica en la població adulta, i reduir-ne les desigualtats",
         "indicador": "% de persones de 40 anys i més amb malaltia pulmonar obstructiva crònica",
-        "font": "Sistema d’informació sanitària de l’atenció primària",
-        "datasetId": null
+        "font": "Sistema d’informació sanitària de l’atenció primària"
       },
       {
+        "numero": "45",
         "label": "Reduir per sota del nivell actual les infeccions de transmissió sexual",
         "indicador": "Taxa d’incidència d’infeccions de transmissió sexual\n(per 100.000 habitants)",
-        "font": "Centre d’Estudis Epidemiològics de Catalunya",
-        "datasetId": null
+        "font": "Centre d’Estudis Epidemiològics de Catalunya"
       },
       {
+        "numero": "46",
         "label": "Reduir per sota del nivell actual l’ictus, i reduir-ne les desigualtats",
-        "indicador": "Taxa d’incidència d’ictus (per 100.000 habitants)",
-        "font": "Sistema Sanitari Integral d’Utilització Pública de Catalunya",
-        "datasetId": null
+        "indicador": "Taxa d’incidència d’ictus (per 100.000 hab.)",
+        "font": "Sistema Sanitari Integral d’Utilització Pública de Catalunya"
       },
       {
+        "numero": "47",
         "label": "Reduir per sota del nivell actual la malaltia isquèmica del cor, i reduir-ne les desigualtats",
         "indicador": "Taxa d’incidència de malaltia isquèmica del cor (per 100.000 habitants)",
-        "font": "Sistema Sanitari Integral d’Utilització Pública de Catalunya",
-        "datasetId": null
+        "font": "Sistema Sanitari Integral d’Utilització Pública de Catalunya"
       },
       {
+        "numero": "48",
         "label": "Tendir a l’eliminació del càncer de coll d’úter",
         "indicador": "Taxa bruta d’incidència de càncer de coll d’úter (per 100.000 habitants)",
-        "font": "Pla director d’Oncologia",
-        "datasetId": null
+        "font": "Pla director d’Oncologia"
       },
       {
+        "numero": "49",
         "label": "Tendir a l’eliminació de la infecció pel virus de l’hepatitis C",
         "indicador": "Taxa d’incidència d’hepatitis C (per 100.000 habitants)",
-        "font": "Malalties de Declaració Obligatòria",
-        "datasetId": null
+        "font": "Malalties de Declaració Obligatòria"
       }
     ]
   }

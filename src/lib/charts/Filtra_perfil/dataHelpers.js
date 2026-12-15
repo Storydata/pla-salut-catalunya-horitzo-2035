@@ -1,4 +1,5 @@
-export const YEAR = "2025";
+import { describeIndicator } from "../indicatorMeta";
+
 export const NO_DATA_MESSAGE = "La mostra de la ESCA no permet aquesta anàlisi";
 
 const AGE_ORDER = ["0-14", "15-44", "45-64", "65 i més"];
@@ -10,10 +11,11 @@ const CSV_FIELD_MAP = {
   classe: "Classe",
 };
 
-// Rows the animation can use: current year, Catalunya, no Origen split.
-function isBaseRow(r) {
-  return (
-    String(r.Any) === YEAR && r.Regio === "Catalunya" && r.Origen === "Tots"
+// Rows the animation can use: latest year, Catalunya, no Origen split.
+function baseRows(dataRaw) {
+  const { year } = describeIndicator(dataRaw);
+  return dataRaw.filter(
+    (r) => r.Any === year && r.Regio === "Catalunya" && r.Origen === "Tots",
   );
 }
 
@@ -23,7 +25,7 @@ function compareBySexeEdat(a, b) {
 }
 
 export function buildFilterOptions(dataRaw) {
-  const rows = (dataRaw ?? []).filter((r) => String(r.Any) === YEAR);
+  const rows = baseRows(dataRaw ?? []);
   const unique = (column) =>
     [...new Set(rows.map((r) => r[column]))].filter((v) => v && v !== "");
   return {
@@ -39,12 +41,8 @@ export function initializeFilters() {
 }
 
 export function filterDataBySelection(dataRaw, filters) {
-  const filtered = dataRaw.filter(
-    (row) =>
-      isBaseRow(row) &&
-      FILTER_FIELDS.every(
-        (field) => row[CSV_FIELD_MAP[field]] === filters[field],
-      ),
+  const filtered = baseRows(dataRaw).filter((row) =>
+    FILTER_FIELDS.every((field) => row[CSV_FIELD_MAP[field]] === filters[field]),
   );
   return filtered.length > 0 ? filtered : null;
 }
@@ -60,9 +58,9 @@ export function buildStats(filtered) {
 }
 
 export function extractDemographicSegments(dataRaw) {
-  const totalRow = dataRaw.find(
+  const rows = baseRows(dataRaw);
+  const totalRow = rows.find(
     (r) =>
-      isBaseRow(r) &&
       r.Edat === "Tots" &&
       r.Sexe === "Tots" &&
       r.Estudis === "Tots" &&
@@ -71,19 +69,18 @@ export function extractDemographicSegments(dataRaw) {
   const totalMuestra = totalRow?.Muestra;
 
   const isBreakdownRow = (r) =>
-    isBaseRow(r) &&
     r.Sexe !== "Tots" &&
     r.Estudis === "Tots" &&
     r.Classe === "Tots";
 
-  let breakdownRows = dataRaw.filter(
+  let breakdownRows = rows.filter(
     (r) => isBreakdownRow(r) && r.Edat !== "Tots",
   );
 
   // Infants files have a single age group mapped to Edat "Tots",
   // so fall back to the sexe-only breakdown when no sexe×edat rows exist.
   if (breakdownRows.length === 0) {
-    breakdownRows = dataRaw.filter(
+    breakdownRows = rows.filter(
       (r) => isBreakdownRow(r) && r.Edat === "Tots",
     );
   }

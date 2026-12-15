@@ -1,0 +1,232 @@
+"ANY","ANY_MIN","ANY_ALL","INDICADOR","RS","EDAT","SEXE","ESTUDIS","CLASSE","ORIGEN","N","R","ICI","ICS","E"
+2019,"2019","2019","DVAC004","All","All","0","All","All","All",26295,91.65,NA,NA,NA
+2019,"2019","2019","DVAC004","All","All","1","All","All","All",24252,91.81,NA,NA,NA
+2019,"2019","2019","DVAC004","All","All","All","All","All","All",50547,91.72,NA,NA,NA
+2019,"2019","2019","DVAC004","Alt Pirineu i Aran","All","0","All","All","All",301,90.7,NA,NA,NA
+2019,"2019","2019","DVAC004","Alt Pirineu i Aran","All","1","All","All","All",255,89.02,NA,NA,NA
+2019,"2019","2019","DVAC004","Alt Pirineu i Aran","All","All","All","All","All",556,89.93,NA,NA,NA
+2019,"2019","2019","DVAC004","Barcelona Ciutat","All","0","All","All","All",2681,93.02,NA,NA,NA
+2019,"2019","2019","DVAC004","Barcelona Ciutat","All","1","All","All","All",2432,92.52,NA,NA,NA
+2019,"2019","2019","DVAC004","Barcelona Ciutat","All","All","All","All","All",5113,92.78,NA,NA,NA
+2019,"2019","2019","DVAC004","Barcelona Metropolitana Nord","All","0","All","All","All",8051,91.63,NA,NA,NA
+2019,"2019","2019","DVAC004","Barcelona Metropolitana Nord","All","1","All","All","All",7284,91.83,NA,NA,NA
+2019,"2019","2019","DVAC004","Barcelona Metropolitana Nord","All","All","All","All","All",15335,91.72,NA,NA,NA
+2019,"2019","2019","DVAC004","Barcelona Metropolitana Sud","All","0","All","All","All",4675,91.27,NA,NA,NA
+2019,"2019","2019","DVAC004","Barcelona Metropolitana Sud","All","1","All","All","All",4390,91.94,NA,NA,NA
+2019,"2019","2019","DVAC004","Barcelona Metropolitana Sud","All","All","All","All","All",9065,91.59,NA,NA,NA
+2019,"2019","2019","DVAC004","Camp de Tarragona","All","0","All","All","All",2039,92.59,NA,NA,NA
+2019,"2019","2019","DVAC004","Camp de Tarragona","All","1","All","All","All",1861,93.01,NA,NA,NA
+2019,"2019","2019","DVAC004","Camp de Tarragona","All","All","All","All","All",3900,92.79,NA,NA,NA
+2019,"2019","2019","DVAC004","Catalunya Central","All","0","All","All","All",1562,92.57,NA,NA,NA
+2019,"2019","2019","DVAC004","Catalunya Central","All","1","All","All","All",1502,93.01,NA,NA,NA
+2019,"2019","2019","DVAC004","Catalunya Central","All","All","All","All","All",3064,92.79,NA,NA,NA
+2019,"2019","2019","DVAC004","Girona","All","0","All","All","All",3118,90.19,NA,NA,NA
+2019,"2019","2019","DVAC004","Girona","All","1","All","All","All",2886,89.02,NA,NA,NA
+2019,"2019","2019","DVAC004","Girona","All","All","All","All","All",6004,89.62,NA,NA,NA
+2019,"2019","2019","DVAC004","Lleida","All","0","All","All","All",1614,92.63,NA,NA,NA
+2019,"2019","2019","DVAC004","Lleida","All","1","All","All","All",1523,93.24,NA,NA,NA
+2019,"2019","2019","DVAC004","Lleida","All","All","All","All","All",3137,92.92,NA,NA,NA
+2019,"2019","2019","DVAC004","Penedès","All","0","All","All","All",1581,90.77,NA,NA,NA
+2019,"2019","2019","DVAC004","Penedès","All","1","All","All","All",1439,90.97,NA,NA,NA
+2019,"2019","2019","DVAC004","Penedès","All","All","All","All","All",3020,90.86,NA,NA,NA
+2019,"2019","2019","DVAC004","Terres de l'Ebre","All","0","All","All","All",673,90.94,NA,NA,NA
+2019,"2019","2019","DVAC004","Terres de l'Ebre","All","1","All","All","All",680,93.68,NA,NA,NA
+2019,"2019","2019","DVAC004","Terres de l'Ebre","All","All","All","All","All",1353,92.31,NA,NA,NA
+2020,"2020","2020","DVAC004","All","All","0","All","All","All",26128,90.01,NA,NA,NA
+2020,"2020","2020","DVAC004","All","All","1","All","All","All",24394,89.9,NA,NA,NA
+2020,"2020","2020","DVAC004","All","All","All","All","All","All",50522,89.96,NA,NA,NA
+2020,"2020","2020","DVAC004","Alt Pirineu i Aran","All","0","All","All","All",279,86.02,NA,NA,NA
+2020,"2020","2020","DVAC004","Alt Pirineu i Aran","All","1","All","All","All",274,91.61,NA,NA,NA
+2020,"2020","2020","DVAC004","Alt Pirineu i Aran","All","All","All","All","All",553,88.79,NA,NA,NA
+2020,"2020","2020","DVAC004","Barcelona Ciutat","All","0","All","All","All",2587,91.88,NA,NA,NA
+2020,"2020","2020","DVAC004","Barcelona Ciutat","All","1","All","All","All",2479,91.45,NA,NA,NA
+2020,"2020","2020","DVAC004","Barcelona Ciutat","All","All","All","All","All",5066,91.67,NA,NA,NA
+2020,"2020","2020","DVAC004","Barcelona Metropolitana Nord","All","0","All","All","All",7696,89.37,NA,NA,NA
+2020,"2020","2020","DVAC004","Barcelona Metropolitana Nord","All","1","All","All","All",7184,89.85,NA,NA,NA
+2020,"2020","2020","DVAC004","Barcelona Metropolitana Nord","All","All","All","All","All",14880,89.6,NA,NA,NA
+2020,"2020","2020","DVAC004","Barcelona Metropolitana Sud","All","0","All","All","All",4625,89.08,NA,NA,NA
+2020,"2020","2020","DVAC004","Barcelona Metropolitana Sud","All","1","All","All","All",4336,88.7,NA,NA,NA
+2020,"2020","2020","DVAC004","Barcelona Metropolitana Sud","All","All","All","All","All",8961,88.9,NA,NA,NA
+2020,"2020","2020","DVAC004","Camp de Tarragona","All","0","All","All","All",2069,91.78,NA,NA,NA
+2020,"2020","2020","DVAC004","Camp de Tarragona","All","1","All","All","All",1860,91.29,NA,NA,NA
+2020,"2020","2020","DVAC004","Camp de Tarragona","All","All","All","All","All",3929,91.55,NA,NA,NA
+2020,"2020","2020","DVAC004","Catalunya Central","All","0","All","All","All",1559,91.34,NA,NA,NA
+2020,"2020","2020","DVAC004","Catalunya Central","All","1","All","All","All",1459,91.78,NA,NA,NA
+2020,"2020","2020","DVAC004","Catalunya Central","All","All","All","All","All",3018,91.55,NA,NA,NA
+2020,"2020","2020","DVAC004","Girona","All","0","All","All","All",3527,88.94,NA,NA,NA
+2020,"2020","2020","DVAC004","Girona","All","1","All","All","All",3275,88.64,NA,NA,NA
+2020,"2020","2020","DVAC004","Girona","All","All","All","All","All",6802,88.8,NA,NA,NA
+2020,"2020","2020","DVAC004","Lleida","All","0","All","All","All",1604,91.4,NA,NA,NA
+2020,"2020","2020","DVAC004","Lleida","All","1","All","All","All",1459,89.92,NA,NA,NA
+2020,"2020","2020","DVAC004","Lleida","All","All","All","All","All",3063,90.7,NA,NA,NA
+2020,"2020","2020","DVAC004","Penedès","All","0","All","All","All",1468,90.6,NA,NA,NA
+2020,"2020","2020","DVAC004","Penedès","All","1","All","All","All",1391,90.8,NA,NA,NA
+2020,"2020","2020","DVAC004","Penedès","All","All","All","All","All",2859,90.7,NA,NA,NA
+2020,"2020","2020","DVAC004","Terres de l'Ebre","All","0","All","All","All",714,90.76,NA,NA,NA
+2020,"2020","2020","DVAC004","Terres de l'Ebre","All","1","All","All","All",677,87.89,NA,NA,NA
+2020,"2020","2020","DVAC004","Terres de l'Ebre","All","All","All","All","All",1391,89.36,NA,NA,NA
+2021,"2021","2021","DVAC004","All","All","0","All","All","All",27266,88.31,NA,NA,NA
+2021,"2021","2021","DVAC004","All","All","1","All","All","All",25617,88.61,NA,NA,NA
+2021,"2021","2021","DVAC004","All","All","All","All","All","All",52883,88.46,NA,NA,NA
+2021,"2021","2021","DVAC004","Alt Pirineu i Aran","All","0","All","All","All",286,91.96,NA,NA,NA
+2021,"2021","2021","DVAC004","Alt Pirineu i Aran","All","1","All","All","All",251,92.03,NA,NA,NA
+2021,"2021","2021","DVAC004","Alt Pirineu i Aran","All","All","All","All","All",537,91.99,NA,NA,NA
+2021,"2021","2021","DVAC004","Barcelona Ciutat","All","0","All","All","All",2789,86.55,NA,NA,NA
+2021,"2021","2021","DVAC004","Barcelona Ciutat","All","1","All","All","All",2552,87.23,NA,NA,NA
+2021,"2021","2021","DVAC004","Barcelona Ciutat","All","All","All","All","All",5341,86.88,NA,NA,NA
+2021,"2021","2021","DVAC004","Barcelona Metropolitana Nord","All","0","All","All","All",8070,88.53,NA,NA,NA
+2021,"2021","2021","DVAC004","Barcelona Metropolitana Nord","All","1","All","All","All",7519,88.59,NA,NA,NA
+2021,"2021","2021","DVAC004","Barcelona Metropolitana Nord","All","All","All","All","All",15589,88.56,NA,NA,NA
+2021,"2021","2021","DVAC004","Barcelona Metropolitana Sud","All","0","All","All","All",4773,87.45,NA,NA,NA
+2021,"2021","2021","DVAC004","Barcelona Metropolitana Sud","All","1","All","All","All",4557,88.13,NA,NA,NA
+2021,"2021","2021","DVAC004","Barcelona Metropolitana Sud","All","All","All","All","All",9330,87.78,NA,NA,NA
+2021,"2021","2021","DVAC004","Camp de Tarragona","All","0","All","All","All",2055,90.27,NA,NA,NA
+2021,"2021","2021","DVAC004","Camp de Tarragona","All","1","All","All","All",1856,90.73,NA,NA,NA
+2021,"2021","2021","DVAC004","Camp de Tarragona","All","All","All","All","All",3911,90.49,NA,NA,NA
+2021,"2021","2021","DVAC004","Catalunya Central","All","0","All","All","All",1799,91.38,NA,NA,NA
+2021,"2021","2021","DVAC004","Catalunya Central","All","1","All","All","All",1759,91.02,NA,NA,NA
+2021,"2021","2021","DVAC004","Catalunya Central","All","All","All","All","All",3558,91.2,NA,NA,NA
+2021,"2021","2021","DVAC004","Girona","All","0","All","All","All",3497,86.9,NA,NA,NA
+2021,"2021","2021","DVAC004","Girona","All","1","All","All","All",3338,88.14,NA,NA,NA
+2021,"2021","2021","DVAC004","Girona","All","All","All","All","All",6835,87.51,NA,NA,NA
+2021,"2021","2021","DVAC004","Lleida","All","0","All","All","All",1636,88.14,NA,NA,NA
+2021,"2021","2021","DVAC004","Lleida","All","1","All","All","All",1584,90.15,NA,NA,NA
+2021,"2021","2021","DVAC004","Lleida","All","All","All","All","All",3220,89.13,NA,NA,NA
+2021,"2021","2021","DVAC004","Penedès","All","0","All","All","All",1637,87.66,NA,NA,NA
+2021,"2021","2021","DVAC004","Penedès","All","1","All","All","All",1512,85.85,NA,NA,NA
+2021,"2021","2021","DVAC004","Penedès","All","All","All","All","All",3149,86.79,NA,NA,NA
+2021,"2021","2021","DVAC004","Terres de l'Ebre","All","0","All","All","All",724,92.4,NA,NA,NA
+2021,"2021","2021","DVAC004","Terres de l'Ebre","All","1","All","All","All",689,88.82,NA,NA,NA
+2021,"2021","2021","DVAC004","Terres de l'Ebre","All","All","All","All","All",1413,90.66,NA,NA,NA
+2022,"2022","2022","DVAC004","All","All","0","All","All","All",31674,90.21,NA,NA,NA
+2022,"2022","2022","DVAC004","All","All","1","All","All","All",29853,89.99,NA,NA,NA
+2022,"2022","2022","DVAC004","All","All","All","All","All","All",61527,90.1,NA,NA,NA
+2022,"2022","2022","DVAC004","Alt Pirineu i Aran","All","0","All","All","All",283,90.46,NA,NA,NA
+2022,"2022","2022","DVAC004","Alt Pirineu i Aran","All","1","All","All","All",267,88.76,NA,NA,NA
+2022,"2022","2022","DVAC004","Alt Pirineu i Aran","All","All","All","All","All",550,89.64,NA,NA,NA
+2022,"2022","2022","DVAC004","Barcelona Ciutat","All","0","All","All","All",5354,90.29,NA,NA,NA
+2022,"2022","2022","DVAC004","Barcelona Ciutat","All","1","All","All","All",5045,89.97,NA,NA,NA
+2022,"2022","2022","DVAC004","Barcelona Ciutat","All","All","All","All","All",10399,90.13,NA,NA,NA
+2022,"2022","2022","DVAC004","Barcelona Metropolitana Nord","All","0","All","All","All",8610,89.49,NA,NA,NA
+2022,"2022","2022","DVAC004","Barcelona Metropolitana Nord","All","1","All","All","All",8075,89.66,NA,NA,NA
+2022,"2022","2022","DVAC004","Barcelona Metropolitana Nord","All","All","All","All","All",16685,89.57,NA,NA,NA
+2022,"2022","2022","DVAC004","Barcelona Metropolitana Sud","All","0","All","All","All",4723,91.13,NA,NA,NA
+2022,"2022","2022","DVAC004","Barcelona Metropolitana Sud","All","1","All","All","All",4420,90.36,NA,NA,NA
+2022,"2022","2022","DVAC004","Barcelona Metropolitana Sud","All","All","All","All","All",9143,90.76,NA,NA,NA
+2022,"2022","2022","DVAC004","Camp de Tarragona","All","0","All","All","All",2456,90.19,NA,NA,NA
+2022,"2022","2022","DVAC004","Camp de Tarragona","All","1","All","All","All",2354,90.27,NA,NA,NA
+2022,"2022","2022","DVAC004","Camp de Tarragona","All","All","All","All","All",4810,90.23,NA,NA,NA
+2022,"2022","2022","DVAC004","Catalunya Central","All","0","All","All","All",1858,90.85,NA,NA,NA
+2022,"2022","2022","DVAC004","Catalunya Central","All","1","All","All","All",1686,91.04,NA,NA,NA
+2022,"2022","2022","DVAC004","Catalunya Central","All","All","All","All","All",3544,90.94,NA,NA,NA
+2022,"2022","2022","DVAC004","Girona","All","0","All","All","All",4010,89.63,NA,NA,NA
+2022,"2022","2022","DVAC004","Girona","All","1","All","All","All",3883,89.08,NA,NA,NA
+2022,"2022","2022","DVAC004","Girona","All","All","All","All","All",7893,89.36,NA,NA,NA
+2022,"2022","2022","DVAC004","Lleida","All","0","All","All","All",1625,91.38,NA,NA,NA
+2022,"2022","2022","DVAC004","Lleida","All","1","All","All","All",1510,92.72,NA,NA,NA
+2022,"2022","2022","DVAC004","Lleida","All","All","All","All","All",3135,92.03,NA,NA,NA
+2022,"2022","2022","DVAC004","Penedès","All","0","All","All","All",2012,89.96,NA,NA,NA
+2022,"2022","2022","DVAC004","Penedès","All","1","All","All","All",1886,88.18,NA,NA,NA
+2022,"2022","2022","DVAC004","Penedès","All","All","All","All","All",3898,89.1,NA,NA,NA
+2022,"2022","2022","DVAC004","Terres de l'Ebre","All","0","All","All","All",743,91.92,NA,NA,NA
+2022,"2022","2022","DVAC004","Terres de l'Ebre","All","1","All","All","All",727,92.43,NA,NA,NA
+2022,"2022","2022","DVAC004","Terres de l'Ebre","All","All","All","All","All",1470,92.18,NA,NA,NA
+2023,"2023","2023","DVAC004","All","All","0","All","All","All",29515,91.91,NA,NA,NA
+2023,"2023","2023","DVAC004","All","All","1","All","All","All",27954,91.78,NA,NA,NA
+2023,"2023","2023","DVAC004","All","All","All","All","All","All",57469,91.84,NA,NA,NA
+2023,"2023","2023","DVAC004","Alt Pirineu i Aran","All","0","All","All","All",263,89.73,NA,NA,NA
+2023,"2023","2023","DVAC004","Alt Pirineu i Aran","All","1","All","All","All",230,92.17,NA,NA,NA
+2023,"2023","2023","DVAC004","Alt Pirineu i Aran","All","All","All","All","All",493,90.87,NA,NA,NA
+2023,"2023","2023","DVAC004","Barcelona Ciutat","All","0","All","All","All",5023,92.22,NA,NA,NA
+2023,"2023","2023","DVAC004","Barcelona Ciutat","All","1","All","All","All",4769,92.45,NA,NA,NA
+2023,"2023","2023","DVAC004","Barcelona Ciutat","All","All","All","All","All",9792,92.33,NA,NA,NA
+2023,"2023","2023","DVAC004","Barcelona Metropolitana Nord","All","0","All","All","All",8063,91.85,NA,NA,NA
+2023,"2023","2023","DVAC004","Barcelona Metropolitana Nord","All","1","All","All","All",7766,91.59,NA,NA,NA
+2023,"2023","2023","DVAC004","Barcelona Metropolitana Nord","All","All","All","All","All",15829,91.72,NA,NA,NA
+2023,"2023","2023","DVAC004","Barcelona Metropolitana Sud","All","0","All","All","All",4400,91.93,NA,NA,NA
+2023,"2023","2023","DVAC004","Barcelona Metropolitana Sud","All","1","All","All","All",4053,91.59,NA,NA,NA
+2023,"2023","2023","DVAC004","Barcelona Metropolitana Sud","All","All","All","All","All",8453,91.77,NA,NA,NA
+2023,"2023","2023","DVAC004","Camp de Tarragona","All","0","All","All","All",2280,91.4,NA,NA,NA
+2023,"2023","2023","DVAC004","Camp de Tarragona","All","1","All","All","All",2133,92.45,NA,NA,NA
+2023,"2023","2023","DVAC004","Camp de Tarragona","All","All","All","All","All",4413,91.91,NA,NA,NA
+2023,"2023","2023","DVAC004","Catalunya Central","All","0","All","All","All",1750,91.6,NA,NA,NA
+2023,"2023","2023","DVAC004","Catalunya Central","All","1","All","All","All",1667,91.48,NA,NA,NA
+2023,"2023","2023","DVAC004","Catalunya Central","All","All","All","All","All",3417,91.54,NA,NA,NA
+2023,"2023","2023","DVAC004","Girona","All","0","All","All","All",3696,91.59,NA,NA,NA
+2023,"2023","2023","DVAC004","Girona","All","1","All","All","All",3568,91.28,NA,NA,NA
+2023,"2023","2023","DVAC004","Girona","All","All","All","All","All",7264,91.44,NA,NA,NA
+2023,"2023","2023","DVAC004","Lleida","All","0","All","All","All",1516,92.94,NA,NA,NA
+2023,"2023","2023","DVAC004","Lleida","All","1","All","All","All",1423,92.55,NA,NA,NA
+2023,"2023","2023","DVAC004","Lleida","All","All","All","All","All",2939,92.75,NA,NA,NA
+2023,"2023","2023","DVAC004","Penedès","All","0","All","All","All",1788,92.84,NA,NA,NA
+2023,"2023","2023","DVAC004","Penedès","All","1","All","All","All",1654,91.6,NA,NA,NA
+2023,"2023","2023","DVAC004","Penedès","All","All","All","All","All",3442,92.24,NA,NA,NA
+2023,"2023","2023","DVAC004","Terres de l'Ebre","All","0","All","All","All",736,90.63,NA,NA,NA
+2023,"2023","2023","DVAC004","Terres de l'Ebre","All","1","All","All","All",691,90.16,NA,NA,NA
+2023,"2023","2023","DVAC004","Terres de l'Ebre","All","All","All","All","All",1427,90.4,NA,NA,NA
+2024,"2024","2024","DVAC004","All","All","0","All","All","All",29229,93.01,NA,NA,NA
+2024,"2024","2024","DVAC004","All","All","1","All","All","All",27603,93.42,NA,NA,NA
+2024,"2024","2024","DVAC004","All","All","All","All","All","All",56832,93.21,NA,NA,NA
+2024,"2024","2024","DVAC004","Alt Pirineu i Aran","All","0","All","All","All",248,92.34,NA,NA,NA
+2024,"2024","2024","DVAC004","Alt Pirineu i Aran","All","1","All","All","All",263,94.68,NA,NA,NA
+2024,"2024","2024","DVAC004","Alt Pirineu i Aran","All","All","All","All","All",511,93.54,NA,NA,NA
+2024,"2024","2024","DVAC004","Barcelona Ciutat","All","0","All","All","All",4967,93.46,NA,NA,NA
+2024,"2024","2024","DVAC004","Barcelona Ciutat","All","1","All","All","All",4650,93.76,NA,NA,NA
+2024,"2024","2024","DVAC004","Barcelona Ciutat","All","All","All","All","All",9617,93.61,NA,NA,NA
+2024,"2024","2024","DVAC004","Barcelona Metropolitana Nord","All","0","All","All","All",7977,92.64,NA,NA,NA
+2024,"2024","2024","DVAC004","Barcelona Metropolitana Nord","All","1","All","All","All",7819,93.75,NA,NA,NA
+2024,"2024","2024","DVAC004","Barcelona Metropolitana Nord","All","All","All","All","All",15796,93.19,NA,NA,NA
+2024,"2024","2024","DVAC004","Barcelona Metropolitana Sud","All","0","All","All","All",4278,93.2,NA,NA,NA
+2024,"2024","2024","DVAC004","Barcelona Metropolitana Sud","All","1","All","All","All",3932,93.51,NA,NA,NA
+2024,"2024","2024","DVAC004","Barcelona Metropolitana Sud","All","All","All","All","All",8210,93.35,NA,NA,NA
+2024,"2024","2024","DVAC004","Camp de Tarragona","All","0","All","All","All",2291,92.27,NA,NA,NA
+2024,"2024","2024","DVAC004","Camp de Tarragona","All","1","All","All","All",2027,92.65,NA,NA,NA
+2024,"2024","2024","DVAC004","Camp de Tarragona","All","All","All","All","All",4318,92.45,NA,NA,NA
+2024,"2024","2024","DVAC004","Catalunya Central","All","0","All","All","All",1791,94.36,NA,NA,NA
+2024,"2024","2024","DVAC004","Catalunya Central","All","1","All","All","All",1677,93.2,NA,NA,NA
+2024,"2024","2024","DVAC004","Catalunya Central","All","All","All","All","All",3468,93.8,NA,NA,NA
+2024,"2024","2024","DVAC004","Girona","All","0","All","All","All",3560,93.43,NA,NA,NA
+2024,"2024","2024","DVAC004","Girona","All","1","All","All","All",3367,93.88,NA,NA,NA
+2024,"2024","2024","DVAC004","Girona","All","All","All","All","All",6927,93.65,NA,NA,NA
+2024,"2024","2024","DVAC004","Lleida","All","0","All","All","All",1519,93.02,NA,NA,NA
+2024,"2024","2024","DVAC004","Lleida","All","1","All","All","All",1401,91.79,NA,NA,NA
+2024,"2024","2024","DVAC004","Lleida","All","All","All","All","All",2920,92.43,NA,NA,NA
+2024,"2024","2024","DVAC004","Penedès","All","0","All","All","All",1869,93.2,NA,NA,NA
+2024,"2024","2024","DVAC004","Penedès","All","1","All","All","All",1796,93.37,NA,NA,NA
+2024,"2024","2024","DVAC004","Penedès","All","All","All","All","All",3665,93.29,NA,NA,NA
+2024,"2024","2024","DVAC004","Terres de l'Ebre","All","0","All","All","All",729,89.44,NA,NA,NA
+2024,"2024","2024","DVAC004","Terres de l'Ebre","All","1","All","All","All",671,90.31,NA,NA,NA
+2024,"2024","2024","DVAC004","Terres de l'Ebre","All","All","All","All","All",1400,89.86,NA,NA,NA
+2025,"2025","2025","DVAC004","All","All","0","All","All","All",27628,93.8,NA,NA,NA
+2025,"2025","2025","DVAC004","All","All","1","All","All","All",26611,94.09,NA,NA,NA
+2025,"2025","2025","DVAC004","All","All","All","All","All","All",54239,93.94,NA,NA,NA
+2025,"2025","2025","DVAC004","Alt Pirineu i Aran","All","0","All","All","All",233,91.85,NA,NA,NA
+2025,"2025","2025","DVAC004","Alt Pirineu i Aran","All","1","All","All","All",232,88.79,NA,NA,NA
+2025,"2025","2025","DVAC004","Alt Pirineu i Aran","All","All","All","All","All",465,90.32,NA,NA,NA
+2025,"2025","2025","DVAC004","Barcelona Ciutat","All","0","All","All","All",4744,93.68,NA,NA,NA
+2025,"2025","2025","DVAC004","Barcelona Ciutat","All","1","All","All","All",4618,94.37,NA,NA,NA
+2025,"2025","2025","DVAC004","Barcelona Ciutat","All","All","All","All","All",9362,94.02,NA,NA,NA
+2025,"2025","2025","DVAC004","Barcelona Metropolitana Nord","All","0","All","All","All",7517,93.89,NA,NA,NA
+2025,"2025","2025","DVAC004","Barcelona Metropolitana Nord","All","1","All","All","All",7158,94.4,NA,NA,NA
+2025,"2025","2025","DVAC004","Barcelona Metropolitana Nord","All","All","All","All","All",14675,94.14,NA,NA,NA
+2025,"2025","2025","DVAC004","Barcelona Metropolitana Sud","All","0","All","All","All",3945,92.75,NA,NA,NA
+2025,"2025","2025","DVAC004","Barcelona Metropolitana Sud","All","1","All","All","All",3813,93.76,NA,NA,NA
+2025,"2025","2025","DVAC004","Barcelona Metropolitana Sud","All","All","All","All","All",7758,93.25,NA,NA,NA
+2025,"2025","2025","DVAC004","Camp de Tarragona","All","0","All","All","All",2081,94.09,NA,NA,NA
+2025,"2025","2025","DVAC004","Camp de Tarragona","All","1","All","All","All",2103,93.11,NA,NA,NA
+2025,"2025","2025","DVAC004","Camp de Tarragona","All","All","All","All","All",4184,93.59,NA,NA,NA
+2025,"2025","2025","DVAC004","Catalunya Central","All","0","All","All","All",1689,95.68,NA,NA,NA
+2025,"2025","2025","DVAC004","Catalunya Central","All","1","All","All","All",1638,93.35,NA,NA,NA
+2025,"2025","2025","DVAC004","Catalunya Central","All","All","All","All","All",3327,94.53,NA,NA,NA
+2025,"2025","2025","DVAC004","Girona","All","0","All","All","All",3535,93.75,NA,NA,NA
+2025,"2025","2025","DVAC004","Girona","All","1","All","All","All",3299,94.03,NA,NA,NA
+2025,"2025","2025","DVAC004","Girona","All","All","All","All","All",6834,93.88,NA,NA,NA
+2025,"2025","2025","DVAC004","Lleida","All","0","All","All","All",1453,94.43,NA,NA,NA
+2025,"2025","2025","DVAC004","Lleida","All","1","All","All","All",1443,94.87,NA,NA,NA
+2025,"2025","2025","DVAC004","Lleida","All","All","All","All","All",2896,94.65,NA,NA,NA
+2025,"2025","2025","DVAC004","Penedès","All","0","All","All","All",1790,94.02,NA,NA,NA
+2025,"2025","2025","DVAC004","Penedès","All","1","All","All","All",1655,95.53,NA,NA,NA
+2025,"2025","2025","DVAC004","Penedès","All","All","All","All","All",3445,94.75,NA,NA,NA
+2025,"2025","2025","DVAC004","Terres de l'Ebre","All","0","All","All","All",641,92.98,NA,NA,NA
+2025,"2025","2025","DVAC004","Terres de l'Ebre","All","1","All","All","All",652,92.48,NA,NA,NA
+2025,"2025","2025","DVAC004","Terres de l'Ebre","All","All","All","All","All",1293,92.73,NA,NA,NA

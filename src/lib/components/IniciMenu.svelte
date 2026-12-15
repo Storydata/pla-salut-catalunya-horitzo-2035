@@ -74,7 +74,7 @@
       <p
         class="pointer-events-none absolute left-1/2 top-1/2 z-20 m-0 -translate-x-1/2 translate-y-[calc(-1_*_min(20vw,300px)_-_2rem)] whitespace-nowrap font-['Inter',sans-serif] text-[14px] uppercase tracking-[0.5px] text-[#2E3A59]"
       >
-        Què trobaràs en aquest lloc
+        Què trobaràs en aquesta pàgina web
       </p>
 
       <div
@@ -84,7 +84,7 @@
       <p
         class="pointer-events-none absolute left-1/2 top-1/2 z-20 m-0 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap text-[11px] font-normal uppercase tracking-[0.5px] text-[#828898]"
       >
-        Clica a una secció
+        Clica una secció
       </p>
 
       {#each desktopRows as row}
@@ -119,13 +119,13 @@
       <p
         class="m-0 text-center font-['Inter',sans-serif] text-[14px] uppercase tracking-[0.5px] text-[#2E3A59]"
       >
-        Què trobaràs en aquest lloc
+        Què trobaràs en aquesta pàgina web
       </p>
 
       <p
         class="mt-3 text-center text-[11px] font-normal uppercase tracking-[0.5px] text-[#828898]"
       >
-        Clica a una secció
+        Clica una secció
       </p>
 
       <div class="mt-10 flex flex-col gap-8">

@@ -2,7 +2,11 @@
   // Shared three-layer header (title, legend, big number) shown above the
   // section tabs so switching views never shifts the layout.
   import Legend from "$lib/charts/Legend.svelte";
-  import { fmtPct, lineChartLegendColors } from "./chartHelpers";
+  import { lineChartLegendColors } from "./chartHelpers";
+  import { fmtWithUnit } from "./indicatorMeta";
+
+  // Any, unitat i sexes amb dades (`describeIndicator`).
+  export let info;
 
   export let value = undefined;
   export let showTotal = true;
@@ -28,15 +32,16 @@
   <!-- Una evolució no té un únic any: no porta aquest text. -->
   {#if !evolucio}
     <h3 class="text-[#1B4853] text-sm font-bold flex justify-center">
-      ANY 2025
+      ANY {info.period}
     </h3>
   {/if}
   <div class="flex flex-wrap justify-center gap-1 md:gap-5">
     <Legend
-      {showTotal}
-      {showTotalCategoria}
+      sexes={info.sexes}
+      showTotal={showTotal && info.sexes.includes("Tots")}
+      showTotalCategoria={showTotalCategoria && info.sexes.includes("Tots")}
       colors={evolucio ? lineChartLegendColors : undefined}
-      infoText={showInfoIcon
+      infoText={showInfoIcon && info.isSurvey
         ? "Els resultats estan ponderats seguint la metodologia de l’Enquesta de Salut de Catalunya"
         : ""}
     />
@@ -62,7 +67,7 @@
             ? 'text-4xl'
             : 'text-2xl py-1'}"
         >
-          {isNumeric ? fmtPct(value) : value}
+          {isNumeric ? fmtWithUnit(value, info.unit) : value}
         </span>
         {#if indicatorName}
           <span

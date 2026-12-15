@@ -147,16 +147,6 @@ export const BAR_CHART_CONFIG = {
   margin: { top: 60, right: 0, bottom: 70, left: 40 },
 };
 
-export const baseRegionFilter = (d) =>
-  d.Regio !== "Tots" &&
-  d.Edat === "Tots" &&
-  d.Estudis === "Tots" &&
-  d.Classe === "Tots" &&
-  d.Indicador !== undefined &&
-  d.Indicador !== null &&
-  d.Indicador !== "" &&
-  d.Any === 2025;
-
 //Make a dot appear as comma
 export const fmtPct = (value) =>
   value === undefined || value === null || Number.isNaN(+value)

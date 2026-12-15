@@ -72,7 +72,7 @@
           endValue={83.7}
           decimals={1}
           color="#2E3A59"
-          label="Alt Empordà té l’Índex més baix"
+          label="L’Alt Empordà té l’índex més baix"
           suffix="&nbsp;%"
         />
       </div>

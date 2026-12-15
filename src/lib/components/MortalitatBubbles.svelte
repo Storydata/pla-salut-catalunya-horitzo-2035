@@ -33,7 +33,7 @@
       text: "Esperança de vida en néixer",
       label: "Esperança de vida en néixer",
       description:
-        "Nombre mitjà d’anys que s’espera que visqui una persona des del naixement, d’acord amb les taxes de mortalitat per edat del període de referència. A Catalunya, l’esperança de vida en néixer es situa entre els valors més alts dels països del nostre entorn.",
+        "Nombre mitjà d’anys que s’espera que visqui una persona des del naixement, d’acord amb les taxes de mortalitat per edat del període de referència. A Catalunya, l’esperança de vida en néixer se situa entre les més altes dels països del nostre entorn.",
       datawrapper: {
         src: "https://datawrapper.dwcdn.net/jeuOw/",
         height: 400,
@@ -46,8 +46,8 @@
       icon: "heart_smile",
       stat: "68,0",
       unit: "anys",
-      text: "Esperança de vida amb bona salut al néixer",
-      label: "Esperança de vida amb bona salut al néixer",
+      text: "Esperança de vida amb bona salut en néixer",
+      label: "Esperança de vida amb bona salut en néixer",
       description:
         "El repte ja no és només viure més anys, sinó viure’ls amb més salut, benestar i autonomia. Aquest indicador incorpora l’esperança de vida i la qualitat de vida per estimar quants anys de bona salut gaudeix la població.",
       datawrapper: {
@@ -65,7 +65,7 @@
       text: "Esperança de vida amb bona salut als 65 anys",
       label: "Esperança de vida amb bona salut als 65 anys",
       description:
-        "La vellesa és el període que concentra la major pèrdua de qualitat de vida, lligada entre altres als factors de risc acumulats al llarg de la vida. Aquest indicador mesura els anys viscuts amb bona salut en aquest tram vital clau per l’avaluació de l’estat de salut de la població.",
+        "La vellesa és el període que concentra més pèrdua de qualitat de vida, associada, entre altres, als factors de risc acumulats al llarg de la vida. Aquest indicador mesura els anys viscuts amb bona salut en aquest tram vital clau per avaluar l’estat de salut de la població.",
       datawrapper: {
         src: "https://datawrapper.dwcdn.net/whJQq/",
         height: 400,
@@ -97,7 +97,7 @@
       text: "Mortalitat per tumors",
       label: "Mortalitat per tumors",
       description:
-        "Els tumors són la primera causa de mort a Catalunya. Inclouen tots els tumors, benignes i malignes, però gairebé totes les morts d’aquest grup es deuen al càncer. Entre ells, destaquen els càncers de pulmó i bronquis, colorectal, de pàncrees, de mama i de pròstata.",
+        "Els tumors són la primera causa de mort a Catalunya. Inclouen tots els tumors, benignes i malignes, però gairebé totes les morts d’aquest grup són causades pel càncer, entre els quals destaquen el de pulmó i bronquis, el colorectal, el de pàncrees, el de mama i el de pròstata.",
       datawrapper: {
         src: "https://datawrapper.dwcdn.net/FKqyk/",
         height: 400,
@@ -193,7 +193,7 @@
       text: "Mortalitat per causes externes",
       label: "Mortalitat per causes externes",
       description:
-        "Les causes externes recullen morts degudes a accidents de trànsit, caigudes, ofegaments i asfíxies, intoxicacions accidentals i suïcidis, principalment.",
+        "Les causes externes recullen morts causades per accidents de trànsit, caigudes, ofegaments i asfíxies, intoxicacions accidentals i suïcidis, principalment.",
       datawrapper: {
         src: "https://datawrapper.dwcdn.net/Butpn/1/",
         height: 400,
@@ -279,7 +279,7 @@
           <p
             class="text-xs font-normal uppercase tracking-[0.5px] text-[#828898] mt-1"
           >
-            Clica a les bombolles per aprofundir
+            Clica les bombolles per aprofundir-hi
           </p>
         {/if}
       </div>

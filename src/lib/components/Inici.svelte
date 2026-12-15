@@ -33,7 +33,7 @@
         totes les actuacions públiques en matèria de salut dins l’àmbit de la
         Generalitat. El seu objectiu és millorar la salut i la qualitat de vida
         de la població i actuar com a brúixola del sistema de salut. El Pla de
-        salut de Catalunya. Horitzó 2035 analitza els principals reptes i
+        salut de Catalunya Horitzó 2035 analitza els principals reptes i
         oportunitats de la societat actual per tal d’incidir-hi amb aquest mateix objectiu:
         millorar la qualitat de vida i la salut de la població de Catalunya.
       </p>

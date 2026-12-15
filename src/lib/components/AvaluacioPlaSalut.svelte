@@ -64,7 +64,7 @@
         <p
           class="mx-auto max-w-[560px] text-center text-[14px] leading-[1.6] text-[#2E3A59] md:text-base"
         >
-          El Pla de salut 2021-2025 ha finalitzat, presentem els resultats
+          El Pla de salut 2021-2025 ha finalitzat. Presentem els resultats
           assolits i el grau de compliment dels objectius establerts.
         </p>
       </div>

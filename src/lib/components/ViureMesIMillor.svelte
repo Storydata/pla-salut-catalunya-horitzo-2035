@@ -76,7 +76,7 @@
         <p
           class="text-[11px] font-normal uppercase tracking-[0.5px] text-[#828898]"
         >
-          Clica a les icones per saber quants anys guanyem<br />
+          Clica les icones per saber quants anys guanyem<br />
           per seguir uns hàbits saludables
         </p>
       </div>

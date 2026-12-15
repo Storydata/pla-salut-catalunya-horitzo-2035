@@ -90,7 +90,7 @@
               endValue={109.5}
               decimals={1}
               color="#2E3A59"
-              label="majors de 65 anys per cada 100 hab. de 15 anys"
+              label="persones de 65 anys i més per cada 100 hab. de menys de 15 anys"
             />
           </div>
 
@@ -119,7 +119,7 @@
               endValue={148.4}
               decimals={1}
               color="#2E3A59"
-              label="majors de 65 anys per cada 100 hab. de 15 anys"
+              label="persones de 65 anys i més per cada 100 hab. de menys de 15 anys"
             />
           </div>
 
@@ -155,9 +155,9 @@
           Catalunya té una estructura de població per edats força envellida, que
           s’explica, entre d’altres, per una esperança de vida cada cop més
           llarga i una fecunditat més baixa. Aquesta tendència ha anat en
-          augment en els darrers anys i avui dia en més de la mitjana de
-          comarques del territori català hi ha una proporció més elevada de
-          majors de 65 anys vivint-hi respecte als altres grups d’edat.
+          augment en els darrers anys i avui dia, en més de la mitjana de
+          comarques del territori català, hi ha una proporció més elevada de
+          persones de 65 anys o més respecte als altres grups d’edat.
         </p>
       </div>
     </div>

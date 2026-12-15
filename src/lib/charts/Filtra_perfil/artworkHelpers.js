@@ -8,9 +8,12 @@ import { base } from "$app/paths";
 // out, instead of the leaf component picking it after the fact.
 const IMAGE_BASE = `${base}/Indicadores`;
 const VARIANTS = [1, 2, 3, 4, 5];
+// La variant 1 del grup "A" és l'única figura de nadó.
+const BABY_VARIANT = 1;
 
 const STEM_BY_SEXE = { Dona: "dona", Home: "home" };
 const CODE_BY_AGE = {
+  nadons: "A",
   "0-14": "A",
   "15-44": "B",
   "45-64": "C",
@@ -54,7 +57,8 @@ function resolveFigure(h) {
 export function resolveArtwork(human) {
   if (!human.sexe) return { staticSrc: null, animatedSrc: null };
   const figure = resolveFigure(human);
-  const variant = randomFrom(VARIANTS);
+  const variant =
+    resolveAgeKey(human) === "nadons" ? BABY_VARIANT : randomFrom(VARIANTS);
   return {
     staticSrc: `${IMAGE_BASE}/${figure}-${variant}.svg`,
     animatedSrc: `${IMAGE_BASE}/${figure}-${variant}.gif`,

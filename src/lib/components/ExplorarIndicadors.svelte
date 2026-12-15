@@ -3,6 +3,7 @@
   import {
     dataStore,
     subcategoryDataStore,
+    profileDataStore,
     selectedSubcategoryStore,
     menuOpenStore,
     perfilStatStore,
@@ -20,10 +21,12 @@
   import Animation from "$lib/charts/Filtra_perfil/Animation.svelte";
   import IndicadorViewer from "./Chart_Menu/IndicadorViewer.svelte";
   import ChartFootnote from "$lib/charts/ChartFootnote.svelte";
-
-  let dataRaw = [];
-
-  let chartData = [];
+  import NoData from "$lib/charts/NoData.svelte";
+  import {
+    describeIndicator,
+    fmtWithUnit,
+    NO_PROFILE_MESSAGE,
+  } from "$lib/charts/indicatorMeta";
 
   const defaultOptions = [
     { key: "general", label: "Dades generals/Territori", chart: DadesGenerals },
@@ -39,35 +42,39 @@
   $: activechart =
     defaultOptions.find((opt) => opt.key === activeKey)?.chart || Linechart;
 
-  $: dataRaw = $subcategoryDataStore["ACT_INT_MOD_adults"] || [];
-
-  $: {
-    if ($selectedSubcategoryStore) {
-      chartData = $subcategoryDataStore[$selectedSubcategoryStore] || [];
-    } else {
-      chartData = dataRaw;
-    }
-  }
+  $: chartData =
+    (activeKey === "perfil" ? $profileDataStore : $subcategoryDataStore)[
+      $selectedSubcategoryStore
+    ] ?? [];
 
   function handleChartChange(event) {
     activeKey = event.detail.key;
   }
 
-  // Catalunya total (all filters at "Tots") for the latest year.
-  $: catalunyaRow = chartData.find(
+  $: info = describeIndicator(chartData);
+
+  // Files de Catalunya (sense cap desglossament) de l'últim any amb dades.
+  $: catalunyaRows = chartData.filter(
     (d) =>
       d.Regio === "Catalunya" &&
       d.Edat === "Tots" &&
       d.Estudis === "Tots" &&
       d.Classe === "Tots" &&
-      d.Sexe === "Tots" &&
       d.Origen === "Tots" &&
-      d.Any === 2025 &&
-      d.Indicador !== null &&
-      d.Indicador !== undefined &&
-      d.Indicador !== "",
+      d.Any === info.year &&
+      typeof d.Indicador === "number",
   );
-  $: catalunyaTotal = catalunyaRow?.Indicador;
+  $: catalunyaRow = catalunyaRows.find((d) => d.Sexe === "Tots");
+  // Hi ha indicadors sense total: es mostra el valor de cada sexe.
+  $: catalunyaTotal =
+    catalunyaRow?.Indicador ??
+    (catalunyaRows
+      .map(
+        (d) =>
+          `${d.Sexe === "Dona" ? "Dones" : "Homes"}: ${fmtWithUnit(d.Indicador, info.unit)}`,
+      )
+      .sort()
+      .join(" · ") || undefined);
 
   // The perfil view shows its filtered value; the other views show the total.
   $: headerValue = activeKey === "perfil" ? $perfilStatStore : catalunyaTotal;
@@ -142,27 +149,32 @@
             ? 'gap-4 pb-3.5'
             : 'chart-stage'}"
         >
-          {#if activeKey !== "general"}
-            <IndicatorHeader
-              value={headerValue}
-              showTotal={activeKey !== "perfil"}
-              showTotalCategoria={activeKey !== "perfil"}
-              showInfoIcon={activeKey !== "perfil"}
-              compact={activeKey === "perfil"}
-              showValue={activeKey !== "comparar"}
-              evolucio={activeKey === "comparar"}
-              indicatorName={activeKey === "perfil"
-                ? $objectiuIndicadorStore
-                : undefined}
-            />
+          {#if activeKey === "perfil" && !info.hasProfile}
+            <NoData text={NO_PROFILE_MESSAGE} />
+          {:else}
+            {#if activeKey !== "general"}
+              <IndicatorHeader
+                {info}
+                value={headerValue}
+                showTotal={activeKey !== "perfil"}
+                showTotalCategoria={activeKey === "comparar" && info.hasBreakdown}
+                showInfoIcon={activeKey !== "perfil"}
+                compact={activeKey === "perfil"}
+                showValue={activeKey !== "comparar"}
+                evolucio={activeKey === "comparar"}
+                indicatorName={activeKey === "perfil"
+                  ? $objectiuIndicadorStore
+                  : undefined}
+              />
+            {/if}
+            <div class="flex flex-col">
+              <svelte:component
+                this={activechart}
+                dataRaw={chartData}
+                {headerValue}
+              />
+            </div>
           {/if}
-          <div class="flex flex-col">
-            <svelte:component
-              this={activechart}
-              dataRaw={chartData}
-              {headerValue}
-            />
-          </div>
         </div>
         <ChartFootnote
           marge={footnoteMarge}

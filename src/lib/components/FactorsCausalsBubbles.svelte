@@ -47,7 +47,7 @@
       text: "de nadons amb lactància materna exclusiva als 6 mesos",
       label: "Lactància materna exclusiva als 6 mesos",
       description:
-        "Aquest indicador mesura el percentatge de població atesa assignada amb edat compresa entre 7-15 mesos i atesa abans dels 2 mesos de vida i entre els 6-9 mesos de vida, en què s’ha mantingut la lactància materna durant els 6 primers mesos de vida. La lactància materna és una de les intervencions més efectives per promoure la salut infantil i materna.",
+        "Aquest indicador mesura el percentatge de nadons assignats i atesos amb una edat compresa entre els 7 i els 15 mesos, que han estat atesos abans dels 2 mesos de vida i entre els 6 i els 9 mesos de vida, en què s’ha mantingut la lactància materna durant els 6 primers mesos. La lactància materna és una de les intervencions més efectives per promoure la salut infantil i materna.",
       datawrapper: {
         src: "https://datawrapper.dwcdn.net/ed1aD/1/",
         height: 400,
@@ -77,7 +77,7 @@
       text: "de la població infantil té excés de pes",
       label: "Excés de pes en la població infantil",
       description:
-        "L’excés de pes en població infantil inclou el sobrepès i l’obesitat, mesurats per l’índex de massa corporal (IMC) i d’acord amb les taules de referència de l’OMS, en la població de 0 a 19 anys. En els infants, l’obesitat s’associa amb mort prematura i discapacitat en l’edat adulta, però també amb un risc més elevat de patir malalties respiratòries o hipertensió, entre d’altres.",
+        "L’excés de pes en la població infantil inclou el sobrepès i l’obesitat, mesurats per l’índex de massa corporal (IMC) i d’acord amb les taules de referència de l’OMS, en la població de 0 a 19 anys. En els infants, l’obesitat s’associa a una mort prematura i discapacitat en l’edat adulta, però també a un risc més elevat de patir malalties respiratòries o hipertensió, entre d’altres.",
       datawrapper: {
         src: "https://datawrapper.dwcdn.net/25lGT/2/",
         height: 400,
@@ -107,7 +107,7 @@
       text: "dels nois i noies de 4t d’ESO fumen cigarretes electròniques",
       label: "Cigarretes electròniques en l’alumnat de 2n i 4t d’ESO",
       description:
-        "Aquest indicador mesura la proporció d’alumnes de 4t d’ESO que en consumeixen cigarretes electròniques de tant en tant o diàriament. L’ús de cigarretes electròniques per part de joves i adolescents augmenta notablement el risc de desenvolupar una addició a la nicotina i progressar cap al consum de tabac convencional.",
+        "Aquest indicador mesura la proporció d’alumnes de 4t d’ESO que consumeixen cigarretes electròniques de tant en tant o diàriament. L’ús de cigarretes electròniques per part de joves i adolescents augmenta notablement el risc de desenvolupar una addició a la nicotina i progressar cap al consum de tabac convencional.",
       datawrapper: {
         src: "https://datawrapper.dwcdn.net/G346a/2/",
         height: 400,
@@ -134,7 +134,7 @@
       size: "lg",
       icon: "hiking",
       stat: "38,7\u00a0%",
-      text: "de la població adulta realitza activitat física (OMS)",
+      text: "de la població adulta fa activitat física (OMS)",
       label: "Activitat física recomanada per l’OMS en la població adulta",
       description:
         "L’indicador mesura el percentatge de persones que fan 150 minuts o més setmanals d’activitat física moderada o 75 minuts o més setmanals d’activitat vigorosa, d’acord amb les recomanacions de l’Organització Mundial de la Salut (OMS).",
@@ -165,9 +165,9 @@
       icon: "smoking_rooms",
       stat: "20,6\u00a0%",
       text: "de la població adulta fuma tabac",
-      label: "Consum tabac (15 anys i més)",
+      label: "Consum de tabac en la població adulta",
       description:
-        "En població de 15 anys i més es té en compte la situació de la persona entrevistada respecte al consum de tabac actiu en el moment de l’entrevista. La categoria fumador inclou les persones fumadores diàries (persones que fumen actualment cada dia) i les fumadores ocasionals (persones que fumen actualment de forma ocasional, menys d’un cop al dia).",
+        "Entre la població de 15 anys o més es té en compte la situació de la persona entrevistada respecte al consum de tabac actiu en el moment de l’entrevista. La categoria “fumador” inclou els fumadors diaris (persones que fumen cada dia) i els ocasionals (persones que fumen de forma ocasional, menys d’un cop al dia).",
       datawrapper: {
         src: "https://datawrapper.dwcdn.net/zEGUC/2/",
         height: 400,
@@ -268,7 +268,7 @@
           <p
             class="text-xs font-normal uppercase tracking-[0.5px] text-[#828898] mt-1"
           >
-            Clica a les bombolles per aprofundir
+            Clica les bombolles per aprofundir-hi
           </p>
         {/if}
       </div>

@@ -34,7 +34,7 @@
       text: "de la població adulta té dolor",
       label: "Dolor",
       description:
-        "Aquest indicador mesura la proporció de persones adultes que manifesten patir dolor o malestar en la seva vida quotidiana, independentment de la causa que l’origina. El dolor és un problema rellevant de salut pel seu impacte en la capacitat funcional, el benestar i la qualitat de vida, així com per la seva contribució a la càrrega de discapacitat de la població.",
+        "Aquest indicador mesura la proporció de persones adultes que pateixen dolor o malestar en la seva vida quotidiana, independentment de la causa que l’origina. El dolor és un problema rellevant de salut pel seu impacte en la capacitat funcional, el benestar i la qualitat de vida, així com per la seva contribució a la càrrega de discapacitat de la població.",
       datawrapper: {
         src: "https://datawrapper.dwcdn.net/66XcP/2/",
         height: 400,
@@ -64,7 +64,7 @@
       text: "de la població adulta té depressió lleu",
       label: "Depressió lleu",
       description:
-        "L’episodi depressiu lleu és aquell en què la persona presenta els símptomes característics de la depressió (humor depressiu present la major part del temps, pèrdua dels interessos o la capacitat de gaudir en activitats que anteriorment eren plaents, falta de vitalitat o augment de la fatiga), però que tenen una repercussió limitada en la seva vida diària.",
+        "L’episodi depressiu lleu és quan la persona presenta els símptomes característics de la depressió (humor depressiu present la major part del temps, pèrdua dels interessos o la capacitat de gaudir en activitats que anteriorment eren plaents, falta de vitalitat o augment de la fatiga), però que tenen una repercussió limitada en la seva vida diària.",
       datawrapper: {
         src: "https://datawrapper.dwcdn.net/tU5OG/2/",
         height: 400,
@@ -95,7 +95,7 @@
       text: "Incidència d’infeccions de transmissió sexual",
       label: "Infeccions de transmissió sexual",
       description:
-        "Les infeccions de transmissió sexual (ITS) són infeccions que es transmeten principalment a través del contacte sexual, ja sigui vaginal, anal o oral. Aquest indicador mesura els nous casos notificats de sífilis infecciosa, infecció gonocòccica, limfogranuloma veneri, infecció genital per Chlamydia trachomatis, herpes simple, tricomoniasi i ITS congènites.",
+        "Les infeccions de transmissió sexual (ITS) es transmeten principalment a través del contacte sexual, ja sigui vaginal, anal o oral. Aquest indicador mesura els nous casos notificats de sífilis infecciosa, infecció gonocòccica, limfogranuloma veneri, infecció genital per Chlamydia trachomatis, herpes simple, tricomonosi i ITS congènites.",
       datawrapper: {
         src: "https://datawrapper.dwcdn.net/McatE/1/",
         height: 400,
@@ -111,7 +111,7 @@
       text: "Incidència de malaltia isquèmica del cor",
       label: "Malaltia isquèmica del cor",
       description:
-        "La malaltia isquèmica del cor (també anomenada cardiopatia isquèmica) és la patologia deguda a l’obstrucció total o parcial de les artèries coronàries. És la segona causa a Catalunya de mortalitat evitable en els homes, i la quarta en les dones.",
+        "La malaltia isquèmica del cor (també anomenada cardiopatia isquèmica) és la patologia causada per l’obstrucció total o parcial de les artèries coronàries. És la segona causa a Catalunya de mortalitat evitable en els homes, i la quarta en les dones.",
       datawrapper: {
         src: "https://datawrapper.dwcdn.net/O6qpQ/3/",
         height: 400,
@@ -145,7 +145,7 @@
       text: "Incidència d’hepatitis\u00a0C", // espai dur: la C no queda sola
       label: "Hepatitis C",
       description:
-        "L’hepatitis C és una malaltia infecciosa que afecta exclusivament el fetge i que està produïda pel virus de l’hepatitis C. El virus de l’hepatitis C es transmet a través de la sang, principalment per l’ús de material contaminat, i és fins a 10 vegades més contagiós que el VIH/Sida. A diferència de l’hepatitis A i B, no hi ha vacuna per prevenir l’hepatitis C, però sí que hi ha tractament.",
+        "L’hepatitis C és una malaltia infecciosa que afecta exclusivament el fetge i que està causada pel virus de l’hepatitis C. El virus de l’hepatitis C es transmet a través de la sang, principalment per l’ús de material contaminat, i és fins a deu vegades més contagiós que el VIH i la sida. A diferència de l’hepatitis A i B, no hi ha vacuna per prevenir l’hepatitis C, però sí que hi ha tractament.",
       datawrapper: {
         src: "https://datawrapper.dwcdn.net/otz8b/2/",
         height: 400,
@@ -231,7 +231,7 @@
           <p
             class="text-xs font-normal uppercase tracking-[0.5px] text-[#828898] mt-1"
           >
-            Clica a les bombolles per aprofundir
+            Clica les bombolles per aprofundir-hi
           </p>
         {/if}
       </div>
