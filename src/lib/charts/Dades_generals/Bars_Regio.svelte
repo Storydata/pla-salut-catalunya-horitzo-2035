@@ -22,7 +22,7 @@
   const labelChars = 18;
   const labelLineHeight = 15;
 
-  let sortBy = "Dona";
+  let sortBy = sortOptions[0];
   let containerWidth = 0;
 
   const regionFilter = (d) =>
@@ -162,23 +162,26 @@
 </script>
 
 <div class="text-[#22333b] flex flex-col gap-2 items-center">
-  <div class="sort-row flex gap-2 w-full max-w-[1100px] justify-start">
-    {#each sortOptions as option}
-      <button
-        type="button"
-        class={`border border-[#b9b8bb] px-1.5 py-1 rounded-none text-xs font-medium cursor-pointer
-              transition-opacity duration-150 shadow-none whitespace-nowrap
-              ${
-                sortBy === option
-                  ? `${option === "Home" ? "bg-[#26AAAA]" : "bg-[#754480]"} text-white opacity-100 shadow-[0_2px_4px_rgba(0,0,0,0.1)]`
-                  : "bg-white text-[#b9b8bb] opacity-80"
-              }`}
-        on:click={() => handleSort(option)}
-      >
-        ORDENAT PER {sexName(option, info.infantil, true).toUpperCase()}
-      </button>
-    {/each}
-  </div>
+  <!-- Amb dades d'un sol sexe, ordenar per sexe no té sentit. -->
+  {#if sortOptions.length > 1}
+    <div class="sort-row flex gap-2 w-full max-w-[1100px] justify-start">
+      {#each sortOptions as option}
+        <button
+          type="button"
+          class={`border border-[#b9b8bb] px-1.5 py-1 rounded-none text-xs font-medium cursor-pointer
+                transition-opacity duration-150 shadow-none whitespace-nowrap
+                ${
+                  sortBy === option
+                    ? `${option === "Home" ? "bg-[#26AAAA]" : "bg-[#754480]"} text-white opacity-100 shadow-[0_2px_4px_rgba(0,0,0,0.1)]`
+                    : "bg-white text-[#b9b8bb] opacity-80"
+                }`}
+          on:click={() => handleSort(option)}
+        >
+          ORDENAT PER {sexName(option, info.infantil, true).toUpperCase()}
+        </button>
+      {/each}
+    </div>
+  {/if}
 
   <div bind:clientWidth={containerWidth} class="w-full">
     <svg

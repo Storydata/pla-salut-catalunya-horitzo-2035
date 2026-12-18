@@ -565,6 +565,11 @@
           />
         {/each}
 
+        <!-- Amb un sol any no hi ha línia: un punt de 5 px marca el valor. -->
+        {#each series.filter((s) => s.points.length === 1) as s (s.name)}
+          <circle cx={x(s.last.year)} cy={y(s.last.value)} r="2.5" fill={s.color} />
+        {/each}
+
         {#each firstLabels as label (label.name)}
           <line
             x1={label.pointX}

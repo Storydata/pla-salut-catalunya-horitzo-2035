@@ -47,6 +47,9 @@
   // clar del botó.
   const YEARS_COLOR = "#2E3A59";
 
+  const FONT =
+    "Li Y et al. Impact of Healthy Lifestyle Factors on Life Expectancies in the US Population. Circulation. 2018 07 24. 138 (4):345-355. PMID: 29712712";
+
   let activeKey = null;
   let playCount = 0;
   let showYears = false;
@@ -68,7 +71,7 @@
   <div
     class="lg:sticky lg:top-[var(--site-header-h)] lg:z-10 lg:h-[calc(100vh-var(--site-header-h))]"
   >
-    <div class="pb-4 pt-[var(--section-top-gap)] text-center">
+    <div class="pb-4 pt-[var(--section-top-gap)] text-center lg:pb-[11px]">
       <p class="section-title">Què passaria si...</p>
     </div>
     <div class="container mx-auto px-4">
@@ -82,13 +85,13 @@
       </div>
 
       <div
-        class="grid grid-cols-2 items-start justify-items-center gap-x-3 gap-y-6 md:flex md:flex-wrap md:justify-center md:gap-12 lg:gap-20"
+        class="grid grid-cols-2 items-start justify-items-center gap-x-3 gap-y-6 md:flex md:flex-wrap md:justify-center md:gap-6 lg:gap-20"
       >
         {#each items as item (item.key)}
           <button
             on:click={() => selectItem(item.key)}
             aria-pressed={activeKey === item.key}
-            class="group flex w-full cursor-pointer flex-col items-center transition-transform hover:scale-105 md:w-[160px]"
+            class="group flex w-full cursor-pointer flex-col items-center transition-transform hover:scale-105 md:w-[150px] lg:w-[160px]"
           >
             <div class="animate-pulse-slow relative mb-2 md:mb-4">
               <div
@@ -133,7 +136,7 @@
 
     {#if activeItem?.gifs}
       <div
-        class="pointer-events-none absolute inset-x-0 bottom-0 hidden items-end justify-center gap-24 pb-0.5 lg:flex lg:gap-40"
+        class="pointer-events-none absolute inset-x-0 bottom-0 hidden items-end justify-center gap-24 lg:flex lg:gap-40 lg:pb-[19px]"
         transition:fade={{ duration: 200 }}
       >
         <div class="relative">
@@ -192,13 +195,21 @@
     {/if}
 
     <div
-      class="pointer-events-none absolute inset-x-0 bottom-0 hidden items-end justify-center gap-10 pb-0.5 lg:flex"
+      class="pointer-events-none absolute inset-x-0 bottom-0 hidden items-end justify-center gap-10 lg:flex lg:pb-[19px]"
     >
-      <img
-        src="{base}/gifs-animados/Dona-espera.gif"
-        alt="Dona esperant"
-        class="h-[clamp(5rem,12vh,8rem)] w-auto"
-      />
+      <div class="relative">
+        <img
+          src="{base}/gifs-animados/Dona-espera.gif"
+          alt="Dona esperant"
+          class="h-[clamp(5rem,12vh,8rem)] w-auto"
+        />
+        <!-- Font, a 5 px per sota de les figures de l'esquerra. -->
+        <p
+          class="absolute left-0 top-full mt-[5px] w-max whitespace-nowrap text-[11px] leading-[1.25] text-[#828898]"
+        >
+          Font: {FONT}
+        </p>
+      </div>
       <span class="pb-1 text-[15px] uppercase tracking-[0.5px] text-[#2E3A59]">
         Dona
       </span>
@@ -243,7 +254,7 @@
                 ? 'Dona-espera'
                 : 'Home-espera'}.gif"
               alt={sexe === "dona" ? "Dona esperant" : "Home esperant"}
-              class="h-[clamp(6rem,16vh,10rem)] w-auto max-w-full object-contain"
+              class="h-16 w-auto max-w-full object-contain md:h-20"
             />
           {/if}
 
@@ -266,5 +277,10 @@
         </div>
       {/each}
     </div>
+    <p
+      class="px-4 pb-6 text-center text-[11px] leading-[1.25] text-[#828898] lg:hidden"
+    >
+      Font: {FONT}
+    </p>
   </div>
 </div>

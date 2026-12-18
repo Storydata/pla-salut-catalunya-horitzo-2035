@@ -21,12 +21,7 @@
   import Animation from "$lib/charts/Filtra_perfil/Animation.svelte";
   import IndicadorViewer from "./Chart_Menu/IndicadorViewer.svelte";
   import ChartFootnote from "$lib/charts/ChartFootnote.svelte";
-  import NoData from "$lib/charts/NoData.svelte";
-  import {
-    describeIndicator,
-    fmtWithUnit,
-    NO_PROFILE_MESSAGE,
-  } from "$lib/charts/indicatorMeta";
+  import { describeIndicator, fmtWithUnit } from "$lib/charts/indicatorMeta";
   import { sexName } from "$lib/charts/chartHelpers";
 
   const defaultOptions = [
@@ -43,10 +38,20 @@
   $: activechart =
     defaultOptions.find((opt) => opt.key === activeKey)?.chart || Linechart;
 
-  $: chartData =
-    (activeKey === "perfil" ? $profileDataStore : $subcategoryDataStore)[
-      $selectedSubcategoryStore
-    ] ?? [];
+  $: normalRows = $subcategoryDataStore[$selectedSubcategoryStore];
+  $: profileRows = $profileDataStore[$selectedSubcategoryStore];
+  $: chartData = (activeKey === "perfil" ? profileRows : normalRows) ?? [];
+
+  // Quines pestanyes tenen dades per a l'indicador triat. "Evolució" sempre
+  // es pot mostrar (és la vista de reserva).
+  $: normalInfo = describeIndicator(normalRows ?? []);
+  $: views = {
+    general: normalInfo.hasTerritory || normalInfo.hasBreakdown,
+    perfil: describeIndicator(profileRows ?? []).hasProfile,
+    comparar: true,
+  };
+  // Si la pestanya activa no té dades per a l'indicador, s'entra a "Evolució".
+  $: if (normalRows && !views[activeKey]) activeKey = "comparar";
 
   function handleChartChange(event) {
     activeKey = event.detail.key;
@@ -135,7 +140,7 @@
     {:else}
       <div class="indicator-explorer">
         <div>
-          <TopButtons {activeKey} on:change={handleChartChange} />
+          <TopButtons {activeKey} {views} on:change={handleChartChange} />
         </div>
         <!-- DadesGenerals (general) pinta el seu propi header dins la columna
              central, alineat amb "Per edat"/"Per Territori". Linechart i
@@ -150,32 +155,28 @@
             ? 'gap-4 pb-3.5'
             : 'chart-stage'}"
         >
-          {#if activeKey === "perfil" && !info.hasProfile}
-            <NoData text={NO_PROFILE_MESSAGE} />
-          {:else}
-            {#if activeKey !== "general"}
-              <IndicatorHeader
-                {info}
-                value={headerValue}
-                showTotal={activeKey !== "perfil"}
-                showTotalCategoria={activeKey === "comparar" && info.hasBreakdown}
-                showInfoIcon={activeKey !== "perfil"}
-                compact={activeKey === "perfil"}
-                showValue={activeKey !== "comparar"}
-                evolucio={activeKey === "comparar"}
-                indicatorName={activeKey === "perfil"
-                  ? $objectiuIndicadorStore
-                  : undefined}
-              />
-            {/if}
-            <div class="flex flex-col">
-              <svelte:component
-                this={activechart}
-                dataRaw={chartData}
-                {headerValue}
-              />
-            </div>
+          {#if activeKey !== "general"}
+            <IndicatorHeader
+              {info}
+              value={headerValue}
+              showTotal={activeKey !== "perfil"}
+              showTotalCategoria={activeKey === "comparar" && info.hasBreakdown}
+              showInfoIcon={activeKey !== "perfil"}
+              compact={activeKey === "perfil"}
+              showValue={activeKey !== "comparar"}
+              evolucio={activeKey === "comparar"}
+              indicatorName={activeKey === "perfil"
+                ? $objectiuIndicadorStore
+                : undefined}
+            />
           {/if}
+          <div class="flex flex-col">
+            <svelte:component
+              this={activechart}
+              dataRaw={chartData}
+              {headerValue}
+            />
+          </div>
         </div>
         <ChartFootnote
           marge={footnoteMarge}

@@ -32,7 +32,7 @@
       icon: "rheumatology",
       stat: "33,9\u00a0%",
       text: "de la població adulta té dolor",
-      label: "Dolor",
+      label: "Dolor en la població adulta",
       description:
         "Aquest indicador mesura la proporció de persones adultes que pateixen dolor o malestar en la seva vida quotidiana, independentment de la causa que l’origina. El dolor és un problema rellevant de salut pel seu impacte en la capacitat funcional, el benestar i la qualitat de vida, així com per la seva contribució a la càrrega de discapacitat de la població.",
       datawrapper: {
@@ -47,7 +47,7 @@
       icon: "cognition_2",
       stat: "17,5\u00a0%",
       text: "de la població adulta té ansietat lleu",
-      label: "Ansietat lleu",
+      label: "Ansietat lleu en la població adulta",
       description:
         "L’ansietat o angoixa és una reacció natural d’alarma que apareix davant de situacions percebudes com una amenaça per a la pròpia seguretat o la dels altres. És una emoció que pot sorgir davant de determinades experiències de la vida o circumstàncies de l’entorn i que intenta reduir les conseqüències negatives que aquestes poden produir. Aquest indicador mesura l’ansietat lleu mitjançant l’instrument de cribratge del trastorn d’ansietat generalitzada (GAD-7).",
       datawrapper: {
@@ -62,7 +62,7 @@
       icon: "cognition_2",
       stat: "15,7\u00a0%",
       text: "de la població adulta té depressió lleu",
-      label: "Depressió lleu",
+      label: "Depressió lleu en la població adulta",
       description:
         "L’episodi depressiu lleu és quan la persona presenta els símptomes característics de la depressió (humor depressiu present la major part del temps, pèrdua dels interessos o la capacitat de gaudir en activitats que anteriorment eren plaents, falta de vitalitat o augment de la fatiga), però que tenen una repercussió limitada en la seva vida diària.",
       datawrapper: {
@@ -95,7 +95,7 @@
       text: "Incidència d’infeccions de transmissió sexual",
       label: "Infeccions de transmissió sexual",
       description:
-        "Les infeccions de transmissió sexual (ITS) es transmeten principalment a través del contacte sexual, ja sigui vaginal, anal o oral. Aquest indicador mesura els nous casos notificats de sífilis infecciosa, infecció gonocòccica, limfogranuloma veneri, infecció genital per Chlamydia trachomatis, herpes simple, tricomonosi i ITS congènites.",
+        "Les infeccions de transmissió sexual (ITS) es transmeten principalment a través del contacte sexual, ja sigui vaginal, anal o oral. Aquest indicador mesura els nous casos notificats de sífilis infecciosa, infecció gonocòccica, limfogranuloma veneri, infecció genital per <em>Chlamydia trachomatis</em>, herpes simple, tricomonosi i ITS congènites.",
       datawrapper: {
         src: "https://datawrapper.dwcdn.net/McatE/1/",
         height: 400,
@@ -337,7 +337,7 @@
                 <p
                   class="font-inter text-[15px] leading-relaxed text-[#2e3a59]"
                 >
-                  {selected.description}
+                  {@html selected.description}
                 </p>
               {/if}
             </div>

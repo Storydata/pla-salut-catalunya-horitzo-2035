@@ -4,8 +4,8 @@ Genera els JSON de dades de la web a partir dels Excels de contingut:
   - intervencions: els 6 eixos estratègics -> línies -> intervencions. De cada
     intervenció pengen la fitxa en PDF i les metes i indicadors de seguiment
     (gràfic de Datawrapper).
-  - objectius: els 4 Objectius de salut (Esperança de vida, Mortalitat evitable,
-    Factors protectors i de risc, Morbiditat), amb els textos del glossari. El
+  - objectius: els 4 Objectius de salut (Esperança de vida, Mortalitat,
+    Reducció de risc, Morbiditat), amb els textos del glossari. El
     `numero` de cada indicador és el que porta al davant el nom del seu CSV.
 
 Ús (des de l'arrel del projecte):
@@ -69,8 +69,8 @@ IFRAME_HEIGHT = re.compile(r'\bheight="(\d+)"')
 # avís, perquè deixaria el botó i el contingut desincronitzats.
 OBJECTIUS_GENERALS = {
     1: "Esperança de vida",
-    2: "Mortalitat evitable",
-    3: "Factors protectors i de risc",
+    2: "Mortalitat",
+    3: "Reducció de risc",
     4: "Morbiditat",
 }
 

@@ -8,6 +8,7 @@
   export let dataRaw = [];
   export let info;
 
+  $: showDones = info.sexes.includes("Dona");
   $: showHomes = info.sexes.includes("Home");
 </script>
 
@@ -21,7 +22,9 @@
         >Valor<br />més baix</span
       >
       <div class="flex flex-col gap-px">
-        <Legend colors={DONES_PALETTE.colors} />
+        {#if showDones}
+          <Legend colors={DONES_PALETTE.colors} />
+        {/if}
         {#if showHomes}
           <Legend colors={HOMES_PALETTE.colors} />
         {/if}
@@ -47,10 +50,12 @@
        distingeixen. La caixa fa les proporcions de la silueta (205 x 200), així
        les siluetes queden a uns 37px l’una de l’altra. -->
   <div class="flex flex-col items-center sm:flex-row sm:justify-center sm:gap-[35px]">
-    <div class="w-full min-w-0 max-w-[250px] lg:max-w-[205px]">
-      <MapDones {dataRaw} {info} colorPalette={DONES_PALETTE} />
-      <h3 class="text-[#616161] text-sm text-center">{sexName("Dona", info.infantil, true)}</h3>
-    </div>
+    {#if showDones}
+      <div class="w-full min-w-0 max-w-[250px] lg:max-w-[205px]">
+        <MapDones {dataRaw} {info} colorPalette={DONES_PALETTE} />
+        <h3 class="text-[#616161] text-sm text-center">{sexName("Dona", info.infantil, true)}</h3>
+      </div>
+    {/if}
     {#if showHomes}
       <div class="w-full min-w-0 max-w-[250px] lg:max-w-[205px]">
         <MapHomes {dataRaw} {info} colorPalette={HOMES_PALETTE} />

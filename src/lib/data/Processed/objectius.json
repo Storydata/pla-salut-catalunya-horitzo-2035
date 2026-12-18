@@ -25,7 +25,7 @@
   },
   {
     "id": 2,
-    "label": "Mortalitat evitable",
+    "label": "Mortalitat",
     "objectius": [
       {
         "numero": "4",
@@ -103,7 +103,7 @@
   },
   {
     "id": 3,
-    "label": "Factors protectors i de risc",
+    "label": "Reducció de risc",
     "objectius": [
       {
         "numero": "16",
@@ -304,6 +304,12 @@
         "label": "Reduir les desigualtats en la depressió lleu",
         "indicador": "% de persones de 15 anys i més amb depressió lleu",
         "font": "Enquesta de salut de Catalunya"
+      },
+      {
+        "numero": "50",
+        "label": "Reduir les caigudes en gent gran",
+        "indicador": "Pendent",
+        "font": "Pendent"
       },
       {
         "numero": "44",

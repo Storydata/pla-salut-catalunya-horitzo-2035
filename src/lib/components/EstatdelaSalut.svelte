@@ -11,7 +11,7 @@
   const subs = [
     { key: "mortalitat", label: "Esperança de vida i mortalitat" },
     { key: "malalties", label: "Les malalties" },
-    { key: "factors", label: "Factors de risc i causals" },
+    { key: "factors", label: "Factors protectors i de risc" },
     { key: "desigualtats", label: "Desigualtats i salut" },
   ];
 
@@ -153,7 +153,7 @@
         <h3
           class="text-center font-['Inter',sans-serif] text-[11px] leading-[1.25] text-[#2E3A59] md:text-[15px] md:leading-[1.3]"
         >
-          Factors de risc i causals
+          Factors protectors i de risc
         </h3>
       </button>
 

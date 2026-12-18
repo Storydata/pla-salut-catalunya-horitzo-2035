@@ -107,7 +107,7 @@
       text: "dels nois i noies de 4t d’ESO fumen cigarretes electròniques",
       label: "Cigarretes electròniques en l’alumnat de 2n i 4t d’ESO",
       description:
-        "Aquest indicador mesura la proporció d’alumnes de 4t d’ESO que consumeixen cigarretes electròniques de tant en tant o diàriament. L’ús de cigarretes electròniques per part de joves i adolescents augmenta notablement el risc de desenvolupar una addició a la nicotina i progressar cap al consum de tabac convencional.",
+        "Aquest indicador mesura la proporció d’alumnes de 2n i 4t d’ESO que consumeixen cigarretes electròniques de tant en tant o diàriament. L’ús de cigarretes electròniques per part de joves i adolescents augmenta notablement el risc de desenvolupar una addició a la nicotina i progressar cap al consum de tabac convencional.",
       datawrapper: {
         src: "https://datawrapper.dwcdn.net/G346a/2/",
         height: 400,
@@ -122,7 +122,7 @@
       text: "dels nois i noies de 4t d’ESO amb consum de risc d’alcohol",
       label: "Consum de risc d’alcohol en l’alumnat de 2n i 4t d’ESO",
       description:
-        "Aquest indicador mesura la proporció d’alumnes de 4t d’ESO amb un consum de risc d’alcohol, definit per una puntuació de 3 o més en el test AUDIT-C. El consum de risc d’alcohol és un factor causal en més de 200 malalties i trastorns i comporta una elevada càrrega social i econòmica.",
+        "Aquest indicador mesura la proporció d’alumnes de 2n i 4t d’ESO amb un consum de risc d’alcohol, definit per una puntuació de 3 o més en el test AUDIT-C. El consum de risc d’alcohol és un factor causal en més de 200 malalties i trastorns i comporta una elevada càrrega social i econòmica.",
       datawrapper: {
         src: "https://datawrapper.dwcdn.net/EJJAu/4/",
         height: 400,
@@ -167,7 +167,7 @@
       text: "de la població adulta fuma tabac",
       label: "Consum de tabac en la població adulta",
       description:
-        "Entre la població de 15 anys o més es té en compte la situació de la persona entrevistada respecte al consum de tabac actiu en el moment de l’entrevista. La categoria “fumador” inclou els fumadors diaris (persones que fumen cada dia) i els ocasionals (persones que fumen de forma ocasional, menys d’un cop al dia).",
+        "Entre la població de 15 anys i més es té en compte la situació de la persona entrevistada respecte al consum de tabac actiu en el moment de l’entrevista. La categoria “fumador” inclou els fumadors diaris (persones que fumen cada dia) i els ocasionals (persones que fumen de forma ocasional, menys d’un cop al dia).",
       datawrapper: {
         src: "https://datawrapper.dwcdn.net/zEGUC/2/",
         height: 400,
