@@ -1,0 +1,648 @@
+{
+  "bombolles": {
+    "mortalitat": [
+      {
+        "id": 1,
+        "color": "#26aaaa",
+        "size": "sm",
+        "icon": "child_care",
+        "stat": "84,4",
+        "unit": "anys",
+        "text": "Esperança de vida en néixer",
+        "label": "Esperança de vida en néixer",
+        "description": "Nombre mitjà d’anys que s’espera que visqui una persona des del naixement, d’acord amb les taxes de mortalitat per edat del període de referència. A Catalunya, l’esperança de vida en néixer se situa entre les més altes dels països del nostre entorn.",
+        "datawrapper": {
+          "src": "https://datawrapper.dwcdn.net/jeuOw/",
+          "height": 400
+        }
+      },
+      {
+        "id": 2,
+        "color": "#26aaaa",
+        "size": "lg",
+        "icon": "heart_smile",
+        "stat": "68,0",
+        "unit": "anys",
+        "text": "Esperança de vida amb bona salut en néixer",
+        "label": "Esperança de vida amb bona salut en néixer",
+        "description": "El repte ja no és només viure més anys, sinó viure’ls amb més salut, benestar i autonomia. Aquest indicador incorpora l’esperança de vida i la qualitat de vida per estimar quants anys de bona salut gaudeix la població.",
+        "datawrapper": {
+          "src": "https://datawrapper.dwcdn.net/Cl9L9/",
+          "height": 400
+        }
+      },
+      {
+        "id": 3,
+        "color": "#26aaaa",
+        "size": "sm",
+        "icon": "elderly_woman",
+        "stat": "12,2",
+        "unit": "anys",
+        "text": "Esperança de vida amb bona salut als 65 anys",
+        "label": "Esperança de vida amb bona salut als 65 anys",
+        "description": "La vellesa és el període que concentra més pèrdua de qualitat de vida, associada, entre altres, als factors de risc acumulats al llarg de la vida. Aquest indicador mesura els anys viscuts amb bona salut en aquest tram vital clau per avaluar l’estat de salut de la població.",
+        "datawrapper": {
+          "src": "https://datawrapper.dwcdn.net/whJQq/",
+          "height": 400
+        }
+      },
+      {
+        "id": 4,
+        "color": "#7dcccc",
+        "size": "lg",
+        "icon": "nest_eco_leaf",
+        "stat": "730,7",
+        "unit": "/100.000 hab.",
+        "text": "Mortalitat general",
+        "label": "Mortalitat general",
+        "description": "La taxa de mortalitat per totes les causes recull totes les defuncions, independentment de la causa que les ha provocat, i és el principal indicador del nivell general de mortalitat d’una població.",
+        "datawrapper": {
+          "src": "https://datawrapper.dwcdn.net/hj5qJ",
+          "height": 400
+        }
+      },
+      {
+        "id": 5,
+        "color": "#7dcccc",
+        "size": "sm",
+        "icon": "biotech",
+        "stat": "210,6",
+        "unit": "/100.000 hab.",
+        "text": "Mortalitat per tumors",
+        "label": "Mortalitat per tumors",
+        "description": "Els tumors són la primera causa de mort a Catalunya. Inclouen tots els tumors, benignes i malignes, però gairebé totes les morts d’aquest grup són causades pel càncer, entre els quals destaquen el de pulmó i bronquis, el colorectal, el de pàncrees, el de mama i el de pròstata.",
+        "datawrapper": {
+          "src": "https://datawrapper.dwcdn.net/FKqyk/",
+          "height": 400
+        }
+      },
+      {
+        "id": 6,
+        "color": "#7dcccc",
+        "size": "lg",
+        "icon": "pulse_alert",
+        "stat": "172,4",
+        "unit": "/100.000 hab.",
+        "text": "Mortalitat per malalties cardiovasculars",
+        "label": "Mortalitat per malalties cardiovasculars",
+        "description": "Les malalties de l’aparell circulatori són la segona causa de mort a Catalunya. Destaquen la malaltia isquèmica del cor, que inclou l’infart de miocardi, i les malalties cerebrovasculars, com l’ictus. També hi apareixen la insuficiència cardíaca, la malaltia hipertensiva, les arrítmies, les malalties de les vàlvules del cor i l’embòlia pulmonar.",
+        "datawrapper": {
+          "src": "https://datawrapper.dwcdn.net/Bc8Bf/",
+          "height": 400
+        }
+      },
+      {
+        "id": 7,
+        "color": "#7dcccc",
+        "size": "sm",
+        "icon": "pulmonology",
+        "stat": "79,8",
+        "unit": "/100.000 hab.",
+        "text": "Mortalitat per malalties respiratòries",
+        "label": "Mortalitat per malalties respiratòries",
+        "description": "Les malalties respiratòries són la tercera causa de mort a Catalunya. Inclouen les pneumònies, la grip i altres infeccions respiratòries, la malaltia pulmonar obstructiva crònica (MPOC), l’asma i les malalties intersticials del pulmó.",
+        "datawrapper": {
+          "src": "https://datawrapper.dwcdn.net/u8DJN/",
+          "height": 400
+        }
+      },
+      {
+        "id": 8,
+        "color": "#7dcccc",
+        "size": "lg",
+        "icon": "network_intel_node",
+        "stat": "44,3",
+        "unit": "/100.000 hab.",
+        "text": "Mortalitat per malalties del sistema nerviós",
+        "label": "Mortalitat per malalties del sistema nerviós",
+        "description": "Les malalties del sistema nerviós inclouen les malalties neurodegeneratives, com l’Alzheimer, el Parkinson i l’esclerosi lateral amiotròfica (ELA), a més de l’esclerosi múltiple, l’epilèpsia i les meningitis.",
+        "datawrapper": {
+          "src": "https://datawrapper.dwcdn.net/f6aTL/",
+          "height": 400
+        }
+      },
+      {
+        "id": 9,
+        "color": "#7dcccc",
+        "size": "sm",
+        "icon": "cognition",
+        "stat": "37,9",
+        "unit": "/100.000 hab.",
+        "text": "Mortalitat per trastorns mentals",
+        "label": "Mortalitat per trastorns mentals",
+        "description": "Les malalties mentals inclouen trastorns relacionats amb el consum d’alcohol i altres drogues, ansietat, depressió, esquizofrènia i altres trastorns psicòtics, trastorns del comportament i el desenvolupament, i alguns tipus específics de demències.",
+        "datawrapper": {
+          "src": "https://datawrapper.dwcdn.net/rJ6j0/2/",
+          "height": 400
+        }
+      },
+      {
+        "id": 10,
+        "color": "#7dcccc",
+        "size": "lg",
+        "icon": "gastroenterology",
+        "stat": "36,6",
+        "unit": "/100.000 hab.",
+        "text": "Mortalitat per malalties de l’aparell digestiu",
+        "label": "Mortalitat per malalties de l’aparell digestiu",
+        "description": "Les malalties de l’aparell digestiu inclouen les malalties del fetge, com la cirrosi, les del pàncrees i la vesícula biliar, les d’esòfag i estómac, i les intestinals, entre altres.",
+        "datawrapper": {
+          "src": "https://datawrapper.dwcdn.net/F8G5q/1/",
+          "height": 400
+        }
+      },
+      {
+        "id": 11,
+        "color": "#7dcccc",
+        "size": "sm",
+        "icon": "nest_eco_leaf",
+        "stat": "34,6",
+        "unit": "/100.000 hab.",
+        "text": "Mortalitat per causes externes",
+        "label": "Mortalitat per causes externes",
+        "description": "Les causes externes recullen morts causades per accidents de trànsit, caigudes, ofegaments i asfíxies, intoxicacions accidentals i suïcidis, principalment.",
+        "datawrapper": {
+          "src": "https://datawrapper.dwcdn.net/Butpn/1/",
+          "height": 400
+        }
+      }
+    ],
+    "malalties": [
+      {
+        "id": 1,
+        "color": "#ef6067",
+        "size": "sm",
+        "icon": "rheumatology",
+        "stat": "33,9 %",
+        "text": "de la població adulta té dolor",
+        "label": "Dolor en la població adulta",
+        "description": "Aquest indicador mesura la proporció de persones adultes que pateixen dolor o malestar en la seva vida quotidiana, independentment de la causa que l’origina. El dolor és un problema rellevant de salut pel seu impacte en la capacitat funcional, el benestar i la qualitat de vida, així com per la seva contribució a la càrrega de discapacitat de la població.",
+        "datawrapper": {
+          "src": "https://datawrapper.dwcdn.net/66XcP/2/",
+          "height": 400
+        }
+      },
+      {
+        "id": 2,
+        "color": "#F6C3AE",
+        "size": "lg",
+        "icon": "cognition_2",
+        "stat": "17,5 %",
+        "text": "de la població adulta té ansietat lleu",
+        "label": "Ansietat lleu en la població adulta",
+        "description": "L’ansietat o angoixa és una reacció natural d’alarma que apareix davant de situacions percebudes com una amenaça per a la pròpia seguretat o la dels altres. És una emoció que pot sorgir davant de determinades experiències de la vida o circumstàncies de l’entorn i que intenta reduir les conseqüències negatives que aquestes poden produir. Aquest indicador mesura l’ansietat lleu mitjançant l’instrument de cribratge del trastorn d’ansietat generalitzada (GAD-7).",
+        "datawrapper": {
+          "src": "https://datawrapper.dwcdn.net/x0QnV/4/",
+          "height": 400
+        }
+      },
+      {
+        "id": 3,
+        "color": "#F19592",
+        "size": "sm",
+        "icon": "cognition_2",
+        "stat": "15,7 %",
+        "text": "de la població adulta té depressió lleu",
+        "label": "Depressió lleu en la població adulta",
+        "description": "L’episodi depressiu lleu és quan la persona presenta els símptomes característics de la depressió (humor depressiu present la major part del temps, pèrdua dels interessos o la capacitat de gaudir en activitats que anteriorment eren plaents, falta de vitalitat o augment de la fatiga), però que tenen una repercussió limitada en la seva vida diària.",
+        "datawrapper": {
+          "src": "https://datawrapper.dwcdn.net/tU5OG/2/",
+          "height": 400
+        }
+      },
+      {
+        "id": 4,
+        "color": "#FF9671",
+        "size": "lg",
+        "icon": "pulmonology",
+        "stat": "5,9 %",
+        "text": "de les persones de 40 anys i més tenen malaltia pulmonar obstructiva crònica",
+        "label": "Malaltia pulmonar obstructiva crònica",
+        "description": "La malaltia pulmonar obstructiva crònica és una alteració que obstrueix o dificulta de manera persistent la circulació normal d’aire en l’arbre respiratori. El resultat és una dificultat progressiva per respirar adequadament, cosa que es tradueix en ofec en fer les activitats de la vida diària.",
+        "datawrapper": {
+          "src": "https://datawrapper.dwcdn.net/GI9ir/1/",
+          "height": 400
+        }
+      },
+      {
+        "id": 5,
+        "color": "#F19592",
+        "size": "sm",
+        "icon": "ITS",
+        "stat": "396,1",
+        "unit": "/100.000 hab.",
+        "text": "Incidència d’infeccions de transmissió sexual",
+        "label": "Infeccions de transmissió sexual",
+        "description": "Les infeccions de transmissió sexual (ITS) es transmeten principalment a través del contacte sexual, ja sigui vaginal, anal o oral. Aquest indicador mesura els nous casos notificats de sífilis infecciosa, infecció gonocòccica, limfogranuloma veneri, infecció genital per <em>Chlamydia trachomatis</em>, herpes simple, tricomonosi i ITS congènites.",
+        "datawrapper": {
+          "src": "https://datawrapper.dwcdn.net/McatE/1/",
+          "height": 400
+        }
+      },
+      {
+        "id": 6,
+        "color": "#FF9671",
+        "size": "lg",
+        "icon": "ecg_heart",
+        "stat": "294,1",
+        "unit": "/100.000 hab.",
+        "text": "Incidència de malaltia isquèmica del cor",
+        "label": "Malaltia isquèmica del cor",
+        "description": "La malaltia isquèmica del cor (també anomenada cardiopatia isquèmica) és la patologia causada per l’obstrucció total o parcial de les artèries coronàries. És la segona causa a Catalunya de mortalitat evitable en els homes, i la quarta en les dones.",
+        "datawrapper": {
+          "src": "https://datawrapper.dwcdn.net/O6qpQ/3/",
+          "height": 400
+        }
+      },
+      {
+        "id": 7,
+        "color": "#F19592",
+        "size": "sm",
+        "icon": "threat_intelligence",
+        "stat": "226,3",
+        "unit": "/100.000 hab.",
+        "text": "Incidència d’ictus",
+        "label": "Ictus",
+        "description": "L’ictus és un trastorn circulatori cerebral, causat pel taponament o el trencament d’una artèria, que altera de manera transitòria o definitiva la funció d’una part de l’encèfal. L’ictus representa la quarta causa més freqüent de mortalitat evitable a Catalunya en els homes i la cinquena en les dones.",
+        "datawrapper": {
+          "src": "https://datawrapper.dwcdn.net/rDGNZ/2/",
+          "height": 400
+        }
+      },
+      {
+        "id": 8,
+        "color": "#ef6067",
+        "size": "lg",
+        "icon": "coronavirus",
+        "stat": "0,33",
+        "unit": "/100.000 hab.",
+        "text": "Incidència d’hepatitis C",
+        "label": "Hepatitis C",
+        "description": "L’hepatitis C és una malaltia infecciosa que afecta exclusivament el fetge i que està causada pel virus de l’hepatitis C. El virus de l’hepatitis C es transmet a través de la sang, principalment per l’ús de material contaminat, i és fins a deu vegades més contagiós que el VIH i la sida. A diferència de l’hepatitis A i B, no hi ha vacuna per prevenir l’hepatitis C, però sí que hi ha tractament.",
+        "datawrapper": {
+          "src": "https://datawrapper.dwcdn.net/otz8b/2/",
+          "height": 400
+        }
+      }
+    ],
+    "factors": [
+      {
+        "id": 1,
+        "color": "#e5fbfe",
+        "size": "sm",
+        "icon": "directions_bike",
+        "stat": "33,4 %",
+        "text": "de la població infantil té un estil d’oci actiu",
+        "label": "Estil d’oci actiu en la població infantil",
+        "description": "Entre la població de 3 a 14 anys, es considera que es té un estil d’oci actiu quan cada dia de la setmana es fa, com a mínim, una hora d’activitat física extraescolar esportiva o es juga al parc o al carrer.",
+        "datawrapper": {
+          "src": "https://datawrapper.dwcdn.net/AnNT5/1/",
+          "height": 400
+        }
+      },
+      {
+        "id": 2,
+        "color": "#e5fbfe",
+        "size": "lg",
+        "icon": "breastfeeding",
+        "stat": "54,3 %",
+        "text": "de nadons amb lactància materna exclusiva als 6 mesos",
+        "label": "Lactància materna exclusiva als 6 mesos",
+        "description": "Aquest indicador mesura el percentatge de nadons assignats i atesos amb una edat compresa entre els 7 i els 15 mesos, que han estat atesos abans dels 2 mesos de vida i entre els 6 i els 9 mesos de vida, en què s’ha mantingut la lactància materna durant els 6 primers mesos. La lactància materna és una de les intervencions més efectives per promoure la salut infantil i materna.",
+        "datawrapper": {
+          "src": "https://datawrapper.dwcdn.net/ed1aD/1/",
+          "height": 400
+        }
+      },
+      {
+        "id": 3,
+        "color": "#e5fbfe",
+        "size": "sm",
+        "icon": "apple",
+        "stat": "8,4 %",
+        "text": "de la població infantil consumeix cinc racions de fruita i/o verdura",
+        "label": "Consum diari de cinc racions de fruita i/o verdura en la població infantil",
+        "description": "El consum recomanat de fruites i verdures és un dels principals indicadors d’una alimentació saludable. Aquest indicador mesura la proporció d’infants que consumeixen almenys cinc racions de fruita i/o verdura al dia.",
+        "datawrapper": {
+          "src": "https://datawrapper.dwcdn.net/DgJ7h/3/",
+          "height": 400
+        }
+      },
+      {
+        "id": 4,
+        "color": "#b3f7fe",
+        "size": "lg",
+        "icon": "gauge",
+        "stat": "34 %",
+        "text": "de la població infantil té excés de pes",
+        "label": "Excés de pes en la població infantil",
+        "description": "L’excés de pes en la població infantil inclou el sobrepès i l’obesitat, mesurats per l’índex de massa corporal (IMC) i d’acord amb les taules de referència de l’OMS, en la població de 0 a 19 anys. En els infants, l’obesitat s’associa a una mort prematura i discapacitat en l’edat adulta, però també a un risc més elevat de patir malalties respiratòries o hipertensió, entre d’altres.",
+        "datawrapper": {
+          "src": "https://datawrapper.dwcdn.net/25lGT/2/",
+          "height": 400
+        }
+      },
+      {
+        "id": 5,
+        "color": "#b3f7fe",
+        "size": "sm",
+        "icon": "lunch_dining",
+        "stat": "35,4 %",
+        "text": "de la població infantil consumeix aliments alts en sucres, greixos no saludables i sal",
+        "label": "Consum d’aliments alts en sucres, greixos no saludables i sal en la població infantil",
+        "description": "Aquest indicador mesura la proporció d’infants que consumeixen habitualment productes amb un alt contingut de sucres, greixos no saludables o sal.",
+        "datawrapper": {
+          "src": "https://datawrapper.dwcdn.net/CfFJM/2/",
+          "height": 400
+        }
+      },
+      {
+        "id": 6,
+        "color": "#b3f7fe",
+        "size": "lg",
+        "icon": "vaping_rooms",
+        "stat": "12,9 % i 14,8 %",
+        "text": "dels nois i noies de 4t d’ESO fumen cigarretes electròniques",
+        "label": "Cigarretes electròniques en l’alumnat de 2n i 4t d’ESO",
+        "description": "Aquest indicador mesura la proporció d’alumnes de 2n i 4t d’ESO que consumeixen cigarretes electròniques de tant en tant o diàriament. L’ús de cigarretes electròniques per part de joves i adolescents augmenta notablement el risc de desenvolupar una addició a la nicotina i progressar cap al consum de tabac convencional.",
+        "datawrapper": {
+          "src": "https://datawrapper.dwcdn.net/G346a/2/",
+          "height": 400
+        }
+      },
+      {
+        "id": 7,
+        "color": "#b3f7fe",
+        "size": "sm",
+        "icon": "sports_bar",
+        "stat": "14,8 % i 17,0 %",
+        "text": "dels nois i noies de 4t d’ESO amb consum de risc d’alcohol",
+        "label": "Consum de risc d’alcohol en l’alumnat de 2n i 4t d’ESO",
+        "description": "Aquest indicador mesura la proporció d’alumnes de 2n i 4t d’ESO amb un consum de risc d’alcohol, definit per una puntuació de 3 o més en el test AUDIT-C. El consum de risc d’alcohol és un factor causal en més de 200 malalties i trastorns i comporta una elevada càrrega social i econòmica.",
+        "datawrapper": {
+          "src": "https://datawrapper.dwcdn.net/EJJAu/4/",
+          "height": 400
+        }
+      },
+      {
+        "id": 8,
+        "color": "#e5fbfe",
+        "size": "lg",
+        "icon": "hiking",
+        "stat": "38,7 %",
+        "text": "de la població adulta fa activitat física (OMS)",
+        "label": "Activitat física recomanada per l’OMS en la població adulta",
+        "description": "L’indicador mesura el percentatge de persones que fan 150 minuts o més setmanals d’activitat física moderada o 75 minuts o més setmanals d’activitat vigorosa, d’acord amb les recomanacions de l’Organització Mundial de la Salut (OMS).",
+        "datawrapper": {
+          "src": "https://datawrapper.dwcdn.net/yHP2I/2/",
+          "height": 400
+        }
+      },
+      {
+        "id": 9,
+        "color": "#b3f7fe",
+        "size": "sm",
+        "icon": "cognition_2",
+        "stat": "11,8 %",
+        "text": "de la població adulta presenta baix benestar emocional",
+        "label": "Baix benestar emocional en la població adulta",
+        "description": "El benestar emocional és un indicador d’importància creixent en l’avaluació del benestar poblacional i el progrés social en societats avançades. Per mesurar-lo, s’utilitza la versió abreujada de l’escala de benestar emocional de Warwick-Edinburgh (SWEMWBS).",
+        "datawrapper": {
+          "src": "https://datawrapper.dwcdn.net/9BnKn/2/",
+          "height": 400
+        }
+      },
+      {
+        "id": 10,
+        "color": "#b3f7fe",
+        "size": "lg",
+        "icon": "smoking_rooms",
+        "stat": "20,6 %",
+        "text": "de la població adulta fuma tabac",
+        "label": "Consum de tabac en la població adulta",
+        "description": "Entre la població de 15 anys i més es té en compte la situació de la persona entrevistada respecte al consum de tabac actiu en el moment de l’entrevista. La categoria “fumador” inclou els fumadors diaris (persones que fumen cada dia) i els ocasionals (persones que fumen de forma ocasional, menys d’un cop al dia).",
+        "datawrapper": {
+          "src": "https://datawrapper.dwcdn.net/zEGUC/2/",
+          "height": 400
+        }
+      },
+      {
+        "id": 11,
+        "color": "#b3f7fe",
+        "size": "sm",
+        "icon": "gauge",
+        "stat": "54,3 %",
+        "text": "de la població adulta té excés de pes",
+        "label": "Excés de pes en la població adulta",
+        "description": "En els adults de 18 a 74 anys, l’excés de pes inclou el sobrepès i l’obesitat, mesurats per l’índex de massa corporal (IMC) superior a 25. Un IMC elevat és un factor de risc important de malalties no transmissibles com les afectacions cardiovasculars, la diabetis, els trastorns de l’aparell locomotor i algun tipus de càncer.",
+        "datawrapper": {
+          "src": "https://datawrapper.dwcdn.net/kHr47/4/",
+          "height": 400
+        }
+      }
+    ]
+  },
+  "pagines": {
+    "inici": {
+      "paragraf": "El Pla de salut de Catalunya és l’instrument i marc de referència per a totes les actuacions públiques en matèria de salut dins l’àmbit de la Generalitat. El seu objectiu és millorar la salut i la qualitat de vida de la població i actuar com a brúixola del sistema de salut. El Pla de salut de Catalunya Horitzó 2035 analitza els principals reptes i oportunitats de la societat actual per tal d’incidir-hi amb aquest mateix objectiu: millorar la qualitat de vida i la salut de la població de Catalunya.",
+      "imatge_alt": "Il·lustració d’inici",
+      "menu_titol": "Què trobaràs en aquesta pàgina web",
+      "menu_ajuda": "Clica una secció",
+      "targeta_orientacio_alt": "Il·lustració sobre l’orientació del Pla de salut",
+      "targeta_pla_titol": "Objectius, metes i indicadors",
+      "targeta_pla_alt": "Il·lustració sobre objectius, metes i indicadors",
+      "targeta_poblacio_titol": "La població de Catalunya\ni la seva salut",
+      "targeta_poblacio_alt": "Il·lustració sobre la població de Catalunya i la seva salut",
+      "targeta_viure_titol": "Viure més i millor, què passaria si...",
+      "targeta_viure_alt": "Il·lustració sobre viure més i millor",
+      "targeta_avaluacio_alt": "Il·lustració sobre l’avaluació del Pla de salut 2021-2025"
+    },
+    "orientacio": {
+      "titol": "Orientació del Pla de salut",
+      "introduccio": "El Pla de salut de Catalunya Horitzó 2035 suposa un canvi de mirada. Aposta per actuar sobre les causes, els factors i els determinants de la salut i prioritza les intervencions que han demostrat ser efectives i eficients en generar un major impacte en la salut i el benestar de la ciutadania.\nEl Pla promou un enfocament ecosistèmic que integra actuacions a escala individual i comunitària, així com entorns, regulació, polítiques comercials, tecnologia i dades, i l’organització i la gestió del sistema de salut.\nL’objectiu és transformar els entorns, territoris i condicions de vida per fer que l’opció saludable sigui la més fàcil, equitativa i accessible per a tothom; i orientar el sistema de salut cap a la generació de valor, mitjançant la millora dels resultats en salut, el benestar i la qualitat de vida de la població.",
+      "principis_subtitol": "Principis ètics i valors",
+      "principi_1_text": "Centralitat de la persona\ni respecte a l’autonomia",
+      "principi_1_descripcio": "Situar les persones al centre de les decisions, respectant la seva dignitat, autonomia, diversitat i capacitat de participar en les decisions sobre la seva salut i benestar al llarg del curs de vida.",
+      "principi_2_text": "Justícia i equitat",
+      "principi_2_descripcio": "Garantir oportunitats equitatives de salut i benestar per a tothom, reduint les desigualtats i adaptant les respostes a les necessitats i situacions de vulnerabilitat.",
+      "principi_3_text": "Solidaritat i cohesió social",
+      "principi_3_descripcio": "Enfortir les relacions, les comunitats i el suport mutu per afavorir una societat més inclusiva, cohesionada i protectora de la salut i el benestar.",
+      "principi_4_text": "Sostenibilitat i responsabilitat\nenvers les generacions futures",
+      "principi_4_descripcio": "Preservar els recursos socials, econòmics i ambientals, promovent un sistema de salut sostenible i responsable amb la salut de les generacions futures i del planeta.",
+      "principi_5_text": "Progrés i responsabilitat\ncompartida",
+      "principi_5_descripcio": "Entendre la salut com un motor de progrés i benestar col·lectiu, assumint que la seva millora és una responsabilitat compartida entre les polítiques públiques, els serveis, les comunitats i els diferents sectors de la societat.",
+      "mortalitat_subtitol": "Mortalitat evitable",
+      "mortalitat_text": "Aquest Pla de salut aposta per utilitzar la mortalitat evitable (prevenible i/o tractable) com a instrument de planificació.",
+      "mortalitat_alt": "10 primeres causes de mortalitat evitable en dones i homes",
+      "avad_subtitol": "Pioners en l’anàlisi de la càrrega de malaltia a Catalunya",
+      "avad_text": "El Pla analitza amb dades de Catalunya els anys de vida ajustats per discapacitat (AVAD), que es mostren a continuació."
+    },
+    "estructura": {
+      "titol": "La població de Catalunya i la seva salut",
+      "subtitol": "Estructura de la població de Catalunya",
+      "a_titol": "Evolució i estructura per edat i sexe",
+      "a_context": "La població de Catalunya ha crescut en els darrers quatre anys a un ritme elevat i ja supera els vuit milions de persones. Les dades mostren que, globalment, hi ha més dones que homes i que el grup d’edat de 65 anys i més ha anat creixent de forma continuada, en consonància amb l’augment de l’esperança de vida.",
+      "b_titol": "Com creix la població",
+      "b_context": "La població de Catalunya ha crescut considerablement en els darrers quatre anys. Les projeccions poblacionals de l’Idescat ja mostraven aquesta tendència creixent i aquest augment es confirma ara amb les dades actuals. El creixement de la població de Catalunya ha estat d’un 1,3 % interanual. Aquest increment s’explica, entre d’altres, pel flux migratori, donat que el creixement natural és negatiu.",
+      "c_titol": "On es concentra l’envelliment",
+      "c_context": "Catalunya té una estructura de població per edats força envellida, que s’explica, entre d’altres, per una esperança de vida cada cop més llarga i una fecunditat més baixa. Aquesta tendència ha anat en augment en els darrers anys i avui dia, en més de la mitjana de comarques del territori català, hi ha una proporció més elevada de persones de 65 anys i més respecte als altres grups d’edat.",
+      "d_titol": "Índex socioeconòmic i nivell d’estudis"
+    },
+    "salut": {
+      "titol": "La salut de la població",
+      "imatge_alt": "Il·lustració sobre la salut de la població de Catalunya",
+      "sub_1_label": "Esperança de vida i mortalitat",
+      "sub_2_label": "Les malalties",
+      "sub_3_label": "Factors protectors i de risc",
+      "sub_4_label": "Desigualtats i salut",
+      "anterior": "Secció anterior:",
+      "seguent": "Següent secció:",
+      "bombolles_ajuda": "Clica les bombolles per aprofundir-hi",
+      "desigualtats_titol": "Desigualtats en salut per eixos socials",
+      "desigualtats_text": "Les desigualtats més marcades s’observen segons el nivell educatiu i la classe social, fet que reforça l’evidència que la salut està fortament condicionada pels determinants socials i que reduir aquestes diferències requereix actuar molt més enllà del sistema sanitari.",
+      "eix_1": "Per sexe",
+      "eix_2": "Per edat",
+      "eix_3": "Per classe social",
+      "eix_4": "Per nivell d’estudis",
+      "eix_5": "Per país d’origen",
+      "mida_titol": "Mida de la bombolla",
+      "mida_text": "Indica la diferència de prevalença entre 2 grups extrems. Les diferències es mostren a partir de +5 punts",
+      "color_titol": "Color",
+      "color_text": "Indica quin grup suporta més càrrega",
+      "desigualtats_font": "Enquesta de salut de Catalunya. Departament de Salut. Any 2025"
+    },
+    "eixos": {
+      "introduccio": "Aquest Pla proposa 15 objectius de salut, 25 de reducció de risc i 10 de morbiditat, agrupats en 6 eixos estratègics, que donen lloc a 150 intervencions.",
+      "bloc_objectius": "Objectius de salut",
+      "bloc_entorn": "Condicions de vida i entorn",
+      "bloc_eixos": "Eixos estratègics",
+      "boto_indicadors": "Indicadors",
+      "en_elaboracio": "En elaboració",
+      "ambits_label": "Àmbits prioritaris d’intervenció",
+      "intervencions_label": "Intervencions",
+      "metes_text": "Metes i indicadors de procés. Properament",
+      "veure_fitxa": "Veure fitxa",
+      "panel_objectiu_general": "OBJECTIU GENERAL",
+      "panel_objectiu_salut": "OBJECTIU DE SALUT",
+      "panel_eix": "EIX",
+      "panel_intervencio": "INTERVENCIÓ",
+      "pestanya_perfil": "Filtra per veure un perfil",
+      "pestanya_general": "Per territori i eixos de desigualtat",
+      "pestanya_comparar": "Evolució general/ eixos indicadors",
+      "entorn_titol": "Indicadors d’entorn",
+      "entorn_text": "L’OMS defineix els determinants socials de la salut com les circumstàncies en què les persones neixen, creixen, treballen, viuen i envelleixen. La nostra salut està determinada en gran mesura per aquestes causes fonamentals alienes a la medicina, que inclouen, entre altres, una educació de qualitat, l’accés a aliments nutritius i unes condicions d’habitatge i de treball dignes.",
+      "ambit_1": "Condicions socioeconòmiques",
+      "ambit_2": "Habitatge",
+      "ambit_3": "Educació",
+      "ambit_4": "Treball",
+      "ambit_5": "Medi ambient",
+      "ambit_etiqueta": "Àmbit",
+      "nota_eix": "L’eix no comença a 0"
+    },
+    "viure": {
+      "titol": "Què passaria si...",
+      "ajuda": "Clica les icones per saber quants anys guanyem\nper seguir uns hàbits saludables",
+      "item_1_label": "... deixes de fumar",
+      "item_1_dona": "+9",
+      "item_1_home": "+12",
+      "item_2_label": "... fas una alimentació saludable",
+      "item_2_dona": "+4",
+      "item_2_home": "+5",
+      "item_3_label": "... deixes el consum d’alcohol",
+      "item_3_dona": "+2",
+      "item_3_home": "+3",
+      "item_4_label": "... tens una activitat física saludable",
+      "item_4_dona": "+8",
+      "item_4_home": "+7",
+      "dona": "Dona",
+      "home": "Home",
+      "anys": "anys",
+      "anys_de_vida": "de vida",
+      "font_etiqueta": "Font:",
+      "font": "Li Y et al. Impact of Healthy Lifestyle Factors on Life Expectancies in the US Population. Circulation. 2018 07 24. 138 (4):345-355. PMID: 29712712"
+    },
+    "avaluacio": {
+      "titol": "Avaluació del Pla de salut 2021-2025",
+      "subtitol": "Grau d’assoliment",
+      "text": "El Pla de salut 2021-2025 ha finalitzat. Presentem els resultats assolits i el grau de compliment dels objectius establerts.",
+      "estrategia_1": "Igualtat d’oportunitats en\nsalut al llarg de la vida",
+      "estrategia_2": "Entorns\nsaludables",
+      "estrategia_3": "Integració de l’atenció\na la salut",
+      "estrategia_4": "Palanques de canvi\ntransversal",
+      "boto_text": "Veure indicadors del Pla de salut 2021-2025",
+      "boto_enllac": "https://app.powerbi.com/view?r=eyJrIjoiMTRjZjM0NzUtMmJhNy00ZTlmLWJmMDctNmVjOTNlNjkwZjJkIiwidCI6IjNiOTQyN2RjLWQzMGUtNDNiYy04YzA2LWZmNzI1MzY3NmZlYyIsImMiOjh9"
+    },
+    "comu": {
+      "capcalera_titol": "Pla de salut de Catalunya. Horitzó 2035",
+      "logo_gencat_alt": "Generalitat de Catalunya",
+      "logo_salut_alt": "Generalitat de Catalunya. Departament de Salut",
+      "menu_inici": "INICI",
+      "menu_orientacio": "ORIENTACIÓ\nDEL PLA DE SALUT",
+      "menu_poblacio": "LA POBLACIÓ DE CATALUNYA\nI LA SEVA SALUT",
+      "menu_estructura": "Estructura de la població",
+      "menu_objectius": "OBJECTIUS, METES\nI INDICADORS",
+      "menu_viure": "VIURE MÉS\nI MILLOR",
+      "menu_avaluacio": "AVALUACIÓ DEL PLA\nDE SALUT 2021-2025",
+      "menu_obre": "Obre el menú",
+      "menu_tanca": "Tanca el menú",
+      "peu_xarxes": "Segueix-nos a les xarxes socials de gencat",
+      "peu_legal_1": "Accessibilitat",
+      "peu_legal_2": "Avís legal",
+      "peu_legal_3": "Política de galetes",
+      "peu_legal_4": "Mapa web",
+      "peu_credit": "Visualització de dades:",
+      "peu_credit_nom": "Storydata",
+      "ajuda_clica": "Clica per veure més informació"
+    }
+  },
+  "comptadors": {
+    "A1": {
+      "valor": 8154627,
+      "decimals": 0,
+      "sufix": "",
+      "etiqueta": "persones el 2024 a Catalunya"
+    },
+    "A2": {
+      "valor": 20,
+      "decimals": 0,
+      "sufix": " %",
+      "etiqueta": "de població de 65 anys i més"
+    },
+    "B1": {
+      "valor": -13722,
+      "decimals": 0,
+      "sufix": "",
+      "etiqueta": "creixement natural al 2023"
+    },
+    "B2": {
+      "valor": 122593,
+      "decimals": 0,
+      "sufix": "",
+      "etiqueta": "creixement migratori al 2023"
+    },
+    "C1": {
+      "valor": 109.5,
+      "decimals": 1,
+      "sufix": "",
+      "etiqueta": "persones de 65 anys i més per cada 100 hab. de menys de 15 anys"
+    },
+    "C2": {
+      "valor": 148.4,
+      "decimals": 1,
+      "sufix": "",
+      "etiqueta": "persones de 65 anys i més per cada 100 hab. de menys de 15 anys"
+    },
+    "D1": {
+      "valor": 36.5,
+      "decimals": 1,
+      "sufix": " %",
+      "etiqueta": "dels catalans tenen formació superior"
+    },
+    "D2": {
+      "valor": 83.7,
+      "decimals": 1,
+      "sufix": " %",
+      "etiqueta": "L’Alt Empordà té l’índex més baix"
+    }
+  }
+}

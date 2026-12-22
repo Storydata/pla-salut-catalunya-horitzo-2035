@@ -1,4 +1,5 @@
 <script>
+  import textos from "$lib/data/Processed/textos.json";
   import Estrategia1 from "$lib/assets/SALUT-avaluacio -01.png";
   import Estrategia2 from "$lib/assets/SALUT-avaluacio -02.png";
   import Estrategia3 from "$lib/assets/SALUT-avaluacio -03.png";
@@ -25,25 +26,25 @@
   const items = [
     {
       key: "estrategia1",
-      label: "Igualtat d’oportunitats en\nsalut al llarg de la vida",
+      label: textos.pagines.avaluacio.estrategia_1,
       image: Estrategia1,
       svg: prepare(Pie1, "e1"),
     },
     {
       key: "estrategia2",
-      label: "Entorns\nsaludables",
+      label: textos.pagines.avaluacio.estrategia_2,
       image: Estrategia2,
       svg: prepare(Pie2, "e2"),
     },
     {
       key: "estrategia3",
-      label: "Integració de l’atenció\na la salut",
+      label: textos.pagines.avaluacio.estrategia_3,
       image: Estrategia3,
       svg: prepare(Pie3, "e3"),
     },
     {
       key: "estrategia4",
-      label: "Palanques de canvi\ntransversal",
+      label: textos.pagines.avaluacio.estrategia_4,
       image: Estrategia4,
       svg: prepare(Pie4, "e4"),
     },
@@ -53,19 +54,18 @@
 <div class="relative w-full lg:min-h-[120vh]">
   <div class="lg:sticky lg:top-[var(--site-header-h)] lg:z-10">
     <div class="pb-[11px] pt-[var(--section-top-gap)] text-center">
-      <p class="section-title">Avaluació del Pla de salut 2021-2025</p>
+      <p class="section-title">{textos.pagines.avaluacio.titol}</p>
     </div>
     <div class="container mx-auto px-4">
       <div class="mb-[7px] text-center md:mb-[11px]">
-        <p class="section-subtitle">Grau d’assoliment</p>
+        <p class="section-subtitle">{textos.pagines.avaluacio.subtitol}</p>
       </div>
 
       <div class="relative mb-2 text-center md:mb-6">
         <p
           class="mx-auto max-w-[560px] text-center text-[14px] leading-[1.6] text-[#2E3A59] md:text-base"
         >
-          El Pla de salut 2021-2025 ha finalitzat. Presentem els resultats
-          assolits i el grau de compliment dels objectius establerts.
+          {textos.pagines.avaluacio.text}
         </p>
       </div>
 
@@ -105,12 +105,12 @@
 
       <div class="mt-5 text-center md:mt-7">
         <a
-          href="https://app.powerbi.com/view?r=eyJrIjoiMTRjZjM0NzUtMmJhNy00ZTlmLWJmMDctNmVjOTNlNjkwZjJkIiwidCI6IjNiOTQyN2RjLWQzMGUtNDNiYy04YzA2LWZmNzI1MzY3NmZlYyIsImMiOjh9"
+          href={textos.pagines.avaluacio.boto_enllac}
           target="_blank"
           rel="noopener noreferrer"
           class="inline-block cursor-pointer rounded-md bg-[#E8EDF2] px-[21.6px] py-[7.2px] font-inter text-[14px] font-semibold text-[#2E3A59] transition-colors hover:bg-[#dbe3ec]"
         >
-          Veure indicadors del Pla de salut 2021-2025
+          {textos.pagines.avaluacio.boto_text}
         </a>
       </div>
     </div>

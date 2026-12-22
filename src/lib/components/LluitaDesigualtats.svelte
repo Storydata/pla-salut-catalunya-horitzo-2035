@@ -1,4 +1,5 @@
 <script>
+  import textos from "$lib/data/Processed/textos.json";
   import { onDestroy, onMount, tick } from "svelte";
   import BackButton from "./BackButton.svelte";
   import SubsectionNav from "./SubsectionNav.svelte";
@@ -26,21 +27,21 @@
   }
 
   const eixos = [
-    { key: "sexe", label: "Per sexe", svg: prepare(SvgSexe, "sexe") },
-    { key: "edat", label: "Per edat", svg: prepare(SvgEdat, "edat") },
+    { key: "sexe", label: textos.pagines.salut.eix_1, svg: prepare(SvgSexe, "sexe") },
+    { key: "edat", label: textos.pagines.salut.eix_2, svg: prepare(SvgEdat, "edat") },
     {
       key: "classe",
-      label: "Per classe social",
+      label: textos.pagines.salut.eix_3,
       svg: prepare(SvgClasseSocial, "classe"),
     },
     {
       key: "estudis",
-      label: "Per nivell d’estudis",
+      label: textos.pagines.salut.eix_4,
       svg: prepare(SvgEstudis, "estudis"),
     },
     {
       key: "origen",
-      label: "Per país d’origen",
+      label: textos.pagines.salut.eix_5,
       svg: prepare(SvgOrigen, "origen"),
     },
   ];
@@ -105,7 +106,7 @@
       <p
         class="font-inter text-base font-normal uppercase tracking-[1px] text-[#2E3A59]"
       >
-        La salut de la població | Desigualtats i salut
+        {textos.pagines.salut.titol} | {textos.pagines.salut.sub_4_label}
       </p>
     </div>
 
@@ -114,16 +115,13 @@
         <h2
           class="mb-3 text-center font-inter text-lg font-bold text-[#2e3a59]"
         >
-          Desigualtats en salut per eixos socials 
+          {textos.pagines.salut.desigualtats_titol}
         </h2>
 
         <p
           class="mx-auto mb-6 max-w-[820px] text-center font-inter text-[15px] leading-relaxed text-[#2e3a59]"
         >
-          Les desigualtats més marcades s’observen segons el nivell educatiu i
-          la classe social, fet que reforça l’evidència que la salut està
-          fortament condicionada pels determinants socials i que reduir aquestes
-          diferències requereix actuar molt més enllà del sistema sanitari.
+          {textos.pagines.salut.desigualtats_text}
         </p>
 
         <div class="mb-6 flex flex-col items-center">
@@ -155,25 +153,24 @@
                 <p
                   class="font-inter text-[11px] font-medium uppercase tracking-[0.5px] text-[#828898]"
                 >
-                  Mida de la bombolla
+                  {textos.pagines.salut.mida_titol}
                 </p>
                 <p
                   class="font-inter text-[11px] uppercase leading-[1.6] tracking-[0.5px] text-[#828898]"
                 >
-                  Indica la diferència de prevalença entre 2 grups extrems. Les
-                  diferències es mostren a partir de +5 punts
+                  {textos.pagines.salut.mida_text}
                 </p>
               </div>
               <div>
                 <p
                   class="font-inter text-[11px] font-medium uppercase tracking-[0.5px] text-[#828898]"
                 >
-                  Color
+                  {textos.pagines.salut.color_titol}
                 </p>
                 <p
                   class="font-inter text-[11px] uppercase leading-[1.6] tracking-[0.5px] text-[#828898]"
                 >
-                  Indica quin grup suporta més càrrega
+                  {textos.pagines.salut.color_text}
                 </p>
               </div>
             </div>
@@ -186,7 +183,7 @@
               bind:this={active}
               class="eix h-auto w-full max-w-[589px]"
               role="img"
-              aria-label="Desigualtats en salut per eixos socials: {activeEix.label}"
+              aria-label="{textos.pagines.salut.desigualtats_titol}: {activeEix.label}"
             >
               {@html activeEix.svg}
             </div>
@@ -201,7 +198,7 @@
         <!-- Mateixa nota de font que els indicadors dels CSV, alineada amb l'SVG. -->
         <div class="mx-auto mb-16 mt-1 w-full max-w-[589px]">
           <ChartFootnote
-            font="Enquesta de salut de Catalunya. Departament de Salut. Any 2025"
+            font={textos.pagines.salut.desigualtats_font}
           />
         </div>
       </div>

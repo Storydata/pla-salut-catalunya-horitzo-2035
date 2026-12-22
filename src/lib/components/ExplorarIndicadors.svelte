@@ -1,4 +1,5 @@
 <script>
+  import textos from "$lib/data/Processed/textos.json";
   import { onMount } from "svelte";
   import {
     dataStore,
@@ -183,7 +184,7 @@
           margeMax={footnoteMargeMax}
           font={$objectiuFontStore ?? undefined}
           note={activeKey === "comparar" && $compararEixTruncatStore
-            ? "L’eix no comença a 0"
+            ? textos.pagines.eixos.nota_eix
             : ""}
         />
       </div>

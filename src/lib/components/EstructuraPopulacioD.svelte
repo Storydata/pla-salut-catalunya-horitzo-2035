@@ -1,4 +1,5 @@
 <script>
+  import textos from "$lib/data/Processed/textos.json";
   import { onMount } from "svelte";
   import Counter from "$lib/components/counter.svelte";
 
@@ -28,7 +29,7 @@
   <p
     class="px-5 pb-3 text-center font-['Inter',sans-serif] text-lg font-bold leading-[1.4] text-[#2E3A59] lg:pt-[var(--section-top-gap)]"
   >
-    Índex socioeconòmic i nivell d’estudis
+    {textos.pagines.estructura.d_titol}
   </p>
   <div
     class="flex w-full max-w-[1200px] flex-col items-center gap-10 px-5 md:flex-row md:items-start md:justify-center md:gap-8 lg:max-w-none lg:gap-[6%] lg:px-0"
@@ -38,13 +39,13 @@
     >
       <div class="min-h-[50px] lg:[&>div]:mt-2">
         <Counter
-          startValue={0}
-          endValue={36.5}
-          decimals={1}
-          suffix="&nbsp;%"
-          color="#2E3A59"
-          label="dels catalans tenen formació superior"
-        />
+              startValue={0}
+              endValue={textos.comptadors.D1.valor}
+              decimals={textos.comptadors.D1.decimals}
+              suffix={textos.comptadors.D1.sufix}
+              color="#2E3A59"
+              label={textos.comptadors.D1.etiqueta}
+            />
       </div>
 
       <div class="w-full">
@@ -68,13 +69,13 @@
     >
       <div class="min-h-[50px] lg:[&>div]:mt-2">
         <Counter
-          startValue={0}
-          endValue={83.7}
-          decimals={1}
-          color="#2E3A59"
-          label="L’Alt Empordà té l’índex més baix"
-          suffix="&nbsp;%"
-        />
+              startValue={0}
+              endValue={textos.comptadors.D2.valor}
+              decimals={textos.comptadors.D2.decimals}
+              suffix={textos.comptadors.D2.sufix}
+              color="#2E3A59"
+              label={textos.comptadors.D2.etiqueta}
+            />
       </div>
 
       <div class="w-full">

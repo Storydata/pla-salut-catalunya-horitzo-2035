@@ -1,4 +1,5 @@
 <script>
+  import textos from "$lib/data/Processed/textos.json";
   import { base } from "$app/paths";
   import illustration01 from "$lib/assets/pla-salut-ilustracio-inici-01.svg";
   import illustration02 from "$lib/assets/pla-salut-ilustracio-inici-02.svg";
@@ -9,39 +10,39 @@
   // Els salts de línia (\n) dels títols es respecten (`whitespace-pre-line`) i
   // fan que no calgui limitar l'ample de la caixa de text.
   const orientacio = {
-    title: "Orientació del Pla de salut",
+    title: textos.pagines.orientacio.titol,
     href: `${base}/orientacio/`,
     image: illustration01,
-    alt: "Il·lustració sobre l’orientació del Pla de salut",
+    alt: textos.pagines.inici.targeta_orientacio_alt,
     desktopClass: "relative flex w-[25vw] flex-col justify-between",
   };
   const pla = {
-    title: "Objectius, metes i indicadors",
+    title: textos.pagines.inici.targeta_pla_titol,
     href: `${base}/pla-salut-catalunya-horitzo-2035/`,
     image: illustration02,
-    alt: "Il·lustració sobre objectius, metes i indicadors",
+    alt: textos.pagines.inici.targeta_pla_alt,
     desktopClass: "relative flex w-max flex-col justify-between",
   };
   const poblacio = {
-    title: "La població de Catalunya\ni la seva salut",
+    title: textos.pagines.inici.targeta_poblacio_titol,
     href: `${base}/estructura-poblacio/`,
     image: illustration03,
-    alt: "Il·lustració sobre la població de Catalunya i la seva salut",
+    alt: textos.pagines.inici.targeta_poblacio_alt,
     desktopClass: "absolute block left-0 bottom-1/2 w-72 translate-y-[min(20vw,300px)]",
   };
   const viure = {
-    title: "Viure més i millor, què passaria si...",
+    title: textos.pagines.inici.targeta_viure_titol,
     href: `${base}/viure-mes-i-millor/`,
     image: illustration04,
-    alt: "Il·lustració sobre viure més i millor",
+    alt: textos.pagines.inici.targeta_viure_alt,
     desktopClass:
       "absolute block left-1/2 bottom-1/2 w-72 -translate-x-1/2 translate-y-[min(20vw,300px)]",
   };
   const avaluacio = {
-    title: "Avaluació del Pla de salut 2021-2025",
+    title: textos.pagines.avaluacio.titol,
     href: `${base}/avaluacio-pla-salut/`,
     image: illustration05,
-    alt: "Il·lustració sobre l’avaluació del Pla de salut 2021-2025",
+    alt: textos.pagines.inici.targeta_avaluacio_alt,
     desktopClass: "absolute block right-0 bottom-1/2 w-72 translate-y-[min(20vw,300px)]",
   };
 
@@ -74,7 +75,7 @@
       <p
         class="pointer-events-none absolute left-1/2 top-1/2 z-20 m-0 -translate-x-1/2 translate-y-[calc(-1_*_min(20vw,300px)_-_2rem)] whitespace-nowrap font-['Inter',sans-serif] text-[14px] uppercase tracking-[0.5px] text-[#2E3A59]"
       >
-        Què trobaràs en aquesta pàgina web
+        {textos.pagines.inici.menu_titol}
       </p>
 
       <div
@@ -84,7 +85,7 @@
       <p
         class="pointer-events-none absolute left-1/2 top-1/2 z-20 m-0 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap text-[11px] font-normal uppercase tracking-[0.5px] text-[#828898]"
       >
-        Clica una secció
+        {textos.pagines.inici.menu_ajuda}
       </p>
 
       {#each desktopRows as row}
@@ -119,13 +120,13 @@
       <p
         class="m-0 text-center font-['Inter',sans-serif] text-[14px] uppercase tracking-[0.5px] text-[#2E3A59]"
       >
-        Què trobaràs en aquesta pàgina web
+        {textos.pagines.inici.menu_titol}
       </p>
 
       <p
         class="mt-3 text-center text-[11px] font-normal uppercase tracking-[0.5px] text-[#828898]"
       >
-        Clica una secció
+        {textos.pagines.inici.menu_ajuda}
       </p>
 
       <div class="mt-10 flex flex-col gap-8">

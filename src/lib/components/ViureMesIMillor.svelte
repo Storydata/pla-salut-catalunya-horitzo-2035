@@ -1,4 +1,5 @@
 <script>
+  import textos from "$lib/data/Processed/textos.json";
   import { base } from "$app/paths";
   import Icon from "$lib/icons/Icon.svelte";
   import { fade } from "svelte/transition";
@@ -6,37 +7,37 @@
   const items = [
     {
       key: "fumar",
-      label: "... deixes de fumar",
+      label: textos.pagines.viure.item_1_label,
       icon: "cigarette-off",
       gifs: { dona: "dona-A.gif", home: "home-A.gif" },
-      years: { dona: "+9", home: "+12" },
+      years: { dona: textos.pagines.viure.item_1_dona, home: textos.pagines.viure.item_1_home },
       tops: { dona: "21%", home: "12%" },
       color: "#53e6ea",
     },
     {
       key: "alimentacio",
-      label: "... fas una alimentació saludable",
+      label: textos.pagines.viure.item_2_label,
       icon: "apple",
       gifs: { dona: "dona-B.gif", home: "home-B.gif" },
-      years: { dona: "+4", home: "+5" },
+      years: { dona: textos.pagines.viure.item_2_dona, home: textos.pagines.viure.item_2_home },
       tops: { dona: "50%", home: "45%" },
       color: "#b3f7fe",
     },
     {
       key: "alcohol",
-      label: "... deixes el consum d’alcohol",
+      label: textos.pagines.viure.item_3_label,
       icon: "beer-off",
       gifs: { dona: "dona-C.gif", home: "home-C.gif" },
-      years: { dona: "+2", home: "+3" },
+      years: { dona: textos.pagines.viure.item_3_dona, home: textos.pagines.viure.item_3_home },
       tops: { dona: "67%", home: "62%" },
       color: "#53e6ea",
     },
     {
       key: "activitat",
-      label: "... tens una activitat física saludable",
+      label: textos.pagines.viure.item_4_label,
       icon: "bike",
       gifs: { dona: "dona-D.gif", home: "home-D.gif" },
-      years: { dona: "+8", home: "+7" },
+      years: { dona: textos.pagines.viure.item_4_dona, home: textos.pagines.viure.item_4_home },
       tops: { dona: "37%", home: "31%" },
       color: "#b3f7fe",
     },
@@ -47,8 +48,7 @@
   // clar del botó.
   const YEARS_COLOR = "#2E3A59";
 
-  const FONT =
-    "Li Y et al. Impact of Healthy Lifestyle Factors on Life Expectancies in the US Population. Circulation. 2018 07 24. 138 (4):345-355. PMID: 29712712";
+  const FONT = textos.pagines.viure.font;
 
   let activeKey = null;
   let playCount = 0;
@@ -72,15 +72,14 @@
     class="lg:sticky lg:top-[var(--site-header-h)] lg:z-10 lg:h-[calc(100vh-var(--site-header-h))]"
   >
     <div class="pb-4 pt-[var(--section-top-gap)] text-center lg:pb-[11px]">
-      <p class="section-title">Què passaria si...</p>
+      <p class="section-title">{textos.pagines.viure.titol}</p>
     </div>
     <div class="container mx-auto px-4">
       <div class="mb-6 text-center">
         <p
-          class="text-[11px] font-normal uppercase tracking-[0.5px] text-[#828898]"
+          class="whitespace-pre-line text-[11px] font-normal uppercase tracking-[0.5px] text-[#828898]"
         >
-          Clica les icones per saber quants anys guanyem<br />
-          per seguir uns hàbits saludables
+          {textos.pagines.viure.ajuda}
         </p>
       </div>
 
@@ -152,10 +151,10 @@
               >
                 <span class="text-2xl font-medium">{activeItem.years.dona}</span
                 >
-                <span class="text-sm">anys</span>
+                <span class="text-sm">{textos.pagines.viure.anys}</span>
               </p>
               <p class="mt-1 text-sm" style="color: {YEARS_COLOR}">
-                de vida
+                {textos.pagines.viure.anys_de_vida}
               </p>
             </div>
           {/if}
@@ -178,10 +177,10 @@
               >
                 <span class="text-2xl font-medium">{activeItem.years.home}</span
                 >
-                <span class="text-sm">anys</span>
+                <span class="text-sm">{textos.pagines.viure.anys}</span>
               </p>
               <p class="mt-1 text-sm" style="color: {YEARS_COLOR}">
-                de vida
+                {textos.pagines.viure.anys_de_vida}
               </p>
             </div>
           {/if}
@@ -207,15 +206,15 @@
         <p
           class="absolute left-0 top-full mt-[5px] w-max whitespace-nowrap text-[11px] leading-[1.25] text-[#828898]"
         >
-          Font: {FONT}
+          {textos.pagines.viure.font_etiqueta} {FONT}
         </p>
       </div>
       <span class="pb-1 text-[15px] uppercase tracking-[0.5px] text-[#2E3A59]">
-        Dona
+        {textos.pagines.viure.dona}
       </span>
       <div class="w-72 md:w-80"></div>
       <span class="pb-1 text-[15px] uppercase tracking-[0.5px] text-[#2E3A59]">
-        Home
+        {textos.pagines.viure.home}
       </span>
       <img
         src="{base}/gifs-animados/Home-espera.gif"
@@ -267,10 +266,10 @@
                 <span class="text-2xl font-medium">
                   {activeItem.years[sexe]}
                 </span>
-                <span class="text-sm">anys</span>
+                <span class="text-sm">{textos.pagines.viure.anys}</span>
               </p>
               <p class="mt-1 text-sm" style="color: {YEARS_COLOR}">
-                de vida
+                {textos.pagines.viure.anys_de_vida}
               </p>
             </div>
           {/if}
@@ -280,7 +279,7 @@
     <p
       class="px-4 pb-6 text-center text-[11px] leading-[1.25] text-[#828898] lg:hidden"
     >
-      Font: {FONT}
+      {textos.pagines.viure.font_etiqueta} {FONT}
     </p>
   </div>
 </div>

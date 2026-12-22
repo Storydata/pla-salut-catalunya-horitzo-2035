@@ -7,8 +7,16 @@ Genera els JSON de dades de la web a partir dels Excels de contingut:
   - objectius: els 4 Objectius de salut (Esperança de vida, Mortalitat,
     Reducció de risc, Morbiditat), amb els textos del glossari. El
     `numero` de cada indicador és el que porta al davant el nom del seu CSV.
+  - textos: els textos del web que es canvien des de l'Excel (bombolles de
+    "La població de Catalunya i la seva salut", paràgrafs, comptadors).
 
-Ús (des de l'arrel del projecte):
+Ús habitual (des de l'arrel del projecte): genera els tres JSON a partir dels
+Excels de la carpeta contingut/ (objectius.xlsx, intervencions.xlsx i
+textos_web.xlsx). És el que fa la publicació automàtica a GitHub.
+
+    python3 src/lib/data/Scripts/generate_data.py
+
+Ús d'un sol Excel:
 
     python3 src/lib/data/Scripts/generate_data.py intervencions \\
         src/lib/data/Scripts/excel-origen/Estructura_intervencions_Pla_de_salut.xlsx
@@ -16,7 +24,10 @@ Genera els JSON de dades de la web a partir dels Excels de contingut:
     python3 src/lib/data/Scripts/generate_data.py objectius \\
         src/lib/data/Scripts/excel-origen/glossari_objectius_final.xlsx
 
-Genera src/lib/data/Processed/intervencions.json o objectius.json. Abans
+    python3 src/lib/data/Scripts/generate_data.py textos contingut/textos_web.xlsx
+
+Genera src/lib/data/Processed/intervencions.json, objectius.json o
+textos.json. Abans
 d'escriure res valida l'Excel: si hi ha ERRORS no escriu cap fitxer i surt
 amb codi 1; els AVISOS es mostren però no bloquegen.
 
@@ -24,8 +35,10 @@ Opcions:
     --fitxes DIR      carpeta amb els PDF (per defecte static/fitxes),
                        només per a 'intervencions'
     --out DIR         carpeta de sortida (per defecte src/lib/data/Processed)
+    --contingut DIR   carpeta dels Excels per a l'ús habitual (per defecte contingut)
 """
 import argparse
+import html
 import json
 import re
 import sys
@@ -52,6 +65,47 @@ COLUMNS_OBJECTIUS = {
     "font": "Font (web)",
     "infantil": "Població infantil",
 }
+
+COLUMNS_BOMBOLLES = {
+    "id": "Id",
+    "stat": "Estadística",
+    "unit": "Unitat",
+    "text": "Text sota l’estadística",
+    "label": "Títol del gràfic",
+    "description": "Descripció",
+    "datawrapper": "Link Datawrapper",
+    "icon": "Icona",
+    "color": "Color",
+    "size": "Mida",
+}
+COLUMNS_TEXTOS = {"clau": "Clau", "text": "Text"}
+COLUMNS_COMPTADORS = {
+    "clau": "Clau",
+    "valor": "Valor",
+    "decimals": "Decimals",
+    "sufix": "Sufix",
+    "etiqueta": "Etiqueta",
+}
+# Pestanya de l'Excel de textos -> clau dins textos.json["bombolles"].
+PESTANYES_BOMBOLLES = {
+    "Població · Bombolles Mortalitat": "mortalitat",
+    "Població · Bombolles Malalties": "malalties",
+    "Població · Bombolles Factors": "factors",
+}
+# Pestanyes de textos (Clau | Text | On surt) -> clau dins textos.json["pagines"].
+# L'ordre és el de les seccions del web.
+PESTANYES_TEXTOS = {
+    "Inici": "inici",
+    "Orientació": "orientacio",
+    "Població · Estructura": "estructura",
+    "Població · La salut": "salut",
+    "Objectius, metes i indicadors": "eixos",
+    "Viure més i millor": "viure",
+    "Avaluació": "avaluacio",
+    "Menú, capçalera i peu": "comu",
+}
+PESTANYA_COMPTADORS = "Població · Comptadors"
+ICONES = Path("src/lib/icons/material")
 
 # E<eix>-A<línia>-I<intervenció>, p. ex. E1-A1-I01 (el número final pot tenir
 # més de 2 xifres, com E1-A1-I134).
@@ -119,17 +173,24 @@ def parse_datawrapper(cell):
     return {"src": src.group(1), "height": int(height.group(1)) if height else None}
 
 
-def read_rows(excel_path, columns, report):
-    """Llegeix totes les files no buides de la primera pestanya, com una
-    llista de diccionaris amb les claus de `columns` (no els noms de
-    columna de l'Excel)."""
+def read_rows(excel_path, columns, report, sheet_name=None):
+    """Llegeix totes les files no buides d'una pestanya (la primera si no se
+    n'indica el nom), com una llista de diccionaris amb les claus de
+    `columns` (no els noms de columna de l'Excel)."""
     workbook = openpyxl.load_workbook(excel_path, data_only=True)
-    sheet = workbook.worksheets[0]
+    if sheet_name is None:
+        sheet = workbook.worksheets[0]
+    elif sheet_name in workbook.sheetnames:
+        sheet = workbook[sheet_name]
+    else:
+        report.error(f"Falta la pestanya «{sheet_name}» a l'Excel")
+        return []
     headers = [cell.value for cell in sheet[1]]
 
     missing = [name for name in columns.values() if name not in headers]
     if missing:
-        report.error(f"Falten columnes a l'Excel: {', '.join(missing)}")
+        where = f" (pestanya «{sheet_name}»)" if sheet_name else ""
+        report.error(f"Falten columnes a l'Excel{where}: {', '.join(missing)}")
         return []
 
     index = {name: headers.index(name) for name in columns.values()}
@@ -367,30 +428,185 @@ def run_objectius(args, report):
 
 
 # ---------------------------------------------------------------------------
+# textos
+# ---------------------------------------------------------------------------
+
+HEX_COLOR = re.compile(r"^#[0-9a-fA-F]{6}$")
+EMPHASIS = re.compile(r"\*(.+?)\*", re.DOTALL)
+
+
+def cell_text(value):
+    """El text d'una cel·la: sense espais sobrants i amb l'espai davant del %
+    no separable (que el % no quedi sol al principi d'una línia)."""
+    if value is None:
+        return ""
+    if isinstance(value, float):
+        # Un número escrit a una cel·la de text (p. ex. 84,4): coma decimal.
+        value = f"{value:.1f}".replace(".", ",") if value == int(value) else f"{value:g}".replace(".", ",")
+    return re.sub(r" %", "\u00a0%", str(value).strip())
+
+
+def description_html(value):
+    """Descripció amb cursiva: *text* -> <em>text</em>. La resta es mostra tal
+    qual (els signes < > & s'escapen, així no es trenca res)."""
+    return EMPHASIS.sub(r"<em>\1</em>", html.escape(cell_text(value), quote=False))
+
+
+def icon_exists(name):
+    return any((ICONES.parent / folder / f"{name}.svg").is_file() for folder in ("material", "Lucide"))
+
+
+def build_bombolles(rows, sheet, report):
+    bombolles, seen = [], set()
+    for r in rows:
+        where = f"pestanya «{sheet}», fila {r['row']}"
+        if not isinstance(r["id"], (int, float)) or r["id"] != int(r["id"]):
+            report.error(f"{where}: l'Id ha de ser un número enter")
+            continue
+        number = int(r["id"])
+        if number in seen:
+            report.error(f"{where}: l'Id {number} està repetit")
+            continue
+        seen.add(number)
+
+        stat, label = cell_text(r["stat"]), cell_text(r["label"])
+        icon, color, size = cell_text(r["icon"]), cell_text(r["color"]), cell_text(r["size"])
+        if not stat or not label:
+            report.error(f"{where}: falta l'estadística o el títol del gràfic")
+        if not icon_exists(icon):
+            report.error(f"{where}: la icona «{icon}» no existeix (columna Icona, no s'hauria de tocar)")
+        if not HEX_COLOR.match(color):
+            report.error(f"{where}: el color «{color}» no és vàlid (columna Color, no s'hauria de tocar)")
+        if size not in ("sm", "lg"):
+            report.error(f"{where}: la mida «{size}» ha de ser sm o lg (columna Mida, no s'hauria de tocar)")
+
+        bubble = {"id": number, "color": color, "size": size, "icon": icon, "stat": stat}
+        if cell_text(r["unit"]):
+            bubble["unit"] = cell_text(r["unit"])
+        bubble["text"] = cell_text(r["text"])
+        bubble["label"] = label
+        if cell_text(r["description"]):
+            bubble["description"] = description_html(r["description"])
+        if cell_text(r["datawrapper"]):
+            chart = parse_datawrapper(cell_text(r["datawrapper"]))
+            if not chart:
+                report.error(f"{where}: no s'ha trobat cap enllaç a «Link Datawrapper»")
+            else:
+                if not chart["src"].startswith(DATAWRAPPER_HOST):
+                    report.warning(f"{where}: l'enllaç no és de {DATAWRAPPER_HOST}")
+                bubble["datawrapper"] = {"src": chart["src"], "height": chart["height"] or 400}
+        bombolles.append(bubble)
+    return bombolles
+
+
+def build_pagines(rows, sheet, report):
+    textos = {}
+    for r in rows:
+        where = f"pestanya «{sheet}», fila {r['row']}"
+        clau = cell_text(r["clau"])
+        if not clau:
+            report.error(f"{where}: falta la clau")
+            continue
+        if clau in textos:
+            report.error(f"{where}: la clau «{clau}» està repetida")
+            continue
+        # Salts de línia: es conserven (els components els respecten).
+        text = re.sub(r" %", "\u00a0%", str(r["text"]).strip()) if r["text"] is not None else ""
+        if not text:
+            report.error(f"{where}: el text de «{clau}» està buit")
+            continue
+        textos[clau] = text
+    return textos
+
+
+def build_comptadors(rows, report):
+    comptadors = {}
+    for r in rows:
+        where = f"pestanya «{PESTANYA_COMPTADORS}», fila {r['row']}"
+        clau = cell_text(r["clau"])
+        value = r["valor"]
+        if isinstance(value, str):
+            try:
+                value = float(value.replace(",", "."))
+            except ValueError:
+                value = None
+        if not clau or not isinstance(value, (int, float)):
+            report.error(f"{where}: falta la clau o el valor no és un número")
+            continue
+        if clau in comptadors:
+            report.error(f"{where}: la clau «{clau}» està repetida")
+            continue
+        decimals = r["decimals"] if isinstance(r["decimals"], (int, float)) else 0
+        suffix = cell_text(r["sufix"])
+        comptadors[clau] = {
+            "valor": int(value) if value == int(value) else value,
+            "decimals": int(decimals),
+            # Davant del % hi va sempre un espai no separable.
+            "sufix": ("\u00a0" + suffix) if suffix.startswith("%") else suffix,
+            "etiqueta": cell_text(r["etiqueta"]),
+        }
+    return comptadors
+
+
+def run_textos(args, report):
+    bombolles = {
+        key: build_bombolles(read_rows(args.excel, COLUMNS_BOMBOLLES, report, sheet), sheet, report)
+        for sheet, key in PESTANYES_BOMBOLLES.items()
+    }
+    pagines = {
+        key: build_pagines(read_rows(args.excel, COLUMNS_TEXTOS, report, sheet), sheet, report)
+        for sheet, key in PESTANYES_TEXTOS.items()
+    }
+    comptadors = build_comptadors(
+        read_rows(args.excel, COLUMNS_COMPTADORS, report, PESTANYA_COMPTADORS), report
+    )
+
+    print(f"Bombolles: {sum(len(b) for b in bombolles.values())} | Textos: {sum(len(p) for p in pagines.values())} | Comptadors: {len(comptadors)}")
+    return {"bombolles": bombolles, "pagines": pagines, "comptadors": comptadors}, "textos.json"
+
+
+# ---------------------------------------------------------------------------
+
+RUNNERS = {"intervencions": run_intervencions, "objectius": run_objectius, "textos": run_textos}
+EXCEL_PER_DEFECTE = {
+    "intervencions": "intervencions.xlsx",
+    "objectius": "objectius.xlsx",
+    "textos": "textos_web.xlsx",
+}
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("target", choices=["intervencions", "objectius"])
-    parser.add_argument("excel", type=Path)
+    parser.add_argument("target", nargs="?", choices=list(RUNNERS), help="sense indicar-lo, es generen els tres")
+    parser.add_argument("excel", nargs="?", type=Path)
     parser.add_argument("--fitxes", type=Path, default=Path("static/fitxes"))
     parser.add_argument("--out", type=Path, default=Path("src/lib/data/Processed"))
+    parser.add_argument("--contingut", type=Path, default=Path("contingut"))
     args = parser.parse_args()
 
+    if args.target and not args.excel:
+        parser.error("indica l'Excel (o executa l'script sense arguments per usar la carpeta contingut/)")
+
     report = Report()
-    if args.target == "intervencions":
-        data, filename = run_intervencions(args, report)
-    else:
-        data, filename = run_objectius(args, report)
+    results = []
+    for target in [args.target] if args.target else RUNNERS:
+        if not args.target:
+            args.excel = args.contingut / EXCEL_PER_DEFECTE[target]
+            if not args.excel.is_file():
+                report.error(f"No es troba l'Excel '{args.excel}'")
+                continue
+            print(f"\n== {args.excel}")
+        results.append(RUNNERS[target](args, report))
 
     report.print()
     if report.errors:
         print("\nNo s'ha generat cap fitxer: corregeix els errors a l'Excel i torna-ho a provar.")
         sys.exit(1)
 
-    output = args.out / filename
-    output.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"\nGenerat: {output}")
+    for data, filename in results:
+        output = args.out / filename
+        output.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print(f"\nGenerat: {output}")
 
 
 if __name__ == "__main__":

@@ -1,4 +1,5 @@
 <script>
+  import textos from "$lib/data/Processed/textos.json";
   // Orientació del Pla de salut. Horitzó 2035
   import { onMount } from "svelte";
   import { fade } from "svelte/transition";
@@ -11,60 +12,38 @@
   import MortalitatEvitable from "$lib/assets/Mortalitat-evitable-sexe.svg";
 
   // Els salts de línia (\n) es respecten amb `whitespace-pre-line`.
-  const introduccio =
-    "El Pla de salut de Catalunya Horitzó 2035 suposa un canvi de mirada. Aposta per actuar sobre les causes, els factors i els determinants de la salut i prioritza les intervencions que han demostrat ser efectives i eficients en generar un major impacte en la salut i el benestar de la ciutadania.\nEl Pla promou un enfocament ecosistèmic que integra actuacions a escala individual i comunitària, així com entorns, regulació, polítiques comercials, tecnologia i dades, i l’organització i la gestió del sistema de salut.\nL’objectiu és transformar els entorns, territoris i condicions de vida per fer que l’opció saludable sigui la més fàcil, equitativa i accessible per a tothom; i orientar el sistema de salut cap a la generació de valor, mitjançant la millora dels resultats en salut, el benestar i la qualitat de vida de la població.";
+  const introduccio = textos.pagines.orientacio.introduccio;
 
   const blocs = [
     {
       icon: OrientacioPrincipis,
-      label: "Principis ètics i valors",
+      label: textos.pagines.orientacio.principis_subtitol,
       href: "#principis-etics-i-valors",
     },
     {
       icon: OrientacioMortalitat,
-      label: "Mortalitat evitable",
+      label: textos.pagines.orientacio.mortalitat_subtitol,
       href: "#mortalitat-evitable",
     },
     {
       icon: OrientacioAvads,
-      label: "Pioners en l’anàlisi de la càrrega de malaltia a Catalunya",
+      label: textos.pagines.orientacio.avad_subtitol,
       href: "#pioners-analisi-carrega-malaltia",
     },
   ];
 
   // Els salts de línia (\n) es respecten amb `whitespace-pre-line`.
   const principis = [
-    {
-      icon: "settings_accessibility",
-      text: "Centralitat de la persona\ni respecte a l’autonomia",
-      descripcio:
-        "Situar les persones al centre de les decisions, respectant la seva dignitat, autonomia, diversitat i capacitat de participar en les decisions sobre la seva salut i benestar al llarg del curs de vida.",
-    },
-    {
-      icon: "vertical_distribute",
-      text: "Justícia i equitat",
-      descripcio:
-        "Garantir oportunitats equitatives de salut i benestar per a tothom, reduint les desigualtats i adaptant les respostes a les necessitats i situacions de vulnerabilitat.",
-    },
-    {
-      icon: "volunteer_activism",
-      text: "Solidaritat i cohesió social",
-      descripcio:
-        "Enfortir les relacions, les comunitats i el suport mutu per afavorir una societat més inclusiva, cohesionada i protectora de la salut i el benestar.",
-    },
-    {
-      icon: "nest_eco_leaf",
-      text: "Sostenibilitat i responsabilitat\nenvers les generacions futures",
-      descripcio:
-        "Preservar els recursos socials, econòmics i ambientals, promovent un sistema de salut sostenible i responsable amb la salut de les generacions futures i del planeta.",
-    },
-    {
-      icon: "rocket_launch",
-      text: "Progrés i responsabilitat\ncompartida",
-      descripcio:
-        "Entendre la salut com un motor de progrés i benestar col·lectiu, assumint que la seva millora és una responsabilitat compartida entre les polítiques públiques, els serveis, les comunitats i els diferents sectors de la societat.",
-    },
-  ];
+    ["settings_accessibility", 1],
+    ["vertical_distribute", 2],
+    ["volunteer_activism", 3],
+    ["nest_eco_leaf", 4],
+    ["rocket_launch", 5],
+  ].map(([icon, n]) => ({
+    icon,
+    text: textos.pagines.orientacio[`principi_${n}_text`],
+    descripcio: textos.pagines.orientacio[`principi_${n}_descripcio`],
+  }));
 
   // Principi obert al popup (índex) o null.
   let obert = null;
@@ -101,7 +80,7 @@
       <!-- Titol de seccio -->
       <div class="mb-6 text-center">
         <p class="section-title">
-        Orientació del Pla de salut
+        {textos.pagines.orientacio.titol}
         </p>
       </div>
 
@@ -156,11 +135,11 @@
   style="--last: {principis.length - 1}"
 >
   <div class="px-[var(--page-margin)]">
-    <p class="section-subtitle">Principis ètics i valors</p>
+    <p class="section-subtitle">{textos.pagines.orientacio.principis_subtitol}</p>
     <p
       class="mt-2 text-[11px] font-normal uppercase tracking-[0.5px] text-[#828898]"
     >
-      Clica per veure més informació
+      {textos.pagines.comu.ajuda_clica}
     </p>
   </div>
 
@@ -231,20 +210,19 @@
 >
   <div class="container mx-auto px-4">
     <p class="section-subtitle">
-      Mortalitat evitable
+      {textos.pagines.orientacio.mortalitat_subtitol}
     </p>
 
     <p
       class="mt-8 font-['Inter',sans-serif] text-[15px] font-normal leading-[1.65] text-[#2E3A59] md:text-[18px] md:leading-[1.8]"
     >
-      Aquest Pla de salut aposta per utilitzar la mortalitat evitable
-      (prevenible i/o tractable) com a instrument de planificació.
+      {textos.pagines.orientacio.mortalitat_text}
     </p>
 
     <div class="mx-auto mt-12 w-full md:w-[72%]">
       <img
         src={MortalitatEvitable}
-        alt="10 primeres causes de mortalitat evitable en dones i homes"
+        alt={textos.pagines.orientacio.mortalitat_alt}
         class="block h-auto w-full"
       />
     </div>
@@ -258,14 +236,13 @@
 >
   <div class="container mx-auto px-4">
     <p class="section-subtitle">
-      Pioners en l’anàlisi de la càrrega de malaltia a Catalunya
+      {textos.pagines.orientacio.avad_subtitol}
     </p>
 
     <p
       class="mt-8 font-['Inter',sans-serif] text-[15px] font-normal leading-[1.65] text-[#2E3A59] md:text-[18px] md:leading-[1.8]"
     >
-      El Pla analitza amb dades de Catalunya els anys de vida ajustats per
-      discapacitat (AVAD), que es mostren a continuació.
+      {textos.pagines.orientacio.avad_text}
     </p>
 
     <div class="mx-auto mt-12 w-full md:w-[84%]">

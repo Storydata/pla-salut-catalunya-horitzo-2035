@@ -1,4 +1,5 @@
 <script>
+  import textos from "$lib/data/Processed/textos.json";
   import Icon from "$lib/icons/Icon.svelte";
 
   // Grid d'eixos i botons d'Objectius de salut (nivell 1): venen del pare,
@@ -27,7 +28,7 @@
   <!-- Títol de la secció (recurrent, mateix text que a Inici) -->
   <div class="mb-2 text-center">
     <p class="section-title !text-gray-700">
-      Pla de salut de Catalunya. Horitzó 2035
+      {textos.pagines.comu.capcalera_titol}
     </p>
   </div>
 
@@ -36,7 +37,7 @@
     <p
       class="text-center font-['Inter',sans-serif] text-[15px] font-normal leading-[1.65] text-[#2E3A59] md:text-[18px] md:leading-[1.8]"
     >
-      Aquest Pla proposa 15 objectius de salut, 25 de reducció de risc i 10 de morbiditat, agrupats en 6 eixos estratègics, que donen lloc a 150 intervencions.
+      {textos.pagines.eixos.introduccio}
     </p>
   </div>
 
@@ -52,7 +53,7 @@
       <p
         class="mb-2 flex items-end justify-center text-center block-title"
       >
-        Objectius de salut
+        {textos.pagines.eixos.bloc_objectius}
       </p>
       <div class="border-t-4 border-[#F3F4F7]" />
       <!-- 10% del propi bloc (que ja és el 50% de la web) = 5% real de la
@@ -90,7 +91,7 @@
       <p
         class="mb-2 flex items-end justify-center text-center block-title"
       >
-       Condicions de vida i entorn 
+       {textos.pagines.eixos.bloc_entorn}
       </p>
       <div class="border-t-4 border-[#F3F4F7]" />
       <div class="mt-4 flex justify-center md:mt-6">
@@ -111,7 +112,7 @@
             />
           </div>
           <span class="max-w-[150px] {LABEL_CLASS}">
-            Indicadors
+            {textos.pagines.eixos.boto_indicadors}
           </span>
         </button>
       </div>
@@ -123,7 +124,7 @@
     <p
       class="mb-2 text-center block-title"
     >
-      Eixos estratègics
+      {textos.pagines.eixos.bloc_eixos}
     </p>
     <div class="border-t-4 border-[#F3F4F7]" />
     <div

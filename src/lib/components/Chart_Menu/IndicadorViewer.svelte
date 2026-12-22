@@ -1,4 +1,5 @@
 <script>
+  import textos from "$lib/data/Processed/textos.json";
   import { tick } from "svelte";
   import { base } from "$app/paths";
   import { slide } from "svelte/transition";
@@ -167,8 +168,8 @@
       ? selectedObjectiuGrup
       : null;
   $: panelItem = confirmedIntervencio ?? confirmedObjectiu ?? null;
-  $: panelCategoryLabel = confirmedObjectiu ? "OBJECTIU GENERAL" : "EIX";
-  $: panelItemLabel = confirmedObjectiu ? "OBJECTIU DE SALUT" : "INTERVENCIÓ";
+  $: panelCategoryLabel = confirmedObjectiu ? textos.pagines.eixos.panel_objectiu_general : textos.pagines.eixos.panel_eix;
+  $: panelItemLabel = confirmedObjectiu ? textos.pagines.eixos.panel_objectiu_salut : textos.pagines.eixos.panel_intervencio;
   $: panelOnGoUp = confirmedIntervencio
     ? goBackToEixMenu
     : confirmedObjectiu
@@ -192,7 +193,7 @@
     {#if selectedEix || selectedObjectiuGrup || showEntorn}
       <div class="mb-3 mt-[var(--section-top-gap)] text-center">
         <p class="section-title !text-gray-700">
-          Pla de salut de Catalunya. Horitzó 2035
+          {textos.pagines.comu.capcalera_titol}
         </p>
       </div>
     {/if}
@@ -271,7 +272,7 @@
                   <p
                     class="mb-3 font-['Inter',sans-serif] text-sm uppercase tracking-wide text-[#8B898E]"
                   >
-                    Objectius de salut
+                    {textos.pagines.eixos.bloc_objectius}
                   </p>
 
                   <div class="flex flex-col gap-1">
@@ -291,7 +292,7 @@
                           <span
                             class="flex-shrink-0 text-xs uppercase tracking-[0.5px] text-[#828898]"
                           >
-                            En elaboració
+                            {textos.pagines.eixos.en_elaboracio}
                           </span>
                         </div>
                       {/if}
@@ -334,7 +335,7 @@
                   <p
                     class="mb-3 font-['Inter',sans-serif] text-sm uppercase tracking-wide text-[#8B898E]"
                   >
-                    Àmbits prioritaris d’intervenció
+                    {textos.pagines.eixos.ambits_label}
                   </p>
 
                   <div class="flex flex-col gap-1">
@@ -369,12 +370,12 @@
                             <p
                               class="mb-1 font-['Inter',sans-serif] text-sm uppercase tracking-wide text-[#8B898E]"
                             >
-                              Intervencions
+                              {textos.pagines.eixos.intervencions_label}
                             </p>
                             <p
                               class="mb-3 font-['Inter',sans-serif] text-sm tracking-wide text-[#8B898E]"
                             >
-                              Metes i indicadors de procés. Properament
+                              {textos.pagines.eixos.metes_text}
                             </p>
                             <ul class="flex flex-col gap-1">
                               {#each linia.intervencions as intervencio (intervencio.id)}
@@ -389,7 +390,7 @@
                                       rel="noopener noreferrer"
                                       class="flex-shrink-0 self-start rounded-md border border-[#D6D8DE] bg-white px-3 py-1.5 font-medium text-[#808799] transition-colors hover:border-[#2E3A59] hover:text-[#2E3A59] sm:self-auto"
                                     >
-                                      Veure fitxa
+                                      {textos.pagines.eixos.veure_fitxa}
                                     </a>
                                   {/if}
                                 </li>

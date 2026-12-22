@@ -1,4 +1,5 @@
 <script>
+  import textos from "$lib/data/Processed/textos.json";
   import { animate, scroll } from "motion";
   import { onMount } from "svelte";
   import Counter from "$lib/components/counter.svelte";
@@ -76,7 +77,7 @@
       <p
         class="px-5 pb-3 text-center font-['Inter',sans-serif] text-lg font-bold leading-[1.4] text-[#2E3A59] lg:pt-[var(--section-top-gap)]"
       >
-        On es concentra l’envelliment
+        {textos.pagines.estructura.c_titol}
       </p>
       <div
         class="flex w-full max-w-[1200px] flex-col items-center gap-10 px-5 md:flex-row md:items-start md:justify-center md:gap-8 lg:max-w-none lg:gap-[6%] lg:px-0"
@@ -87,10 +88,11 @@
           <div class="min-h-[50px] lg:[&>div]:mt-2">
             <Counter
               startValue={0}
-              endValue={109.5}
-              decimals={1}
+              endValue={textos.comptadors.C1.valor}
+              decimals={textos.comptadors.C1.decimals}
+              suffix={textos.comptadors.C1.sufix}
               color="#2E3A59"
-              label="persones de 65 anys i més per cada 100 hab. de menys de 15 anys"
+              label={textos.comptadors.C1.etiqueta}
             />
           </div>
 
@@ -116,10 +118,11 @@
           <div class="min-h-[50px] lg:[&>div]:mt-2">
             <Counter
               startValue={0}
-              endValue={148.4}
-              decimals={1}
+              endValue={textos.comptadors.C2.valor}
+              decimals={textos.comptadors.C2.decimals}
+              suffix={textos.comptadors.C2.sufix}
               color="#2E3A59"
-              label="persones de 65 anys i més per cada 100 hab. de menys de 15 anys"
+              label={textos.comptadors.C2.etiqueta}
             />
           </div>
 
@@ -152,12 +155,7 @@
         />
         <h2 class="text-[#2E3A59] pt-2 font-bold mb-3">Context</h2>
         <p class="text-[#2E3A59] leading-relaxed">
-          Catalunya té una estructura de població per edats força envellida, que
-          s’explica, entre d’altres, per una esperança de vida cada cop més
-          llarga i una fecunditat més baixa. Aquesta tendència ha anat en
-          augment en els darrers anys i avui dia, en més de la mitjana de
-          comarques del territori català, hi ha una proporció més elevada de
-          persones de 65 anys i més respecte als altres grups d’edat.
+          {textos.pagines.estructura.c_context}
         </p>
       </div>
     </div>

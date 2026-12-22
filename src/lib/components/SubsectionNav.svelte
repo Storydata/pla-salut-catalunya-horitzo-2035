@@ -1,4 +1,5 @@
 <script>
+  import textos from "$lib/data/Processed/textos.json";
   import Icon from "$lib/icons/Icon.svelte";
 
   // Navegació lateral entre les subseccions de "La salut de la població":
@@ -27,7 +28,7 @@
     <span
       class="pointer-events-none absolute left-0 top-full mt-1 hidden w-[120px] text-left text-[10.8px] uppercase text-[#8B898E] group-hover:block group-focus-visible:block lg:left-1/2 lg:-translate-x-1/2 lg:text-center"
     >
-      Secció anterior:<br />{prev.label}
+      {textos.pagines.salut.anterior}<br />{prev.label}
     </span>
   </button>
 {/if}
@@ -43,7 +44,7 @@
     <span
       class="pointer-events-none absolute right-0 top-full mt-1 hidden w-[120px] text-right text-[10.8px] uppercase text-[#8B898E] group-hover:block group-focus-visible:block lg:right-1/2 lg:translate-x-1/2 lg:text-center"
     >
-      Següent secció:<br />{next.label}
+      {textos.pagines.salut.seguent}<br />{next.label}
     </span>
   </button>
 {/if}

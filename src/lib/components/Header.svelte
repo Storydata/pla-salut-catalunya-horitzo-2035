@@ -1,4 +1,5 @@
 <script>
+  import textos from "$lib/data/Processed/textos.json";
   import { base } from "$app/paths";
 </script>
 
@@ -11,11 +12,11 @@
         href="https://web.gencat.cat/ca/inici"
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Generalitat de Catalunya"
+        aria-label={textos.pagines.comu.logo_gencat_alt}
       >
         <img
           src={`${base}/logotip_generalitat/Logo-gencat-B.svg`}
-          alt="Generalitat de Catalunya"
+          alt={textos.pagines.comu.logo_gencat_alt}
           class="gencat-logo"
         />
       </a>
@@ -33,15 +34,15 @@
         href="https://salutweb.gencat.cat/ca/inici"
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Generalitat de Catalunya. Departament de Salut"
+        aria-label={textos.pagines.comu.logo_salut_alt}
       >
         <img
           src={`${base}/logotip_generalitat/Logo-Generalitat-Salut.svg`}
-          alt="Generalitat de Catalunya. Departament de Salut"
+          alt={textos.pagines.comu.logo_salut_alt}
           class="salut-logo"
         />
       </a>
-      <p class="site-title">Pla de salut de Catalunya. Horitzó 2035</p>
+      <p class="site-title">{textos.pagines.comu.capcalera_titol}</p>
     </div>
   </div>
 </header>

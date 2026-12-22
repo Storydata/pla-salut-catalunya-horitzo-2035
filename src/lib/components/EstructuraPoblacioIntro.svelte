@@ -1,3 +1,7 @@
+<script>
+  import textos from "$lib/data/Processed/textos.json";
+</script>
+
 <!-- Chapter title for the "població" block. Sits before EstructuraPopulacioA
      in normal flow: it scrolls away, it is not pinned like the A-D charts. -->
 <!-- El subtitol se separa 40px del titol (`mt-10`). A partir de lg, d'aquest
@@ -8,6 +12,6 @@
 <div
   class="w-full px-5 pb-4 pt-[var(--section-top-gap)] text-center lg:pb-[calc(56px-var(--section-top-gap))]"
 >
-  <p class="section-title">La població de Catalunya i la seva salut</p>
-  <p class="section-subtitle mt-10">Estructura de la població de Catalunya</p>
+  <p class="section-title">{textos.pagines.estructura.titol}</p>
+  <p class="section-subtitle mt-10">{textos.pagines.estructura.subtitol}</p>
 </div>

@@ -1,4 +1,5 @@
 <script>
+  import textos from "$lib/data/Processed/textos.json";
   import Image from "$lib/assets/pla-salut-ilustracions-colors-nous-02c.jpg";
   import { tick } from "svelte";
   import Icon from "$lib/icons/Icon.svelte";
@@ -9,10 +10,10 @@
 
   // Ordre dels quatre botons: la navegacio lateral hi segueix.
   const subs = [
-    { key: "mortalitat", label: "Esperança de vida i mortalitat" },
-    { key: "malalties", label: "Les malalties" },
-    { key: "factors", label: "Factors protectors i de risc" },
-    { key: "desigualtats", label: "Desigualtats i salut" },
+    { key: "mortalitat", label: textos.pagines.salut.sub_1_label },
+    { key: "malalties", label: textos.pagines.salut.sub_2_label },
+    { key: "factors", label: textos.pagines.salut.sub_3_label },
+    { key: "desigualtats", label: textos.pagines.salut.sub_4_label },
   ];
 
   let activeSub = null;
@@ -72,13 +73,13 @@
   class:hidden={activeSub !== null}
 >
   <div class="pt-[var(--section-top-gap)] text-center">
-    <p class="section-title">La salut de la població</p>
+    <p class="section-title">{textos.pagines.salut.titol}</p>
   </div>
   <div class="container mx-auto px-4">
     <div class="mb-[25px] flex justify-center">
       <img
         src={Image}
-        alt="Il·lustració sobre la salut de la població de Catalunya"
+        alt={textos.pagines.salut.imatge_alt}
         class="h-auto w-[70%] sm:w-[50%] lg:w-[36%]"
       />
     </div>
@@ -87,7 +88,7 @@
       <p
         class="text-[11px] font-normal uppercase tracking-[0.5px] text-[#828898]"
       >
-        Clica per veure més informació
+        {textos.pagines.comu.ajuda_clica}
       </p>
     </div>
 
@@ -111,7 +112,7 @@
         <h3
           class="text-center font-['Inter',sans-serif] text-[11px] leading-[1.25] text-[#2E3A59] md:text-[15px] md:leading-[1.3]"
         >
-          Esperança de vida i mortalitat
+          {textos.pagines.salut.sub_1_label}
         </h3>
       </button>
 
@@ -132,7 +133,7 @@
         <h3
           class="text-center font-['Inter',sans-serif] text-[11px] leading-[1.25] text-[#2E3A59] md:text-[15px] md:leading-[1.3]"
         >
-          Les malalties
+          {textos.pagines.salut.sub_2_label}
         </h3>
       </button>
 
@@ -153,7 +154,7 @@
         <h3
           class="text-center font-['Inter',sans-serif] text-[11px] leading-[1.25] text-[#2E3A59] md:text-[15px] md:leading-[1.3]"
         >
-          Factors protectors i de risc
+          {textos.pagines.salut.sub_3_label}
         </h3>
       </button>
 
@@ -174,7 +175,7 @@
         <h3
           class="text-center font-['Inter',sans-serif] text-[11px] leading-[1.25] text-[#2E3A59] md:text-[15px] md:leading-[1.3]"
         >
-          Desigualtats i salut
+          {textos.pagines.salut.sub_4_label}
         </h3>
       </button>
     </div>

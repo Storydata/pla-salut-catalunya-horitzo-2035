@@ -1,4 +1,5 @@
 <script>
+  import textos from "$lib/data/Processed/textos.json";
   import { base } from "$app/paths";
   import { page } from "$app/stores";
   import Icon from "$lib/icons/Icon.svelte";
@@ -7,31 +8,31 @@
   // Cada secció és una ruta pròpia. "la_poblacio" és només l'agrupador del
   // desplegable i no té ruta.
   $: navItems = [
-    { href: `${base}/`, label: "INICI" },
+    { href: `${base}/`, label: textos.pagines.comu.menu_inici },
     {
       href: `${base}/orientacio/`,
-      label: "ORIENTACIÓ\nDEL PLA DE SALUT",
+      label: textos.pagines.comu.menu_orientacio,
     },
     {
       id: "la_poblacio",
-      label: "LA POBLACIÓ DE CATALUNYA\nI LA SEVA SALUT",
+      label: textos.pagines.comu.menu_poblacio,
       hasDropdown: true,
       dropdownItems: [
         {
           href: `${base}/estructura-poblacio/`,
-          label: "Estructura de la població",
+          label: textos.pagines.comu.menu_estructura,
         },
-        { href: `${base}/estat-salut/`, label: "La salut de la població" },
+        { href: `${base}/estat-salut/`, label: textos.pagines.salut.titol },
       ],
     },
     {
       href: `${base}/pla-salut-catalunya-horitzo-2035/`,
-      label: "OBJECTIUS, METES\nI INDICADORS",
+      label: textos.pagines.comu.menu_objectius,
     },
-    { href: `${base}/viure-mes-i-millor/`, label: "VIURE MÉS\nI MILLOR" },
+    { href: `${base}/viure-mes-i-millor/`, label: textos.pagines.comu.menu_viure },
     {
       href: `${base}/avaluacio-pla-salut/`,
-      label: "AVALUACIÓ DEL PLA\nDE SALUT 2021-2025",
+      label: textos.pagines.comu.menu_avaluacio,
     },
   ];
 
@@ -141,7 +142,7 @@
       <button
         type="button"
         class="ml-auto p-2 text-gray-900 md:hidden"
-        aria-label={mobileMenuOpen ? "Tanca el menú" : "Obre el menú"}
+        aria-label={mobileMenuOpen ? textos.pagines.comu.menu_tanca : textos.pagines.comu.menu_obre}
         aria-expanded={mobileMenuOpen}
         aria-controls="mobile-menu"
         on:click={toggleMobileMenu}

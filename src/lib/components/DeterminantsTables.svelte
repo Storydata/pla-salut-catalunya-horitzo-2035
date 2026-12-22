@@ -1,4 +1,5 @@
 <script>
+  import textos from "$lib/data/Processed/textos.json";
   import { onMount } from "svelte";
 
   // Indicadors d'entorn: un gràfic de Datawrapper per àmbit (cada gràfic reuneix
@@ -15,27 +16,27 @@
   const areas = [
     {
       id: "condicions-socioeconomiques",
-      title: "Condicions socioeconòmiques",
+      title: textos.pagines.eixos.ambit_1,
       src: "https://datawrapper.dwcdn.net/GiO1r/5/",
     },
     {
       id: "habitatge",
-      title: "Habitatge",
+      title: textos.pagines.eixos.ambit_2,
       src: "https://datawrapper.dwcdn.net/DDKJA/1/",
     },
     {
       id: "educacio",
-      title: "Educació",
+      title: textos.pagines.eixos.ambit_3,
       src: "https://datawrapper.dwcdn.net/fAPne/2/",
     },
     {
       id: "treball",
-      title: "Treball",
+      title: textos.pagines.eixos.ambit_4,
       src: "https://datawrapper.dwcdn.net/sbk9U/1/",
     },
     {
       id: "medi-ambient",
-      title: "Medi ambient",
+      title: textos.pagines.eixos.ambit_5,
       src: "https://datawrapper.dwcdn.net/SWl0m/3/",
     },
   ];
@@ -67,7 +68,7 @@
         <p
           class="font-['Inter',sans-serif] text-sm uppercase tracking-wide text-[#8B898E]"
         >
-          Àmbit
+          {textos.pagines.eixos.ambit_etiqueta}
         </p>
         <h3
           id="area-{area.id}"

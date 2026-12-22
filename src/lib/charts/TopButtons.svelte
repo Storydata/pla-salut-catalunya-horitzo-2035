@@ -1,4 +1,5 @@
 <script>
+  import textos from "$lib/data/Processed/textos.json";
   import { createEventDispatcher } from "svelte";
   import { Button, ButtonGroup } from "flowbite-svelte";
   import {
@@ -8,9 +9,9 @@
 
   const dispatch = createEventDispatcher();
   const keyLabel = [
-    { key: "perfil", label: "Filtra per veure un perfil" },
-    { key: "general", label: "Per territori i eixos de desigualtat" },
-    { key: "comparar", label: "Evolució general/ eixos indicadors" },
+    { key: "perfil", label: textos.pagines.eixos.pestanya_perfil },
+    { key: "general", label: textos.pagines.eixos.pestanya_general },
+    { key: "comparar", label: textos.pagines.eixos.pestanya_comparar },
   ];
 
   export let options = keyLabel;

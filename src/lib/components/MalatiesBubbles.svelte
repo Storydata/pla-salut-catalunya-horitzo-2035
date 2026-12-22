@@ -3,6 +3,7 @@
   import { onMount, tick } from "svelte";
 
   import Icon from "$lib/icons/Icon.svelte";
+  import textos from "$lib/data/Processed/textos.json";
   import Bubble from "./Bubble.svelte";
   import BackButton from "./BackButton.svelte";
   import SubsectionNav from "./SubsectionNav.svelte";
@@ -22,136 +23,8 @@
     detailVisible = true;
   }
 
-  const bubbles = [
-    {
-      id: 1,
-      // Un to més clar que el vermell de la paleta (#EA4D50) per millorar la
-      // llegibilitat de la icona i del text blau marí.
-      color: "#ef6067",
-      size: "sm",
-      icon: "rheumatology",
-      stat: "33,9\u00a0%",
-      text: "de la població adulta té dolor",
-      label: "Dolor en la població adulta",
-      description:
-        "Aquest indicador mesura la proporció de persones adultes que pateixen dolor o malestar en la seva vida quotidiana, independentment de la causa que l’origina. El dolor és un problema rellevant de salut pel seu impacte en la capacitat funcional, el benestar i la qualitat de vida, així com per la seva contribució a la càrrega de discapacitat de la població.",
-      datawrapper: {
-        src: "https://datawrapper.dwcdn.net/66XcP/2/",
-        height: 400,
-      },
-    },
-    {
-      id: 2,
-      color: "#F6C3AE",
-      size: "lg",
-      icon: "cognition_2",
-      stat: "17,5\u00a0%",
-      text: "de la població adulta té ansietat lleu",
-      label: "Ansietat lleu en la població adulta",
-      description:
-        "L’ansietat o angoixa és una reacció natural d’alarma que apareix davant de situacions percebudes com una amenaça per a la pròpia seguretat o la dels altres. És una emoció que pot sorgir davant de determinades experiències de la vida o circumstàncies de l’entorn i que intenta reduir les conseqüències negatives que aquestes poden produir. Aquest indicador mesura l’ansietat lleu mitjançant l’instrument de cribratge del trastorn d’ansietat generalitzada (GAD-7).",
-      datawrapper: {
-        src: "https://datawrapper.dwcdn.net/x0QnV/4/",
-        height: 400,
-      },
-    },
-    {
-      id: 3,
-      color: "#F19592",
-      size: "sm",
-      icon: "cognition_2",
-      stat: "15,7\u00a0%",
-      text: "de la població adulta té depressió lleu",
-      label: "Depressió lleu en la població adulta",
-      description:
-        "L’episodi depressiu lleu és quan la persona presenta els símptomes característics de la depressió (humor depressiu present la major part del temps, pèrdua dels interessos o la capacitat de gaudir en activitats que anteriorment eren plaents, falta de vitalitat o augment de la fatiga), però que tenen una repercussió limitada en la seva vida diària.",
-      datawrapper: {
-        src: "https://datawrapper.dwcdn.net/tU5OG/2/",
-        height: 400,
-      },
-    },
-    {
-      id: 4,
-      color: "#FF9671",
-      size: "lg",
-      icon: "pulmonology",
-      stat: "5,9\u00a0%",
-      text: "de les persones de 40 anys i més tenen malaltia pulmonar obstructiva crònica",
-      label: "Malaltia pulmonar obstructiva crònica",
-      description:
-        "La malaltia pulmonar obstructiva crònica és una alteració que obstrueix o dificulta de manera persistent la circulació normal d’aire en l’arbre respiratori. El resultat és una dificultat progressiva per respirar adequadament, cosa que es tradueix en ofec en fer les activitats de la vida diària.",
-      datawrapper: {
-        src: "https://datawrapper.dwcdn.net/GI9ir/1/",
-        height: 400,
-      },
-    },
-    {
-      id: 5,
-      color: "#F19592",
-      size: "sm",
-      icon: "ITS",
-      stat: "396,1",
-      unit: "/100.000\u00a0hab.",
-      text: "Incidència d’infeccions de transmissió sexual",
-      label: "Infeccions de transmissió sexual",
-      description:
-        "Les infeccions de transmissió sexual (ITS) es transmeten principalment a través del contacte sexual, ja sigui vaginal, anal o oral. Aquest indicador mesura els nous casos notificats de sífilis infecciosa, infecció gonocòccica, limfogranuloma veneri, infecció genital per <em>Chlamydia trachomatis</em>, herpes simple, tricomonosi i ITS congènites.",
-      datawrapper: {
-        src: "https://datawrapper.dwcdn.net/McatE/1/",
-        height: 400,
-      },
-    },
-    {
-      id: 6,
-      color: "#FF9671",
-      size: "lg",
-      icon: "ecg_heart",
-      stat: "294,1",
-      unit: "/100.000\u00a0hab.",
-      text: "Incidència de malaltia isquèmica del cor",
-      label: "Malaltia isquèmica del cor",
-      description:
-        "La malaltia isquèmica del cor (també anomenada cardiopatia isquèmica) és la patologia causada per l’obstrucció total o parcial de les artèries coronàries. És la segona causa a Catalunya de mortalitat evitable en els homes, i la quarta en les dones.",
-      datawrapper: {
-        src: "https://datawrapper.dwcdn.net/O6qpQ/3/",
-        height: 400,
-      },
-    },
-    {
-      id: 7,
-      color: "#F19592",
-      size: "sm",
-      icon: "threat_intelligence",
-      stat: "226,3",
-      unit: "/100.000\u00a0hab.",
-      text: "Incidència d’ictus",
-      label: "Ictus",
-      description:
-        "L’ictus és un trastorn circulatori cerebral, causat pel taponament o el trencament d’una artèria, que altera de manera transitòria o definitiva la funció d’una part de l’encèfal. L’ictus representa la quarta causa més freqüent de mortalitat evitable a Catalunya en els homes i la cinquena en les dones.",
-      datawrapper: {
-        src: "https://datawrapper.dwcdn.net/rDGNZ/2/",
-        height: 400,
-      },
-    },
-    {
-      id: 8,
-      // Un to més clar que el vermell de la paleta (#EA4D50) per millorar la
-      // llegibilitat de la icona i del text blau marí.
-      color: "#ef6067",
-      size: "lg",
-      icon: "coronavirus",
-      stat: "0,33",
-      unit: "/100.000\u00a0hab.",
-      text: "Incidència d’hepatitis\u00a0C", // espai dur: la C no queda sola
-      label: "Hepatitis C",
-      description:
-        "L’hepatitis C és una malaltia infecciosa que afecta exclusivament el fetge i que està causada pel virus de l’hepatitis C. El virus de l’hepatitis C es transmet a través de la sang, principalment per l’ús de material contaminat, i és fins a deu vegades més contagiós que el VIH i la sida. A diferència de l’hepatitis A i B, no hi ha vacuna per prevenir l’hepatitis C, però sí que hi ha tractament.",
-      datawrapper: {
-        src: "https://datawrapper.dwcdn.net/otz8b/2/",
-        height: 400,
-      },
-    },
-  ];
+  // Els textos, les estadístiques i els enllaços surten de contingut/textos_web.xlsx.
+  const bubbles = textos.bombolles.malalties;
 
   $: selected = bubbles.find((b) => b.id === selectedId) ?? null;
   // Una bombolla té detall quan té el gràfic de Datawrapper; el text
@@ -225,13 +98,13 @@
         <p
           class="font-inter text-base font-normal uppercase tracking-[1px] text-[#2E3A59]"
         >
-         La salut de la població | Les malalties
+         {textos.pagines.salut.titol} | {textos.pagines.salut.sub_2_label}
         </p>
         {#if detailBubbles.length}
           <p
             class="text-xs font-normal uppercase tracking-[0.5px] text-[#828898] mt-1"
           >
-            Clica les bombolles per aprofundir-hi
+            {textos.pagines.salut.bombolles_ajuda}
           </p>
         {/if}
       </div>

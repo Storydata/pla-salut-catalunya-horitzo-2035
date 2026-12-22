@@ -1,4 +1,5 @@
 <script>
+  import textos from "$lib/data/Processed/textos.json";
   import { animate, scroll } from "motion";
   import { onMount } from "svelte";
   import Counter from "$lib/components/counter.svelte";
@@ -76,7 +77,7 @@
       <p
         class="px-5 pb-3 text-center font-['Inter',sans-serif] text-lg font-bold leading-[1.4] text-[#2E3A59] lg:pt-[var(--section-top-gap)]"
       >
-        Com creix la població
+        {textos.pagines.estructura.b_titol}
       </p>
       <div
         class="mx-auto flex w-full max-w-[900px] flex-col items-center gap-4 px-5 lg:w-[80%] lg:max-w-none lg:px-0"
@@ -85,18 +86,22 @@
           <div class="min-h-[50px] lg:[&>div]:mt-2">
             <Counter
               startValue={0}
-              endValue={-13722}
+              endValue={textos.comptadors.B1.valor}
+              decimals={textos.comptadors.B1.decimals}
+              suffix={textos.comptadors.B1.sufix}
               color="#d23a12"
-              label="creixement natural al 2023"
+              label={textos.comptadors.B1.etiqueta}
             />
           </div>
 
           <div class="min-h-[50px] lg:[&>div]:mt-2">
             <Counter
               startValue={0}
-              endValue={122593}
+              endValue={textos.comptadors.B2.valor}
+              decimals={textos.comptadors.B2.decimals}
+              suffix={textos.comptadors.B2.sufix}
               color="#cb8959"
-              label="creixement migratori al 2023"
+              label={textos.comptadors.B2.etiqueta}
             />
           </div>
         </div>
@@ -128,13 +133,7 @@
         />
         <h2 class="text-[#2E3A59] pt-2 font-bold mb-3">Context</h2>
         <p class="text-[#2E3A59] leading-relaxed">
-          La població de Catalunya ha crescut considerablement en els darrers
-          quatre anys. Les projeccions poblacionals de l’Idescat ja mostraven
-          aquesta
-          tendència creixent i aquest augment es confirma ara amb les dades
-          actuals. El creixement de la població de Catalunya ha estat d’un 1,3&nbsp;% interanual. Aquest increment s’explica, entre
-          d’altres, pel flux migratori, donat que el creixement natural és
-          negatiu.
+          {textos.pagines.estructura.b_context}
         </p>
       </div>
     </div>

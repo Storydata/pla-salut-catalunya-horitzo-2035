@@ -25,6 +25,15 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
+      # Els textos del web surten dels Excels de la carpeta contingut/. Si algun
+      # Excel té errors, aquest pas falla i la web publicada no canvia.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Genera els textos a partir dels Excels
+        run: |
+          pip install openpyxl
+          python3 src/lib/data/Scripts/generate_data.py
       - run: npm ci
       - run: npm run build
         env:

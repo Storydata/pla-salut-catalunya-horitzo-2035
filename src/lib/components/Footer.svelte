@@ -1,4 +1,5 @@
 <script>
+  import textos from "$lib/data/Processed/textos.json";
   import { base } from "$app/paths";
 
   const socials = [
@@ -48,25 +49,25 @@
 
   const legalLinks = [
     {
-      label: "Accessibilitat",
+      label: textos.pagines.comu.peu_legal_1,
       href: "https://web.gencat.cat/ca/menu-ajuda/ajuda/accessibilitat/",
     },
     {
-      label: "Avís legal",
+      label: textos.pagines.comu.peu_legal_2,
       href: "https://web.gencat.cat/ca/menu-ajuda/ajuda/avis_legal/",
     },
     {
-      label: "Política de galetes",
+      label: textos.pagines.comu.peu_legal_3,
       href: "https://web.gencat.cat/ca/menu-ajuda/ajuda/politica-de-galetes/",
     },
-    { label: "Mapa web", href: "https://web.gencat.cat/ca/mapa-web/" },
+    { label: textos.pagines.comu.peu_legal_4, href: "https://web.gencat.cat/ca/mapa-web/" },
   ];
 </script>
 
 <footer class="gencat-footer mt-12 w-full md:mt-16">
   <div class="mx-auto w-full max-w-6xl px-6 pb-10 pt-[25px] md:pb-12 md:pt-[33px]">
     <h2 class="social-heading text-center">
-      Segueix-nos a les xarxes socials de gencat
+      {textos.pagines.comu.peu_xarxes}
     </h2>
 
     <ul class="mt-6 flex flex-wrap items-center justify-center gap-3">
@@ -100,11 +101,11 @@
         href="https://web.gencat.cat/ca/inici"
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Generalitat de Catalunya"
+        aria-label={textos.pagines.comu.logo_gencat_alt}
       >
         <img
           src={`${base}/logotip_generalitat/idb_cat_blanc.svg`}
-          alt="Generalitat de Catalunya"
+          alt={textos.pagines.comu.logo_gencat_alt}
           class="brand-mark"
         />
       </a>
@@ -128,14 +129,14 @@
     </div>
 
     <p class="credit mt-4 text-center md:text-right">
-      Visualització de dades:
+      {textos.pagines.comu.peu_credit}
       <a
         class="legal-link"
         href="https://www.storydata.es/"
         target="_blank"
         rel="noopener noreferrer"
       >
-        Storydata
+        {textos.pagines.comu.peu_credit_nom}
       </a>
     </p>
   </div>

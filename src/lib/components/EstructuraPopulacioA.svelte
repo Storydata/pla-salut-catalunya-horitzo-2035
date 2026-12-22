@@ -1,4 +1,5 @@
 <script>
+  import textos from "$lib/data/Processed/textos.json";
   import { animate, scroll } from "motion";
   import { onMount } from "svelte";
   import Counter from "$lib/components/counter.svelte";
@@ -76,7 +77,7 @@
       <p
         class="px-5 pb-3 text-center font-['Inter',sans-serif] text-lg font-bold leading-[1.4] text-[#2E3A59] lg:pt-[var(--section-top-gap)]"
       >
-        Evolució i estructura per edat i sexe
+        {textos.pagines.estructura.a_titol}
       </p>
       <div
         class="flex w-full max-w-[1200px] flex-col items-center gap-10 px-5 md:flex-row md:items-start md:justify-center md:gap-8 lg:max-w-none lg:gap-[6%] lg:px-0"
@@ -87,9 +88,11 @@
           <div class="min-h-[50px] lg:[&>div]:mt-2">
             <Counter
               startValue={8000000}
-              endValue={8154627}
+              endValue={textos.comptadors.A1.valor}
+              decimals={textos.comptadors.A1.decimals}
+              suffix={textos.comptadors.A1.sufix}
               color="#2E3A59"
-              label="persones el 2024 a Catalunya"
+              label={textos.comptadors.A1.etiqueta}
             />
           </div>
 
@@ -115,10 +118,11 @@
           <div class="min-h-[50px] lg:[&>div]:mt-2">
             <Counter
               startValue={0}
-              endValue={20}
-              color=" #2E3A59"
-              label="de població de 65 anys i més"
-              suffix="&nbsp;%"
+              endValue={textos.comptadors.A2.valor}
+              decimals={textos.comptadors.A2.decimals}
+              suffix={textos.comptadors.A2.sufix}
+              color="#2E3A59"
+              label={textos.comptadors.A2.etiqueta}
             />
           </div>
 
@@ -151,12 +155,7 @@
         />
         <h2 class="text-[#2E3A59] pt-2 font-bold mb-3">Context</h2>
         <p class="text-[#2E3A59] leading-relaxed">
-          La població de Catalunya ha crescut en els darrers quatre anys a un
-          ritme elevat i ja supera els vuit milions de persones. Les dades
-          mostren que, globalment, hi ha més dones que homes i que el grup
-          d’edat de 65 anys i més ha anat creixent de forma continuada, en
-          consonància amb
-          l’augment de l’esperança de vida.
+          {textos.pagines.estructura.a_context}
         </p>
       </div>
     </div>
